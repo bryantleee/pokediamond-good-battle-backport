@@ -14,6 +14,111 @@
 #include "proto.h"
 #include "unk_02024E64.h"
 
+#ifdef CFRU
+#include "save_vars_flags.h"
+#include "constants/battle.h"
+#include "constants/items.h"
+
+#include "constants/sndseq.h"
+#include "constants/trainer_classes.h"
+#include "scrcmd.h"
+
+static u16 sNextBattleMusic;
+
+BOOL ScrCmd_CfruBattleMusic(ScriptContext *ctx) {
+    unsigned sequence = ScriptGetVar(ctx);
+    sNextBattleMusic = sequence > SNDARC_BGM_BASE && sequence < SEQ_BGM_END ? (u16)sequence : 0;
+    return FALSE;
+}
+
+int Cfru_BattleMusic(int stock, const BattleSetup *setup) {
+    static const struct { u16 id, sequence; } trainers[] = {
+        {TRAINER_CLASS_GALACTIC, SEQ_BA_GINGA}, {TRAINER_CLASS_GALACTIC_F, SEQ_BA_GINGA},
+        {TRAINER_CLASS_GALACTIC_BOSS, SEQ_BA_AKAGI}, {TRAINER_CLASS_COMMANDER_MARS, SEQ_BA_GINGA3},
+        {TRAINER_CLASS_COMMANDER_JUPITER, SEQ_BA_GINGA3}, {TRAINER_CLASS_COMMANDER_SATURN, SEQ_BA_GINGA3},
+        {TRAINER_CLASS_TOWER_TYCOON, SEQ_BA_TOWER}
+    };
+    static const u16 legendary[] = {
+        SPECIES_RESHIRAM, SPECIES_ZEKROM, SPECIES_KYUREM, SPECIES_XERNEAS, SPECIES_YVELTAL,
+        SPECIES_ZYGARDE, SPECIES_SOLGALEO, SPECIES_LUNALA, SPECIES_NECROZMA, SPECIES_ZACIAN,
+        SPECIES_ZAMAZENTA, SPECIES_ETERNATUS, SPECIES_CALYREX
+    };
+    if (setup->flags & BATTLE_TYPE_LINK) return stock;
+    if (sNextBattleMusic) {
+        unsigned sequence = sNextBattleMusic;
+        sNextBattleMusic = 0;
+        return sequence;
+    }
+    if (setup->flags & BATTLE_TYPE_TRAINER) {
+        for (unsigned opponent = 1; opponent <= 3; opponent += 2) {
+            if (!setup->trainerId[opponent]) continue;
+            int trainerClass = setup->trainers[opponent].data.trainerClass;
+            for (unsigned i = 0; i < NELEMS(trainers); ++i)
+                if (trainers[i].id == trainerClass) return trainers[i].sequence;
+        }
+    } else if (stock == SEQ_BA_POKE && setup->party[1] && Party_GetCount(setup->party[1])) {
+        int species = GetMonData(Party_GetMonByIndex(setup->party[1], 0), MON_DATA_SPECIES, NULL);
+        for (unsigned i = 0; i < NELEMS(legendary); ++i)
+            if (legendary[i] == species) return SEQ_BA_DPOKE2;
+    }
+    return stock;
+}
+
+static int ScaledPartyLevel(struct SaveData *save, u16 option, int original) {
+    if (!*Save_VarsFlags_GetVarAddr(Save_VarsFlags_Get(save), option)) {
+        return original;
+    }
+    Party *party = SaveArray_Party_Get(save);
+    int level = 0;
+    for (int i = 0; i < Party_GetCount(party); ++i) {
+        Pokemon *mon = Party_GetMonByIndex(party, i);
+        if (!GetMonData(mon, MON_DATA_IS_EGG, NULL)) {
+            int candidate = GetMonData(mon, MON_DATA_LEVEL, NULL);
+            if (!level || (option == VAR_SCALE_WILD ? candidate < level : candidate > level)) {
+                level = candidate;
+            }
+        }
+    }
+    return level ? level : original;
+}
+
+static void CustomizeTrainerParty(BattleSetup *setup, int id) {
+    static const struct { u16 trainer, species; u8 evs[6]; } spreads[] = {
+#include "../../backport/trainer_evs.inc"
+    };
+    u8 ball = ITEM_POKE_BALL;
+    switch (setup->trainers[id].data.trainerClass) {
+    case TRAINER_CLASS_BUG_CATCHER:
+    case TRAINER_CLASS_FISHERMAN:
+    case TRAINER_CLASS_ELITE_FOUR_AARON: ball = ITEM_NET_BALL; break;
+    case TRAINER_CLASS_NINJA_BOY:
+    case TRAINER_CLASS_GALACTIC: ball = ITEM_DUSK_BALL; break;
+    case TRAINER_CLASS_GENTLEMAN:
+    case TRAINER_CLASS_SOCIALITE:
+    case TRAINER_CLASS_CHAMPION: ball = ITEM_LUXURY_BALL; break;
+    case TRAINER_CLASS_DRAGON_TAMER: ball = ITEM_ULTRA_BALL; break;
+    }
+    for (int i = 0; i < Party_GetCount(setup->party[id]); ++i) {
+        Pokemon *mon = Party_GetMonByIndex(setup->party[id], i);
+        int species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+        SetMonData(mon, MON_DATA_POKEBALL, &ball);
+        for (int j = 0; j < NELEMS(spreads); ++j) {
+            if (spreads[j].trainer != setup->trainerId[id] || spreads[j].species != species) continue;
+            for (int stat = 0; stat < 6; ++stat) {
+                u8 value = spreads[j].evs[stat];
+                SetMonData(mon, MON_DATA_HP_EV + stat, &value);
+            }
+            CalcMonStats(mon);
+            break;
+        }
+    }
+}
+
+int Cfru_WildEncounterLevel(int original) {
+    return ScaledPartyLevel(sub_020225F8(), VAR_SCALE_WILD, original);
+}
+#endif
+
 // Loads all battle opponents, including multi-battle partner if exists.
 void EnemyTrainerSet_Init(BattleSetup *setup, struct SaveData *save, enum HeapID heapID) {
     Trainer trdata;
@@ -36,6 +141,9 @@ void EnemyTrainerSet_Init(BattleSetup *setup, struct SaveData *save, enum HeapID
                 String_Delete(str);
             }
             CreateNPCTrainerParty(setup, i, heapID);
+#ifdef CFRU
+            CustomizeTrainerParty(setup, i);
+#endif
         }
     }
     setup->flags |= trdata.data.doubleBattle;
@@ -269,6 +377,22 @@ void CreateNPCTrainerParty(BattleSetup *setup, s32 party_id, enum HeapID heapID)
     data = (union TrainerMon *)Heap_Alloc(heapID, sizeof(union TrainerMon) * PARTY_SIZE);
     pokemon = AllocMonZeroed(heapID);
     TrainerData_ReadTrPoke(setup->trainerId[party_id], data);
+#ifdef CFRU
+    if (!(setup->flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_TOWER))) {
+        const TrainerData *trainer = &setup->trainers[party_id].data;
+        static const u8 strides[] = {
+            sizeof(struct TrainerMonSpecies), sizeof(struct TrainerMonSpeciesMoves),
+            sizeof(struct TrainerMonSpeciesItem), sizeof(struct TrainerMonSpeciesItemMoves)
+        };
+        int scaled = ScaledPartyLevel(sub_020225F8(), VAR_SCALE_TRAINER, 0);
+        if (scaled && trainer->trainerType < NELEMS(strides)) {
+            u8 *record = (u8 *)data;
+            for (int slot = 0; slot < trainer->npoke; ++slot, record += strides[trainer->trainerType]) {
+                ((struct TrainerMonSpecies *)record)->level = (u16)scaled;
+            }
+        }
+    }
+#endif
 
     // If a Pokemon's gender ratio is 50/50, the generated Pokemon will be the same
     // gender as its trainer. Otherwise, it will assume the more abundant gender

@@ -113,6 +113,18 @@ ov11_0224CB38: ; 0x0224CB38
 	ldrb r2, [r2]
 	cmp r2, #0
 	beq _0224CB4C
+	.ifdef CFRU
+	push {r0, r1, r2, r3}
+	cmp r2, #14
+	bne .Lcfru_display_terrain
+	mov r1, #0
+	bl Cfru_RestoreAnimationBars
+	ldr r0, [sp]
+.Lcfru_display_terrain:
+	mov r1, #0
+	bl Cfru_RenderTerrain
+	pop {r0, r1, r2, r3}
+	.endif
 	lsl r3, r2, #2
 	ldr r2, _0224CB50 ; =ov11_0225E70C
 	ldr r2, [r2, r3]

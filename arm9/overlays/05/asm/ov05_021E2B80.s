@@ -1,5 +1,8 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_AppendFieldItemDescription
+	.endif
 	.section .text
 	.balign 4, 0
 
@@ -302,7 +305,13 @@ _021E2DC8:
 
 	thumb_func_start ov05_ReadAndExpandMsgDataViaBuffer
 ov05_ReadAndExpandMsgDataViaBuffer: ; 0x021E2DD4
-	push {r4, lr}
+	.ifdef CFRU
+    push {r3, r4, r5, r6, r7, lr}
+    add r5, r1, #0
+    add r6, r2, #0
+.else
+    push {r4, lr}
+.endif
 	add r4, r0, #0
 	add r0, r1, #0
 	add r1, r2, #0
@@ -312,7 +321,15 @@ ov05_ReadAndExpandMsgDataViaBuffer: ; 0x021E2DD4
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	bl StringExpandPlaceholders
-	pop {r4, pc}
+	.ifdef CFRU
+    ldr r0, [r4]
+    add r1, r5, #0
+    add r2, r6, #0
+    bl Cfru_AppendFieldItemDescription
+    pop {r3, r4, r5, r6, r7, pc}
+.else
+    pop {r4, pc}
+.endif
 	.balign 4, 0
 
 	thumb_func_start ov05_ExpandEasyChatMessage

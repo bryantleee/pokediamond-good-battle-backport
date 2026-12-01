@@ -26,7 +26,13 @@ sub_0204B34C: ; 0x0204B34C
 	mov r0, #0x0
 	bx lr
 _0204B354:
+	.ifdef CFRU
+	sub r0, #1
+	ldr r3, =BerryToItemId
+	bx r3
+	.else
 	add r0, #0x94
+	.endif
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	bx lr
@@ -38,11 +44,23 @@ sub_0204B35C: ; 0x0204B35C
 	mov r0, #0x0
 	bx lr
 _0204B364:
+	.ifdef CFRU
+	push {r3, lr}
+	bl ItemToBerryId
+	add r0, #1
+	lsl r0, r0, #24
+	lsr r0, r0, #24
+	pop {r3, pc}
+	.else
 	sub r0, #0x94
+	.endif
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	bx lr
 
+	.ifdef CFRU
+	.ltorg
+	.endif
 	thumb_func_start sub_0204B36C
 sub_0204B36C: ; 0x0204B36C
 	cmp r0, #0x0

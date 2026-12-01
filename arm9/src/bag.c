@@ -17,6 +17,44 @@ static void SwapItemSlots(ItemSlot *a, ItemSlot *b);
 static void PocketCompaction(ItemSlot *slots, u32 count);
 static void SortPocket(ItemSlot *slots, u32 count);
 
+#ifdef CFRU
+// Version the Bag independently because Diamond selects save chunks separately.
+#define MACHINE_BAG_LAYOUT 0x434D0000u
+
+// Upward moves overlap when the original pocket was full.
+static void MigratePocket(ItemSlot *to, u32 newCount, ItemSlot *from, u32 oldCount) {
+    u32 count = newCount < oldCount ? newCount : oldCount;
+    if (to > from) {
+        for (u32 i = count; i; --i) to[i - 1] = from[i - 1];
+    } else {
+        for (u32 i = 0; i < count; ++i) to[i] = from[i];
+    }
+    if (newCount > count) MI_CpuClear16(to + count, (newCount - count) * sizeof(*to));
+}
+
+void Cfru_MigrateMachinePocket(Bag *bag) {
+    typedef struct {
+        ItemSlot items[165], keys[50], machines[100], mail[12], medicine[40];
+        ItemSlot berries[64], balls[15], battle[30];
+        u32 registeredItem;
+    } OldBag;
+    OldBag *old = (OldBag *)bag;
+    if ((bag->registeredItem & 0xffff0000u) == MACHINE_BAG_LAYOUT) return;
+    PocketCompaction(old->keys, NELEMS(old->keys));
+    PocketCompaction(old->battle, NELEMS(old->battle));
+    // Work backwards so an expanded pocket cannot overwrite an unmigrated pocket.
+#define MIGRATE(to, from) MigratePocket(bag->to, NELEMS(bag->to), old->from, NELEMS(old->from))
+    MIGRATE(battleItems, battle);
+    MIGRATE(balls, balls);
+    MIGRATE(berries, berries);
+    MIGRATE(medicine, medicine);
+    MIGRATE(mail, mail);
+    MIGRATE(TMsHMs, machines);
+#undef MIGRATE
+    bag->registeredItem = MACHINE_BAG_LAYOUT | (bag->registeredItem & 0xffff);
+}
+#endif
+
 u32 Save_Bag_sizeof(void) {
     return sizeof(Bag);
 }
@@ -29,6 +67,9 @@ Bag *Save_Bag_New(enum HeapID heapID) {
 
 void Save_Bag_Init(Bag *bag) {
     MI_CpuClear16(bag, sizeof(Bag));
+#ifdef CFRU
+    bag->registeredItem = MACHINE_BAG_LAYOUT;
+#endif
 }
 
 void Save_Bag_Copy(const Bag *src, Bag *dest) {
@@ -36,11 +77,19 @@ void Save_Bag_Copy(const Bag *src, Bag *dest) {
 }
 
 u32 Bag_GetRegisteredItem(Bag *bag) {
+#ifdef CFRU
+    return (u16)bag->registeredItem;
+#else
     return bag->registeredItem;
+#endif
 }
 
 void Bag_SetRegisteredItem(Bag *bag, u32 item) {
+#ifdef CFRU
+    bag->registeredItem = MACHINE_BAG_LAYOUT | (item & 0xffff);
+#else
     bag->registeredItem = item;
+#endif
 }
 
 static u32 Bag_GetItemPocket(Bag *bag, u16 itemId, ItemSlot **itemSlots, u32 *countPtr, enum HeapID heapID) {
@@ -266,10 +315,20 @@ static void PocketCompaction(ItemSlot *slots, u32 count) {
     }
 }
 
+#ifdef CFRU
+static u16 PocketItemOrder(u16 item) {
+    if (item >= ITEM_TM93 && item <= ITEM_TM100) return (u16)(ITEM_HM01 + item - ITEM_TM93);
+    if (item >= ITEM_HM01 && item <= ITEM_HM08) return (u16)(item + 8);
+    return item;
+}
+#else
+#define PocketItemOrder(item) (item)
+#endif
+
 static void SortPocket(ItemSlot *slots, u32 count) {
     for (s32 i = 0; i < count - 1; i++) {
         for (s32 j = i + 1; j < count; j++) {
-            if (slots[i].quantity == 0 || (slots[j].quantity != 0 && slots[i].id > slots[j].id)) {
+            if (slots[i].quantity == 0 || (slots[j].quantity != 0 && PocketItemOrder(slots[i].id) > PocketItemOrder(slots[j].id))) {
                 SwapItemSlots(&slots[i], &slots[j]);
             }
         }

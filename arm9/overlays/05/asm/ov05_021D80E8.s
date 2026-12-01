@@ -299,8 +299,15 @@ ov05_021D8320: ; 0x021D8320
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r5, r0, #0
+	.ifdef CFRU
+	add r4, r1, #0
+	add r0, r4, #0
+	bl Cfru_UpdateTravelPartner
+	ldrh r0, [r5]
+	.else
 	ldrh r0, [r5]
 	add r4, r1, #0
+	.endif
 	lsl r0, r0, #0x14
 	lsr r0, r0, #0x1f
 	bne _021D8342
@@ -321,11 +328,18 @@ _021D8342:
 	bl SaveArray_Party_Get
 	bl HasEnoughAlivePokemonForDoubleBattle
 	add r6, r0, #0
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_BattlePartnerTrainer
+	cmp r0, #0
+	beq _021D8366
+	.else
 	ldr r0, [r4, #0xc]
 	bl Save_VarsFlags_Get
 	bl Save_VarsFlags_CheckHaveFollower
 	cmp r0, #1
 	bne _021D8366
+	.endif
 	mov r6, #1
 _021D8366:
 	add r0, r4, #0
@@ -576,8 +590,24 @@ _021D856A:
 	bne _021D858E
 	ldr r0, _021D8598 ; =0x000005FD
 	bl PlaySE
+	.ifdef CFRU
+	ldr r0, _CfruMenuSystem
+	ldr r0, [r0, #0x38] ; raw held buttons
+	bl Cfru_OpenTools
+	cmp r0, #0
+	beq _CfruMainMenu
+	add r0, r4, #0
+	ldr r1, _CfruToolsScript
+	mov r2, #0
+	bl sub_02038C78
+	b _CfruMenuOpened
+_CfruMainMenu:
+	.endif
 	add r0, r4, #0
 	bl sub_02035080
+	.ifdef CFRU
+_CfruMenuOpened:
+	.endif
 	add sp, #8
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
@@ -586,6 +616,10 @@ _021D858E:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
+	.ifdef CFRU
+_CfruMenuSystem: .word gSystem
+_CfruToolsScript: .word 2050
+	.endif
 _021D8594: .word 0x0000FFFF
 _021D8598: .word 0x000005FD
 
@@ -1964,7 +1998,11 @@ _021D90C4:
 	add r1, r1, #1
 	strh r1, [r0]
 	ldrh r1, [r0]
+	.ifdef CFRU
+	mov r0, #150 ; 600 Great Marsh steps
+	.else
 	mov r0, #0x7d
+	.endif
 	lsl r0, r0, #2
 	cmp r1, r0
 	blo _021D90EC

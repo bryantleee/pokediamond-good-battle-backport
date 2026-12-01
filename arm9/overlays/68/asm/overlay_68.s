@@ -1308,12 +1308,26 @@ ov68_021D7EEC: ; 0x021D7EEC
 
 	thumb_func_start ov68_021D7F3C
 ov68_021D7F3C: ; 0x021D7F3C
+	.ifdef CFRU
+	.extern Cfru_BerryArtIndex
+	push {r3, lr}
+	bl Cfru_BerryArtIndex
+	add r0, r0, #6
+	pop {r3, pc}
+	.endif
 	add r0, r0, #6
 	bx lr
 	thumb_func_end ov68_021D7F3C
 
 	thumb_func_start ov68_021D7F40
 ov68_021D7F40: ; 0x021D7F40
+	.ifdef CFRU
+	.extern Cfru_BerryArtIndex
+	push {r3, lr}
+	bl Cfru_BerryArtIndex
+	add r0, #0x46
+	pop {r3, pc}
+	.endif
 	add r0, #0x46
 	bx lr
 	thumb_func_end ov68_021D7F40
@@ -1345,7 +1359,11 @@ _021D7F6C:
 	beq _021D7F92
 	b _021D7F56
 _021D7F72:
+	.ifdef CFRU
+	cmp r7, #66
+	.else
 	cmp r7, #0x3f
+	.endif
 	beq _021D7F92
 _021D7F76:
 	add r4, r4, #1
@@ -1360,7 +1378,11 @@ _021D7F76:
 	sub r5, r5, #1
 	beq _021D7F92
 _021D7F8E:
+	.ifdef CFRU
+	cmp r4, #66
+	.else
 	cmp r4, #0x3f
+	.endif
 	bne _021D7F76
 _021D7F92:
 	add r0, r7, #0

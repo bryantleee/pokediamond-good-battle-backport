@@ -1,5 +1,9 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_IllusionPacket
+	.extern Cfru_GimmickPartyHP
+	.endif
 	.section .text
 	.balign 4, 0
 
@@ -199,6 +203,11 @@ _02254876:
 	thumb_func_start ov11_02254878
 ov11_02254878: ; 0x02254878
 	push {r3, r4, r5, r6, r7, lr}
+    .ifdef CFRU
+    push {r0-r3}
+    bl Cfru_IllusionPacket
+    pop {r0-r3}
+    .endif
 	sub sp, #8
 	add r5, r0, #0
 	str r1, [sp, #4]
@@ -3498,6 +3507,12 @@ _0225620C:
 	ldr r0, [r1, r0]
 	str r0, [sp, #0x2c]
 _0225621A:
+	.ifdef CFRU
+	add r0, r6, #0
+	ldr r1, [sp, #8]
+	add r2, sp, #0x10
+	bl Cfru_GimmickPartyHP
+	.endif
 	mov r0, #0x20
 	str r0, [sp]
 	ldr r0, [sp, #4]

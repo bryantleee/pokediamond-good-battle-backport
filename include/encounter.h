@@ -22,6 +22,10 @@ typedef struct WildEncounter {
     BattleSetup *setup;
 } WildEncounter;
 
+#ifdef CFRU
+void Cfru_StartWildPair(TaskManager *task, u16 boss, u8 bossLevel, u16 ally, u8 allyLevel, u32 *winFlag);
+#endif
+
 void sub_02046948(TaskManager *taskManager, u32 param1, u32 *winFlag);
 void sub_020469B8(FieldSystem *fieldSystem, BattleSetup *setup);
 void sub_02046A20(FieldSystem *fieldSystem, TaskManager *taskManager, BattleSetup *setup);

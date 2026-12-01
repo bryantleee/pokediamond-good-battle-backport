@@ -14,12 +14,20 @@
 #include "string16.h"
 
 #define LEVEL_UP_LEARNSET_END 0xFFFF
-#define LEVEL_UP_LEARNSET_MAX 22
+#define LEVEL_UP_LEARNSET_MAX MAX_LEARNED_MOVES
 
-#define LEVEL_UP_LEARNSET_MOVEID_MASK  0x01FF
 #define LEVEL_UP_LEARNSET_MOVEID_SHIFT 0
+#ifdef CFRU
+typedef u32 LevelUpEntry;
+#define LEVEL_UP_LEARNSET_MOVEID_MASK  0xFFFF
+#define LEVEL_UP_LEARNSET_LEVEL_MASK   0x00FF0000
+#define LEVEL_UP_LEARNSET_LEVEL_SHIFT  16
+#else
+typedef u16 LevelUpEntry;
+#define LEVEL_UP_LEARNSET_MOVEID_MASK  0x01FF
 #define LEVEL_UP_LEARNSET_LEVEL_MASK   0xFE00
 #define LEVEL_UP_LEARNSET_LEVEL_SHIFT  9
+#endif
 
 #define LEVEL_UP_LEARNSET_MOVE(x) ((u16)(((x) & LEVEL_UP_LEARNSET_MOVEID_MASK) >> LEVEL_UP_LEARNSET_MOVEID_SHIFT))
 #define LEVEL_UP_LEARNSET_LVL(x)  (((x) & LEVEL_UP_LEARNSET_LEVEL_MASK) >> LEVEL_UP_LEARNSET_LEVEL_SHIFT)
@@ -138,7 +146,15 @@ typedef struct BoxPokemon {
     /* 0x004 */ u16 party_lock : 1;
     u16 box_lock : 1;
     u16 checksum_fail : 1;
+#ifdef CFRU
+    u16 hiddenAbility : 1;
+    u16 abilitySlotFlipped : 1;
+    u16 gigantamax : 1;
+    u16 hisuiProgress : 9;     // Successful signature move uses or recoil sustained since last faint.
+    u16 Unused : 1;
+#else
     u16 Unused : 13;          // Might be used for validity checks
+#endif
     /* 0x006 */ u16 checksum; // Stored checksum of pokemon
     /* 0x008 */ PokemonDataBlock substructs[4];
 } BoxPokemon;
@@ -254,6 +270,7 @@ u8 GetMonGender(struct Pokemon *pokemon);
 u8 GetBoxMonGender(struct BoxPokemon *boxmon);
 u8 GetGenderBySpeciesAndPersonality(u16 species, u32 pid);
 u8 MonIsShiny(struct Pokemon *pokemon);
+u8 CalcShininessByOtIdAndPersonality(u32 otid, u32 pid);
 u32 GenerateShinyPersonality(u32 otid);
 void sub_02068B70(struct SomeDrawPokemonStruct *spC, struct BoxPokemon *boxmon, u8 sp10);
 void sub_02068C00(struct SomeDrawPokemonStruct *spC, int species, u8 gender, u8 sp10, u8 shiny, u8 form, u32 personality);
@@ -271,7 +288,7 @@ u32 sub_020690C4(void);
 u32 sub_020690C8(void);
 u8 GetBoxMonUnownLetter(struct BoxPokemon *boxmon);
 u8 GetMonUnownLetter(struct Pokemon *pokemon);
-void LoadLevelUpLearnset_HandleAlternateForm(int species, int form, u16 *levelUpLearnset);
+void LoadLevelUpLearnset_HandleAlternateForm(int species, int form, LevelUpEntry *levelUpLearnset);
 struct BoxPokemon *sub_020690E4(struct Pokemon *pokemon);
 
 u16 GetMonEvolution(struct Party *party, struct Pokemon *pokemon, u32 context, u32 usedItem, u32 *method_ret);
@@ -282,7 +299,23 @@ u32 sub_02069698(struct Pokemon *pokemon, u16 move);
 void sub_02069708(struct Pokemon *pokemon, u16 move);
 void sub_02069718(struct BoxPokemon *boxmon, u16 move);
 void MonSetMoveInSlot(struct Pokemon *pokemon, u16 move, u8 slot);
+#ifdef CFRU
+void InitBoxMonMoveset(struct BoxPokemon *boxmon);
+#endif
 u32 sub_02069818(struct Pokemon *pokemon, u32 *r5, u16 *sp0);
+#ifdef CFRU
+u32 Cfru_LearnNextMove(struct Pokemon *mon, u32 *cursor, u16 *move, BOOL afterEvolution);
+void Cfru_WildShinyCharm(Pokemon *mon);
+BOOL Cfru_HasExpandedSpecies(u16 species);
+int Cfru_MemoryType(unsigned item);
+int Cfru_AbilityStorageByte(int message);
+int Cfru_AbilityMessage(int species, int storedAbility, int form);
+BOOL Cfru_UseAbilityMedicine(struct Pokemon *mon, u16 item, BOOL apply);
+int Cfru_HiddenAbility(int species, int form);
+BOOL Cfru_SetHiddenAbility(struct BoxPokemon *box);
+void Cfru_RadarAbility(struct Party *party, BOOL sparkling);
+void Cfru_InheritAbility(struct Pokemon *egg, struct BoxPokemon *first, struct BoxPokemon *second);
+#endif
 void sub_020698E0(struct Pokemon *pokemon, int slot1, int slot2);
 void sub_020698E8(struct BoxPokemon *boxmon, int slot1, int slot2);
 void sub_020699A4(struct Pokemon *pokemon, u32 slot);

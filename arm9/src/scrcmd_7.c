@@ -2,6 +2,12 @@
 
 #include "blackout.h"
 #include "encounter.h"
+#ifdef CFRU
+#include "cfru_partner.h"
+#include "constants/global_fieldmap.h"
+#include "map_object.h"
+#include "player_avatar.h"
+#endif
 #include "scrcmd.h"
 #include "script_pokemon_util.h"
 #include "unk_0205EC84.h"
@@ -23,6 +29,16 @@ extern int sub_0204AD0C(u16 param1);
 extern void sub_02004724(int param1);
 extern int sub_020480C8(int param1);
 extern int sub_020480D8(int param1);
+
+#ifdef CFRU
+static void FaceTrainer(PlayerAvatar *player, LocalMapObject *trainer) {
+    if (!trainer) return;
+    int dx = (int)MapObject_GetXCoord(trainer) - (int)PlayerAvatar_GetXCoord(player);
+    int dz = (int)MapObject_GetZCoord(trainer) - (int)PlayerAvatar_GetZCoord(player);
+    if (!dx && dz) PlayerAvatar_SetFacingDirection(player, dz > 0 ? DIR_SOUTH : DIR_NORTH);
+    if (!dz && dx) PlayerAvatar_SetFacingDirection(player, dx > 0 ? DIR_EAST : DIR_WEST);
+}
+#endif
 
 BOOL ScrCmd_Unk00B6(ScriptContext *ctx) {
     FieldSystem *field = ctx->fieldSystem;
@@ -75,6 +91,11 @@ BOOL ScrCmd_Unk00B7(ScriptContext *ctx) {
         sub_0205CA78(*trainer18);
         *trainer18 = NULL;
         *var2 = 1;
+#ifdef CFRU
+        LocalMapObject **trainer = FieldSysGetAttrAddr(ctx->fieldSystem,
+            var1 == 0 ? SCRIPTENV_ENGAGED_TRAINER_0_EVENT : SCRIPTENV_ENGAGED_TRAINER_1_EVENT);
+        FaceTrainer(ctx->fieldSystem->playerAvatar, *trainer);
+#endif
     }
 
     return TRUE;
@@ -118,9 +139,13 @@ BOOL ScrCmd_Unk00E5(ScriptContext *ctx) {
     u16 opponentTrainer2 = ScriptGetVar(ctx);
     u32 followerTrainerNum = 0;
 
+#ifdef CFRU
+    followerTrainerNum = Cfru_BattlePartnerTrainer(field);
+#else
     if (Save_VarsFlags_CheckHaveFollower(Save_VarsFlags_Get(ctx->fieldSystem->saveData)) == TRUE) {
         followerTrainerNum = sub_0205F368(Save_VarsFlags_Get(field->saveData));
     }
+#endif
 
     SetupAndStartTrainerBattle(ctx->taskManager, opponentTrainer1, opponentTrainer2, followerTrainerNum, HEAP_ID_FIELD, winFlag);
 

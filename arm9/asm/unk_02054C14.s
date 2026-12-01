@@ -88,6 +88,16 @@ _02054CAC: .word 0x05F5E100
 
 	thumb_func_start sub_02054CB0
 sub_02054CB0: ; 0x02054CB0
+	.ifdef CFRU
+	ldr r3, =TMHMGetMove
+	push {lr}
+	blx r3
+	neg r1, r0
+	orr r0, r1
+	lsr r0, r0, #31
+	pop {pc}
+	.ltorg
+	.endif
 	mov r1, #0x52
 	lsl r1, r1, #0x2
 	cmp r0, r1

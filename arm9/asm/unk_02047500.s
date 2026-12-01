@@ -1,5 +1,8 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_BattleMusic
+	.endif
 
 	.section .rodata
 
@@ -117,6 +120,10 @@ sub_020475A0: ; 0x020475A0
 	bl sub_02047500
 	add r1, r4, #0x0
 	bl sub_0204755C
+	.ifdef CFRU
+	add r1, r4, #0
+	bl Cfru_MugshotEffect
+	.endif
 	pop {r4, pc}
 
 	thumb_func_start sub_020475B0
@@ -126,6 +133,10 @@ sub_020475B0: ; 0x020475B0
 	bl sub_02047500
 	add r1, r4, #0x0
 	bl sub_02047588
+	.ifdef CFRU
+	add r1, r4, #0
+	bl Cfru_BattleMusic
+	.endif
 	pop {r4, pc}
 
 	thumb_func_start sub_020475C0

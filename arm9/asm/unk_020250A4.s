@@ -1,6 +1,9 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
 
+	.ifdef CFRU
+	.extern sub_0204B35C
+	.endif
 	.text
 
 	thumb_func_start sub_020250A4
@@ -42,7 +45,11 @@ _020250DC:
 	lsl r1, r6, #0x1
 	add r7, r0, r1
 	ldrh r0, [r0, r1]
+	.ifdef CFRU
+	bl sub_0204B35C
+	.else
 	sub r0, #0x94
+	.endif
 	strb r0, [r5, #0x0]
 	mov r0, #0x5
 	strb r0, [r5, #0x1]
@@ -81,7 +88,11 @@ sub_02025128: ; 0x02025128
 	bl OpenNutsDataNarc
 	str r0, [sp, #0x0]
 	add r0, r7, #0x0
+	.ifdef CFRU
+	mov r1, #201
+	.else
 	mov r1, #0xc0
+	.endif
 	bl Heap_Alloc
 	str r0, [sp, #0x4]
 	mov r6, #0x0
@@ -107,7 +118,11 @@ _02025142:
 	bl Heap_Free
 	add r6, r6, #0x1
 	add r5, r5, #0x3
+	.ifdef CFRU
+	cmp r6, #67
+	.else
 	cmp r6, #0x40
+	.endif
 	blt _02025142
 	ldr r0, [sp, #0x0]
 	bl CloseNutsDataNarc

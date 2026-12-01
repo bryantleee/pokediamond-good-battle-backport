@@ -1,0 +1,1796 @@
+[
+  {
+    "id": 768, "symbol": "FAIRY_WIND", "name": "Fairy Wind", "type": "TYPE_FAIRY",
+    "template": "WATER_GUN", "animation": "SILVER_WIND",
+    "description": "The user stirs up a\nfairy wind that strikes\nthe target.",
+    "changes": {"power": 40, "pp": 30, "effectChance": 30, "unkB": 18}
+  },
+  {
+    "id": 769, "symbol": "MOONBLAST", "name": "Moonblast", "type": "TYPE_FAIRY",
+    "template": "MIST_BALL", "animation": "MIST_BALL",
+    "description": "The user attacks with\nmoonlight. It may also\nlower the target’s\nSp. Atk.",
+    "changes": {"power": 95, "pp": 15, "effectChance": 30, "unkB": 18}
+  },
+  {
+    "id": 770, "symbol": "DAZZLING_GLEAM", "name": "Dazzling Gleam", "type": "TYPE_FAIRY",
+    "template": "WATER_GUN", "animation": "FLASH_CANNON",
+    "description": "The user damages\nopposing Pokémon with\na brilliant flash\nof light.",
+    "changes": {"power": 80, "pp": 10, "unk8": 4, "unkB": 18}
+  },
+  {
+    "id": 771, "symbol": "PLAY_ROUGH", "name": "Play Rough", "type": "TYPE_FAIRY",
+    "template": "AURORA_BEAM", "animation": "DOUBLE_HIT",
+    "description": "The user plays rough\nwith the target. It\nmay also lower the\ntarget’s Attack.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 90, "accuracy": 90, "pp": 10, "effectChance": 10, "unkB": 19}
+  },
+  {
+    "id": 772, "symbol": "BABY_DOLL_EYES", "name": "Baby-Doll Eyes", "type": "TYPE_FAIRY",
+    "template": "GROWL", "animation": "CHARM",
+    "description": "The user gives the foe\na cute look, lowering\nits Attack. This move\nalways goes first.",
+    "changes": {"pp": 30, "priority": 1, "unk8": 0, "unkB": 22}
+  },
+  {
+    "id": 773, "symbol": "BULLDOZE", "name": "Bulldoze", "type": "TYPE_GROUND",
+    "template": "ICY_WIND", "animation": "EARTHQUAKE",
+    "description": "The user strikes all\nnearby Pokémon and\nlowers their Speed.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 60, "accuracy": 100, "pp": 20, "unk8": 8}
+  },
+  {
+    "id": 774, "symbol": "ELECTROWEB", "name": "Electroweb", "type": "TYPE_ELECTRIC",
+    "template": "ICY_WIND", "animation": "SHOCK_WAVE",
+    "description": "An electric net hits\nopposing Pokémon and\nlowers their Speed.",
+    "changes": {}
+  },
+  {
+    "id": 775, "symbol": "STRUGGLE_BUG", "name": "Struggle Bug", "type": "TYPE_BUG",
+    "template": "MIST_BALL", "animation": "SILVER_WIND",
+    "description": "The user struggles and\nlowers the Sp. Atk of\nopposing Pokémon.",
+    "changes": {"power": 50, "pp": 20, "effectChance": 100, "unk8": 4, "unkB": 18}
+  },
+  {
+    "id": 776, "symbol": "HEART_STAMP", "name": "Heart Stamp", "type": "TYPE_PSYCHIC",
+    "template": "BITE", "animation": "HEART_SWAP",
+    "description": "A surprise strike may\nmake the target\nflinch.",
+    "changes": {}
+  },
+  {
+    "id": 777, "symbol": "DRILL_RUN", "name": "Drill Run", "type": "TYPE_GROUND",
+    "template": "SLASH", "animation": "DRILL_PECK",
+    "description": "The user spins into\nthe target. Critical\nhits land more often.",
+    "changes": {"power": 80, "accuracy": 95, "pp": 10, "unkB": 19}
+  },
+  {
+    "id": 778, "symbol": "ICICLE_CRASH", "name": "Icicle Crash", "type": "TYPE_ICE",
+    "template": "BITE", "animation": "ICICLE_SPEAR",
+    "description": "Large icicles strike\nthe target. It may\nalso flinch.",
+    "changes": {"power": 85, "accuracy": 90, "pp": 10, "unkB": 18}
+  },
+  {
+    "id": 779, "symbol": "RAZOR_SHELL", "name": "Razor Shell", "type": "TYPE_WATER",
+    "template": "CRUNCH", "animation": "CRABHAMMER",
+    "description": "A sharp shell cuts the\ntarget. Its Defense\nmay fall.",
+    "changes": {"power": 75, "accuracy": 95, "pp": 10, "effectChance": 50}
+  },
+  {
+    "id": 780, "symbol": "DUAL_CHOP", "name": "Dual Chop", "type": "TYPE_DRAGON",
+    "template": "DOUBLE_HIT", "animation": "DRAGON_CLAW",
+    "description": "The user strikes the\ntarget twice with its\nbody.",
+    "changes": {"power": 40, "pp": 15, "unkB": 19}
+  },
+  {
+    "id": 781, "symbol": "DRAGON_HAMMER", "name": "Dragon Hammer", "type": "TYPE_DRAGON",
+    "template": "POUND", "animation": "DRAGON_CLAW",
+    "description": "The user swings its\nbody like a hammer at\nthe target.",
+    "changes": {"power": 90, "pp": 15, "unkB": 19}
+  },
+  {
+    "id": 782, "symbol": "LIQUIDATION", "name": "Liquidation", "type": "TYPE_WATER",
+    "template": "CRUNCH", "animation": "AQUA_TAIL",
+    "description": "A blast of water hits\nthe target. Its\nDefense may fall.",
+    "changes": {"power": 85, "pp": 10}
+  },
+  {
+    "id": 783, "symbol": "LEAFAGE", "name": "Leafage", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "RAZOR_LEAF",
+    "description": "The user pelts the\ntarget with leaves.",
+    "changes": {"pp": 40, "unkB": 18}
+  },
+  {
+    "id": 784, "symbol": "LEAF_TORNADO", "name": "Leaf Tornado", "type": "TYPE_GRASS",
+    "template": "MUD_SLAP", "animation": "LEAF_STORM",
+    "description": "Swirling leaves may\nalso lower the\ntarget’s accuracy.",
+    "changes": {"power": 65, "accuracy": 90, "effectChance": 30}
+  },
+  {
+    "id": 785, "symbol": "NIGHT_DAZE", "name": "Night Daze", "type": "TYPE_DARK",
+    "template": "MUD_SLAP", "animation": "DARK_PULSE",
+    "description": "A shock wave of\ndarkness may lower the\ntarget’s accuracy.",
+    "changes": {"power": 85, "accuracy": 95, "effectChance": 40}
+  },
+  {
+    "id": 786, "symbol": "HIGH_HORSEPOWER", "name": "High Horsepower", "type": "TYPE_GROUND",
+    "template": "POUND", "animation": "EARTH_POWER",
+    "description": "The user charges into\nthe target with its\nentire body.",
+    "changes": {"power": 95, "accuracy": 95, "pp": 10, "unkB": 19}
+  },
+  {
+    "id": 787, "symbol": "LUNGE", "name": "Lunge", "type": "TYPE_BUG",
+    "template": "AURORA_BEAM", "animation": "X_SCISSOR",
+    "description": "The user lunges at the\ntarget and lowers its\nAttack.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 80, "pp": 15, "effectChance": 100, "unkB": 19}
+  },
+  {
+    "id": 788, "symbol": "TROP_KICK", "name": "Trop Kick", "type": "TYPE_GRASS",
+    "template": "AURORA_BEAM", "animation": "MEGA_KICK",
+    "description": "A powerful kick\ndamages the target and\nlowers its Attack.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 70, "pp": 15, "effectChance": 100, "unkB": 19}
+  },
+  {
+    "id": 789, "symbol": "FIRE_LASH", "name": "Fire Lash", "type": "TYPE_FIRE",
+    "template": "CRUNCH", "animation": "FIRE_SPIN",
+    "description": "A burning lash hits\nthe target and lowers\nits Defense.",
+    "changes": {"effectChance": 100}
+  },
+  {
+    "id": 790, "symbol": "SPIRIT_BREAK", "name": "Spirit Break", "type": "TYPE_FAIRY",
+    "template": "MIST_BALL", "animation": "PSYCHO_CUT",
+    "description": "A dispiriting blow\nlowers the target’s\nSp. Atk.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 75, "pp": 15, "effectChance": 100, "unkB": 19}
+  },
+  {
+    "id": 791, "symbol": "DRUM_BEATING", "name": "Drum Beating", "type": "TYPE_GRASS",
+    "template": "BUBBLE_BEAM", "animation": "WOOD_HAMMER",
+    "description": "The user attacks with\na drum beat that\nlowers the target’s\nSpeed.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 80, "pp": 10, "effectChance": 100}
+  },
+  {
+    "id": 792, "symbol": "BREAKING_SWIPE", "name": "Breaking Swipe", "type": "TYPE_DRAGON",
+    "template": "AURORA_BEAM", "animation": "DRAGON_CLAW",
+    "description": "A sweeping strike hits\nopposing Pokémon and\nlowers their Attack.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 60, "pp": 15, "effectChance": 100, "unk8": 4, "unkB": 19}
+  },
+  {
+    "id": 793, "symbol": "APPLE_ACID", "name": "Apple Acid", "type": "TYPE_GRASS",
+    "template": "PSYCHIC", "animation": "ACID",
+    "description": "An acidic liquid hits\nthe target and lowers\nits Sp. Def.",
+    "changes": {"power": 80, "effectChance": 100}
+  },
+  {
+    "id": 794, "symbol": "FALSE_SURRENDER", "name": "False Surrender", "type": "TYPE_DARK",
+    "template": "AERIAL_ACE", "animation": "FEINT_ATTACK",
+    "description": "The user feigns\nsurrender, then hits.\nThis move never\nmisses.",
+    "changes": {"power": 80, "pp": 10, "unkB": 19}
+  },
+  {
+    "id": 795, "symbol": "SMART_STRIKE", "name": "Smart Strike", "type": "TYPE_STEEL",
+    "template": "AERIAL_ACE", "animation": "METAL_CLAW",
+    "description": "The user pierces the\ntarget. This move\nnever misses.",
+    "changes": {"power": 70, "pp": 10, "unkB": 19}
+  },
+  {
+    "id": 796, "symbol": "PETAL_BLIZZARD", "name": "Petal Blizzard", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "PETAL_DANCE",
+    "description": "A violent storm of\npetals strikes all\nnearby Pokémon.",
+    "changes": {"power": 90, "pp": 15, "unk8": 8, "unkB": 18}
+  },
+  {
+    "id": 797, "symbol": "WILD_CHARGE", "name": "Wild Charge", "type": "TYPE_ELECTRIC",
+    "template": "TAKE_DOWN", "animation": "VOLT_TACKLE",
+    "description": "The user charges with\nelectricity and takes\nrecoil damage.",
+    "changes": {"accuracy": 100, "pp": 15, "unkB": 19}
+  },
+  {
+    "id": 798, "symbol": "HEAD_CHARGE", "name": "Head Charge", "type": "TYPE_NORMAL",
+    "template": "TAKE_DOWN", "animation": "HEADBUTT",
+    "description": "A reckless headlong\ncharge also hurts the\nuser.",
+    "changes": {"power": 120, "accuracy": 100, "pp": 15, "unkB": 19}
+  },
+  {
+    "id": 799, "symbol": "BRUTAL_SWING", "name": "Brutal Swing", "type": "TYPE_DARK",
+    "template": "POUND", "animation": "DARK_PULSE",
+    "description": "The user swings its\nbody to attack all\nnearby Pokémon.",
+    "changes": {"power": 60, "pp": 20, "unk8": 8, "unkB": 19}
+  },
+  {
+    "id": 800, "symbol": "WATER_SHURIKEN", "name": "Water Shuriken", "type": "TYPE_WATER",
+    "template": "FURY_ATTACK", "animation": "WATER_PULSE",
+    "description": "The user flings two to\nfive water stars. It\nstrikes with priority.",
+    "changes": {"class": "CLASS_SPECIAL", "accuracy": 100, "priority": 1, "unkB": 18}
+  },
+  {
+    "id": 801, "symbol": "TAIL_SLAP", "name": "Tail Slap", "type": "TYPE_NORMAL",
+    "template": "FURY_ATTACK", "animation": "TAIL_WHIP",
+    "description": "The user strikes two\nto five times with its\ntail.",
+    "changes": {"power": 25, "pp": 10, "unkB": 19}
+  },
+  {
+    "id": 802, "symbol": "PSYCHIC_FANGS", "name": "Psychic Fangs", "type": "TYPE_PSYCHIC",
+    "template": "BRICK_BREAK", "animation": "THUNDER_FANG",
+    "description": "The user bites the\ntarget and breaks\nLight Screen and\nReflect.",
+    "changes": {"power": 85, "pp": 10, "effectChance": 100, "unkB": 19}
+  },
+  {
+    "id": 803, "symbol": "LEECH_FANG", "name": "Leech Fang", "type": "TYPE_BUG",
+    "template": "GIGA_DRAIN", "animation": "SILVER_WIND",
+    "description": "An attack that absorbs\nhalf the damage it\ninflicted to restore HP.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 804, "symbol": "FLAME_CHARGE", "name": "Flame Charge", "type": "TYPE_FIRE",
+    "template": "METEOR_MASH", "animation": "FLAMETHROWER",
+    "description": "The user cloaks itself\nin flames and attacks.\nIt also ups the user’s\nSpeed.",
+    "changes": {"power": 50, "accuracy": 100, "pp": 20, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19, "effect": 281}
+  },
+  {
+    "id": 805, "symbol": "FROST_BREATH", "name": "Frost Breath", "type": "TYPE_ICE",
+    "template": "SLASH", "animation": "ICE_BEAM",
+    "description": "The user blows cold air\nat the foe. It always\nresults in a critical\nhit.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 60, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 280}
+  },
+  {
+    "id": 806, "symbol": "HONE_CLAWS", "name": "Hone Claws", "type": "TYPE_DARK",
+    "template": "GROWTH", "animation": "DARK_PULSE",
+    "description": "The user sharpens its\nclaws to raise its\nAttack and accuracy.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 283}
+  },
+  {
+    "id": 807, "symbol": "HORN_LEECH", "name": "Horn Leech", "type": "TYPE_GRASS",
+    "template": "GIGA_DRAIN", "animation": "MAGICAL_LEAF",
+    "description": "A harsh attack that\nabsorbs half the damage\nit inflicted to restore\nHP.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 75, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 808, "symbol": "COIL", "name": "Coil", "type": "TYPE_POISON",
+    "template": "GROWTH", "animation": "SLUDGE_BOMB",
+    "description": "The user coils up,\nraising its Attack,\nDefense, and accuracy.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 283}
+  },
+  {
+    "id": 809, "symbol": "WORK_UP", "name": "Work Up", "type": "TYPE_NORMAL",
+    "template": "GROWTH", "animation": "TACKLE",
+    "description": "The user rouses itself\nto raise its Attack and\nSp. Atk stats.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 30, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 283}
+  },
+  {
+    "id": 810, "symbol": "QUIVER_DANCE", "name": "Quiver Dance", "type": "TYPE_BUG",
+    "template": "GROWTH", "animation": "SILVER_WIND",
+    "description": "The user mystically\ndances, raising its Sp.\nAtk, Sp. Def, and Speed.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 283}
+  },
+  {
+    "id": 811, "symbol": "LOW_SWEEP", "name": "Low Sweep", "type": "TYPE_FIGHTING",
+    "template": "ICY_WIND", "animation": "BRICK_BREAK",
+    "description": "The user attacks the\nfoe’s legs, lowering its\nSpeed stat.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 65, "accuracy": 100, "pp": 20, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 812, "symbol": "SNARL", "name": "Snarl", "type": "TYPE_DARK",
+    "template": "MIST_BALL", "animation": "DARK_PULSE",
+    "description": "The user barks\nmenacingly. It also\nlowers the foe’s Sp.\nAtk.",
+    "changes": {"power": 55, "accuracy": 95, "pp": 15, "effectChance": 100, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 813, "symbol": "STEAMROLLER", "name": "Steamroller", "type": "TYPE_BUG",
+    "template": "STOMP", "animation": "SILVER_WIND",
+    "description": "The user crushes the foe\nwith its body. It may\nalso make the foe\nflinch.",
+    "changes": {"power": 65, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 814, "symbol": "STORM_THROW", "name": "Storm Throw", "type": "TYPE_FIGHTING",
+    "template": "SLASH", "animation": "BRICK_BREAK",
+    "description": "The user strikes the foe\nfiercely. It always\nresults in a critical\nhit.",
+    "changes": {"power": 60, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 280}
+  },
+  {
+    "id": 815, "symbol": "VENOSHOCK", "name": "Venoshock", "type": "TYPE_POISON",
+    "template": "FACADE", "animation": "SLUDGE_BOMB",
+    "description": "The foe is soaked by a\nspecial acid. Its power\ndoubles if the foe is\npoisoned.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 65, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 277}
+  },
+  {
+    "id": 816, "symbol": "ACID_SPRAY", "name": "Acid Spray", "type": "TYPE_POISON",
+    "template": "SEED_FLARE", "animation": "SLUDGE_BOMB",
+    "description": "The user spits fluid\nthat melts the foe. It\nharshly lowers the foe’s\nSp. Def.",
+    "changes": {"power": 40, "accuracy": 100, "pp": 20, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 817, "symbol": "FIERY_DANCE", "name": "Fiery Dance", "type": "TYPE_FIRE",
+    "template": "CHARGE_BEAM", "animation": "FLAMETHROWER",
+    "description": "Cloaked in flames, the\nuser dances. It may also\nraise the user’s Sp.\nAtk.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 10, "effectChance": 50, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 818, "symbol": "CLEAR_SMOG", "name": "Clear Smog", "type": "TYPE_POISON",
+    "template": "LUSTER_PURGE", "animation": "SLUDGE_BOMB",
+    "description": "The user throws a clump\nof special mud that\nreverts all stat\nchanges.",
+    "changes": {"power": 50, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 288}
+  },
+  {
+    "id": 819, "symbol": "INFERNO", "name": "Inferno", "type": "TYPE_FIRE",
+    "template": "FLAMETHROWER", "animation": "FLAMETHROWER",
+    "description": "The foe is engulfed by\nan intense fire that is\nsure to leave a burn.",
+    "changes": {"power": 100, "accuracy": 50, "pp": 5, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 820, "symbol": "HEX", "name": "Hex", "type": "TYPE_GHOST",
+    "template": "FACADE", "animation": "SHADOW_BALL",
+    "description": "This attack does double\ndamage to a target\naffected by a status\nproblem.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 65, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 278}
+  },
+  {
+    "id": 821, "symbol": "COTTON_GUARD", "name": "Cotton Guard", "type": "TYPE_GRASS",
+    "template": "GROWTH", "animation": "COTTON_SPORE",
+    "description": "The user protects itself\nwith cotton, drastically\nraising its Defense.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 283}
+  },
+  {
+    "id": 822, "symbol": "ACROBATICS", "name": "Acrobatics", "type": "TYPE_FLYING",
+    "template": "FACADE", "animation": "AIR_SLASH",
+    "description": "A nimble attack that\ndoes double damage if\nthe user has no held\nitem.",
+    "changes": {"power": 55, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 279}
+  },
+  {
+    "id": 823, "symbol": "VOLT_SWITCH", "name": "Volt Switch", "type": "TYPE_ELECTRIC",
+    "template": "U_TURN", "animation": "SHOCK_WAVE",
+    "description": "After attacking, the\nuser switches places\nwith a party Pokémon.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 70, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 824, "symbol": "SHELL_SMASH", "name": "Shell Smash", "type": "TYPE_NORMAL",
+    "template": "GROWTH", "animation": "TACKLE",
+    "description": "Sharply raises Attack,\nSp. Atk, and Speed, but\nlowers Defense and Sp.\nDef.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 283}
+  },
+  {
+    "id": 825, "symbol": "SCALD", "name": "Scald", "type": "TYPE_WATER",
+    "template": "FLAME_WHEEL", "animation": "WATER_PULSE",
+    "description": "Boiling water is shot at\nthe foe. It may also\ncause a burn.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 100, "pp": 15, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 826, "symbol": "DRAINING_KISS", "name": "Draining Kiss", "type": "TYPE_FAIRY",
+    "template": "GIGA_DRAIN", "animation": "SWIFT",
+    "description": "A sweet kiss that\nabsorbs over half the\ndamage inflicted to\nrestore HP.",
+    "changes": {"power": 50, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 295}
+  },
+  {
+    "id": 827, "symbol": "DISARMING_VOICE", "name": "Disarming Voice", "type": "TYPE_FAIRY",
+    "template": "AERIAL_ACE", "animation": "SWIFT",
+    "description": "The user lets out a\ncharming cry that cannot\nbe evaded.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 40, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 828, "symbol": "BOOMBURST", "name": "Boomburst", "type": "TYPE_NORMAL",
+    "template": "HYPER_VOICE", "animation": "TACKLE",
+    "description": "The user emits a\nterrible soundwave that\nhits everything around\nit.",
+    "changes": {"power": 140, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 8, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 829, "symbol": "SHIFT_GEAR", "name": "Shift Gear", "type": "TYPE_STEEL",
+    "template": "GROWTH", "animation": "IRON_DEFENSE",
+    "description": "Rotating its gears, the\nuser raises its Attack\nand sharply raises its\nSpeed.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 283}
+  },
+  {
+    "id": 830, "symbol": "STORED_POWER", "name": "Stored Power", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "The user attacks with a\nstored power that grows\nwith each raised stat.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 20, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 287}
+  },
+  {
+    "id": 831, "symbol": "PHANTOM_FORCE", "name": "Phantom Force", "type": "TYPE_GHOST",
+    "template": "SHADOW_FORCE", "animation": "SHADOW_BALL",
+    "description": "The user vanishes, then\nstrikes on the next\nturn, hitting even\nprotected foes.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 17}
+  },
+  {
+    "id": 832, "symbol": "PLAY_NICE", "name": "Play Nice", "type": "TYPE_NORMAL",
+    "template": "GROWL", "animation": "TACKLE",
+    "description": "The target loses its\nwill to fight. This\nlowers its Attack.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 20}
+  },
+  {
+    "id": 833, "symbol": "FINAL_GAMBIT", "name": "Final Gambit", "type": "TYPE_FIGHTING",
+    "template": "HORN_DRILL", "animation": "BRICK_BREAK",
+    "description": "The user risks all,\ndealing damage equal to\nits HP and then fainting\nfrom exhaustion.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 1, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 2, "effect": 286}
+  },
+  {
+    "id": 834, "symbol": "NUZZLE", "name": "Nuzzle", "type": "TYPE_ELECTRIC",
+    "template": "THUNDERBOLT", "animation": "SHOCK_WAVE",
+    "description": "The target is attacked\nwith electrified cheeks\nthat leave it paralyzed.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 20, "accuracy": 100, "pp": 20, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 835, "symbol": "STEELY_HIT", "name": "Steely Hit", "type": "TYPE_STEEL",
+    "template": "POUND", "animation": "IRON_HEAD",
+    "description": "A physical attack in\nwhich the user charges,\nfull body, into the foe.",
+    "changes": {"power": 40, "accuracy": 100, "pp": 35, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 836, "symbol": "GEAR_GRIND", "name": "Gear Grind", "type": "TYPE_STEEL",
+    "template": "DOUBLE_HIT", "animation": "IRON_HEAD",
+    "description": "The user attacks by\nthrowing two steel gears at\nit target. This attack hits\ntwice in a row.",
+    "changes": {"power": 50, "accuracy": 85, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 837, "symbol": "ORIGIN_PULSE", "name": "Origin Pulse", "type": "TYPE_WATER",
+    "template": "POUND", "animation": "WATER_PULSE",
+    "description": "The user attacks\nopposing Pokémon with\ncountless beams of light\nthat glow a deep blue.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 120, "accuracy": 85, "pp": 10, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 838, "symbol": "PRECIPICE_BLADES", "name": "Precipice Blades", "type": "TYPE_GROUND",
+    "template": "POUND", "animation": "EARTH_POWER",
+    "description": "The user attacks opposing\nPokémon by manifesting the\npower of the land in blades\nof stone.",
+    "changes": {"power": 120, "accuracy": 85, "pp": 10, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 839, "symbol": "STEAM_ERUPTION", "name": "Steam Eruption", "type": "TYPE_WATER",
+    "template": "FLAME_WHEEL", "animation": "WATER_PULSE",
+    "description": "The user immerses the\ntarget in superheated\nsteam. This may also\nburn the target.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 120, "accuracy": 95, "pp": 5, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 840, "symbol": "DIAMOND_STORM", "name": "Diamond Storm", "type": "TYPE_ROCK",
+    "template": "METEOR_MASH", "animation": "ROCK_THROW",
+    "description": "The user whips up a storm\nof diamonds to damage the\nfoes. This may also raise\nthe user’s Defense.",
+    "changes": {"power": 100, "accuracy": 95, "pp": 5, "effectChance": 50, "unk8": 4, "priority": 0, "unkB": 18, "effect": 282}
+  },
+  {
+    "id": 841, "symbol": "SLUDGE_WAVE", "name": "Sludge Wave", "type": "TYPE_POISON",
+    "template": "SLUDGE_BOMB", "animation": "SLUDGE_BOMB",
+    "description": "The area around the user\nis swamped by a giant\nsludge wave. It may also\npoison those hit.",
+    "changes": {"power": 95, "accuracy": 100, "pp": 10, "effectChance": 10, "unk8": 8, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 842, "symbol": "ENTRAINMENT", "name": "Entrainment", "type": "TYPE_NORMAL",
+    "template": "ROLE_PLAY", "animation": "TACKLE",
+    "description": "The user dances with an odd\nrhythm, making the target’s\nAbility the same as the\nuser’s Ability.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 291}
+  },
+  {
+    "id": 843, "symbol": "LANDS_WRATH", "name": "Land’s Wrath", "type": "TYPE_GROUND",
+    "template": "POUND", "animation": "EARTH_POWER",
+    "description": "The user gathers energy\nfrom the land and\ndamages the opposing\nPokémon with its power.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 844, "symbol": "OBLIVION_WING", "name": "Oblivion Wing", "type": "TYPE_FLYING",
+    "template": "GIGA_DRAIN", "animation": "AIR_SLASH",
+    "description": "The user absorbs its\ntarget’s HP. The user’s\nHP is restored by over\nhalf the damage.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 295}
+  },
+  {
+    "id": 845, "symbol": "GLACIATE", "name": "Glaciate", "type": "TYPE_ICE",
+    "template": "ICY_WIND", "animation": "ICE_BEAM",
+    "description": "The user attacks by\nblowing freezing cold\nair at opposing Pokémon.\nThis lowers their Speed.",
+    "changes": {"power": 65, "accuracy": 95, "pp": 10, "effectChance": 100, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 846, "symbol": "BOLT_STRIKE", "name": "Bolt Strike", "type": "TYPE_ELECTRIC",
+    "template": "THUNDERBOLT", "animation": "SHOCK_WAVE",
+    "description": "The user surrounds itself\nwith abundant electricity\nthat can paralyze and\ncharges its target.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 130, "accuracy": 85, "pp": 5, "effectChance": 20, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 847, "symbol": "BLUE_FLARE", "name": "Blue Flare", "type": "TYPE_FIRE",
+    "template": "FLAMETHROWER", "animation": "FLAMETHROWER",
+    "description": "The user attacks by\nengulfing the foe in a\nsevere, beautiful, blue\nflame. It may burn the foe.",
+    "changes": {"power": 130, "accuracy": 85, "pp": 5, "effectChance": 20, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 848, "symbol": "V_CREATE", "name": "V-create", "type": "TYPE_FIRE",
+    "template": "CLOSE_COMBAT", "animation": "FLAMETHROWER",
+    "description": "The user hurls the hot\nflame on its forehead.\nIt lowers the user’s\nDef, Sp. Def, and Speed.",
+    "changes": {"power": 180, "accuracy": 95, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 285}
+  },
+  {
+    "id": 849, "symbol": "NOBLE_ROAR", "name": "Noble Roar", "type": "TYPE_NORMAL",
+    "template": "TICKLE", "animation": "TACKLE",
+    "description": "Letting out a noble roar,\nthe user intimidates the\ntarget and lowers its\nAttack and Sp. Atk.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 30, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 292}
+  },
+  {
+    "id": 850, "symbol": "DRAGON_ASCENT", "name": "Dragon Ascent", "type": "TYPE_FLYING",
+    "template": "CLOSE_COMBAT", "animation": "AIR_SLASH",
+    "description": "The user attacks by\ndropping off from the sky\nat high speed. This cuts\nthe user’s Defense and Sp.\nDef.",
+    "changes": {"power": 120, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 851, "symbol": "CONFIDE", "name": "Confide", "type": "TYPE_NORMAL",
+    "template": "GROWL", "animation": "TACKLE",
+    "description": "The user tells the foe a\nsecret and it loses\nconcentration. This\nlowers Sp. Atk.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 20, "effect": 299}
+  },
+  {
+    "id": 852, "symbol": "MYSTICAL_FIRE", "name": "Mystical Fire", "type": "TYPE_FIRE",
+    "template": "MIST_BALL", "animation": "FLAMETHROWER",
+    "description": "The user attacks by\nbreathing a special, hot\nfire. This also lowers the\ntarget’s Sp. Atk stat.",
+    "changes": {"power": 75, "accuracy": 100, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 853, "symbol": "EERIE_IMPULSE", "name": "Eerie Impulse", "type": "TYPE_ELECTRIC",
+    "template": "CHARM", "animation": "SHOCK_WAVE",
+    "description": "The user’s body generates\nan impulse. Exposing the\nfoe to it harshly lowers\nits Sp. Atk stat.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 300}
+  },
+  {
+    "id": 854, "symbol": "HOLD_BACK", "name": "Hold Back", "type": "TYPE_NORMAL",
+    "template": "FALSE_SWIPE", "animation": "TACKLE",
+    "description": "The user holds back when\nit attacks, and the\ntarget is left with at\nleast 1 HP.",
+    "changes": {"power": 40, "accuracy": 100, "pp": 40, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 855, "symbol": "INFESTATION", "name": "Infestation", "type": "TYPE_BUG",
+    "template": "WRAP", "animation": "SILVER_WIND",
+    "description": "The foe is infested and\nattacked for four to\nfive turns. The target\ncan’t flee during this.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 20, "accuracy": 100, "pp": 20, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 856, "symbol": "POWER_UP_PUNCH", "name": "Power-Up Punch", "type": "TYPE_FIGHTING",
+    "template": "METEOR_MASH", "animation": "BRICK_BREAK",
+    "description": "Striking over and over\nhardens the user’s\nfists. Hitting a target\nraises Attack.",
+    "changes": {"power": 40, "accuracy": 100, "pp": 20, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 857, "symbol": "THOUSAND_WAVES", "name": "Thousand Waves", "type": "TYPE_GROUND",
+    "template": "POUND", "animation": "EARTH_POWER",
+    "description": "The user attacks with a\nwave that crawls along\nthe ground. Those hit\ncan’t flee from battle.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18, "effect": 293}
+  },
+  {
+    "id": 858, "symbol": "PARABOLIC_CHARGE", "name": "Parabolic Charge", "type": "TYPE_ELECTRIC",
+    "template": "GIGA_DRAIN", "animation": "SHOCK_WAVE",
+    "description": "The user attacks everything\naround it. The user’s HP is\nrestored by half the\ndamage.",
+    "changes": {"power": 65, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 8, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 859, "symbol": "SEARING_SHOT", "name": "Searing Shot", "type": "TYPE_FIRE",
+    "template": "FLAMETHROWER", "animation": "FLAMETHROWER",
+    "description": "The user torches everything\naround it in an inferno of\nscarlet flames. It may\ncause burns.",
+    "changes": {"power": 100, "accuracy": 100, "pp": 5, "effectChance": 30, "unk8": 8, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 860, "symbol": "ACCELEROCK", "name": "Accelerock", "type": "TYPE_ROCK",
+    "template": "QUICK_ATTACK", "animation": "ROCK_THROW",
+    "description": "The user smashes into\nthe target at high\nspeed. This move always\ngoes first.",
+    "changes": {"power": 40, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 1, "unkB": 19}
+  },
+  {
+    "id": 861, "symbol": "ANCHOR_SHOT", "name": "Anchor Shot", "type": "TYPE_STEEL",
+    "template": "POUND", "animation": "IRON_HEAD",
+    "description": "The user entangles the\ntarget with its anchor\nchain while attacking.\nThe target cannot flee.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 293}
+  },
+  {
+    "id": 862, "symbol": "CLANGING_SCALES", "name": "Clanging Scales", "type": "TYPE_DRAGON",
+    "template": "CLOSE_COMBAT", "animation": "DRAGON_CLAW",
+    "description": "The user rubs its scales\nand makes a huge noise\nto attack. The user’s\nDef stat goes down.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 120, "accuracy": 100, "pp": 5, "effectChance": 100, "unk8": 4, "priority": 0, "unkB": 18, "effect": 284}
+  },
+  {
+    "id": 863, "symbol": "FIRST_IMPRESSION", "name": "First Impression", "type": "TYPE_BUG",
+    "template": "BITE", "animation": "SILVER_WIND",
+    "description": "Although this move has\ngreat power, it only\nworks the first turn the\nuser is in battle.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 2, "unkB": 19, "effect": 294}
+  },
+  {
+    "id": 864, "symbol": "FLEUR_CANNON", "name": "Fleur Cannon", "type": "TYPE_FAIRY",
+    "template": "PSYCHO_BOOST", "animation": "SWIFT",
+    "description": "The user unleashes a strong\nbeam. The attack’s recoil\nharshly lowers the user’s\nSp. Atk stat.",
+    "changes": {"power": 140, "accuracy": 90, "pp": 5, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 865, "symbol": "ICE_HAMMER", "name": "Ice Hammer", "type": "TYPE_ICE",
+    "template": "HAMMER_ARM", "animation": "ICE_BEAM",
+    "description": "The user swings its\nheavy fist. It also\nlowers the user’s Speed.",
+    "changes": {"power": 100, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 866, "symbol": "NATURES_MADNESS", "name": "Nature’s Madness", "type": "TYPE_FAIRY",
+    "template": "SUPER_FANG", "animation": "SWIFT",
+    "description": "The user hits the target\nwith the force of\nnature. It halves the\ntarget’s HP.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 1, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 867, "symbol": "POWER_TRIP", "name": "Power Trip", "type": "TYPE_DARK",
+    "template": "POUND", "animation": "DARK_PULSE",
+    "description": "The user boasts its\nstrength. The more the\nuser’s stats are raised,\nthe greater the power.",
+    "changes": {"power": 20, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 287}
+  },
+  {
+    "id": 868, "symbol": "PRISMATIC_LASER", "name": "Prismatic Laser", "type": "TYPE_PSYCHIC",
+    "template": "HYPER_BEAM", "animation": "PSYBEAM",
+    "description": "The user shoots powerful\nlasers using prism\npower. The user can’t\nmove on the next turn.",
+    "changes": {"power": 160, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 869, "symbol": "SHADOW_BONE", "name": "Shadow Bone", "type": "TYPE_GHOST",
+    "template": "CRUNCH", "animation": "SHADOW_BALL",
+    "description": "The user attacks the foe\nwith a bone of spirit.\nIt may lower the foe’s\nDefense.",
+    "changes": {"power": 85, "accuracy": 100, "pp": 10, "effectChance": 20, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 870, "symbol": "SOLAR_BLADE", "name": "Solar Blade", "type": "TYPE_GRASS",
+    "template": "SOLAR_BEAM", "animation": "MAGICAL_LEAF",
+    "description": "In this two-turn move, the\nuser gathers light and\nfills a blade with light’s\nenergy to attack.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 125, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 871, "symbol": "SPIRIT_SHACKLE", "name": "Spirit Shackle", "type": "TYPE_GHOST",
+    "template": "POUND", "animation": "SHADOW_BALL",
+    "description": "The user attacks while\nstitching the target’s\nshadow to the ground to\nprevent escape.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 293}
+  },
+  {
+    "id": 872, "symbol": "TEARFUL_LOOK", "name": "Tearful Look", "type": "TYPE_NORMAL",
+    "template": "TICKLE", "animation": "TACKLE",
+    "description": "The user gets teary eyed to\nlook pitiful. This lowers\nthe target’s Attack and Sp.\nAtk stats.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 20, "effect": 292}
+  },
+  {
+    "id": 873, "symbol": "ZING_ZAP", "name": "Zing Zap", "type": "TYPE_ELECTRIC",
+    "template": "BITE", "animation": "SHOCK_WAVE",
+    "description": "A strong electric blast\ncrashes down on the\ntarget. This may make\nthe target flinch.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 10, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 874, "symbol": "REFLECT_TYPE", "name": "Reflect Type", "type": "TYPE_NORMAL",
+    "template": "ROLE_PLAY", "animation": "TACKLE",
+    "description": "The user reflects the\ntarget’s type, making it\nthe same type as the\ntarget.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 2, "effect": 291}
+  },
+  {
+    "id": 875, "symbol": "SIMPLE_BEAM", "name": "Simple Beam", "type": "TYPE_NORMAL",
+    "template": "ROLE_PLAY", "animation": "TACKLE",
+    "description": "The user’s mysterious\npsychic wave changes the\ntarget’s Ability to\nSimple.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 291}
+  },
+  {
+    "id": 876, "symbol": "SOAK", "name": "Soak", "type": "TYPE_WATER",
+    "template": "ROLE_PLAY", "animation": "WATER_PULSE",
+    "description": "The user shoots a\ntorrent of water at the\ntarget and changes the\ntarget’s type to Water.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 291}
+  },
+  {
+    "id": 877, "symbol": "MIND_BLOWN", "name": "Mind Blown", "type": "TYPE_FIRE",
+    "template": "HEAD_SMASH", "animation": "FLAMETHROWER",
+    "description": "The user attacks everything\naround it by making its\nhead explode. This also\ndamages the user.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 150, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 8, "priority": 0, "unkB": 18, "effect": 297}
+  },
+  {
+    "id": 878, "symbol": "LIGHT_OF_RUIN", "name": "Light of Ruin", "type": "TYPE_FAIRY",
+    "template": "HEAD_SMASH", "animation": "SWIFT",
+    "description": "The user fires a\npowerful beam of light\nfrom the Eternal Flower.\nThis damages the user.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 140, "accuracy": 90, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 879, "symbol": "DOUBLE_IRON_BASH", "name": "Double Iron Bash", "type": "TYPE_STEEL",
+    "template": "ROCK_BLAST", "animation": "IRON_HEAD",
+    "description": "The user centers its hex\nnut and strikes twice\nwith its arms. It may\ncause flinching.",
+    "changes": {"power": 60, "accuracy": 100, "pp": 5, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 19, "effect": 290}
+  },
+  {
+    "id": 880, "symbol": "CELEBRATE", "name": "Celebrate", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "SPLASH",
+    "description": "The Pokémon\ncongratulates you on\nyour special day!",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 40, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 0, "effect": 298}
+  },
+  {
+    "id": 881, "symbol": "HOLD_HANDS", "name": "Hold Hands", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "HELPING_HAND",
+    "description": "The user and an ally\nhold hands. This makes\nthem very happy.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 40, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 0, "effect": 298}
+  },
+  {
+    "id": 882, "symbol": "MAGIC_POWDER", "name": "Magic Powder", "type": "TYPE_PSYCHIC",
+    "template": "ROLE_PLAY", "animation": "PSYBEAM",
+    "description": "The target becomes a\nPsychic type.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 291}
+  },
+  {
+    "id": 883, "symbol": "SNAP_TRAP", "name": "Snap Trap", "type": "TYPE_GRASS",
+    "template": "WRAP", "animation": "MAGICAL_LEAF",
+    "description": "A snapping trap holds\nand damages the foe for\nseveral turns.",
+    "changes": {"power": 35, "accuracy": 100, "pp": 15, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 884, "symbol": "PYRO_BALL", "name": "Pyro Ball", "type": "TYPE_FIRE",
+    "template": "FLAMETHROWER", "animation": "FLAMETHROWER",
+    "description": "The user kicks a burning\nball. It may also burn\nthe target.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 120, "accuracy": 90, "pp": 5, "effectChance": 10, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 885, "symbol": "BRANCH_POKE", "name": "Branch Poke", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "VINE_WHIP",
+    "description": "The user pokes the\ntarget with a sharp\nbranch.",
+    "changes": {"power": 40, "accuracy": 100, "pp": 40, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 886, "symbol": "OVERDRIVE", "name": "Overdrive", "type": "TYPE_ELECTRIC",
+    "template": "HYPER_VOICE", "animation": "SHOCK_WAVE",
+    "description": "The user twangs its\nguitar, which causes an\necho and strong\nvibrations.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 887, "symbol": "GRAV_APPLE", "name": "Grav Apple", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "MAGICAL_LEAF",
+    "description": "A falling apple lowers\nDefense. Gravity\nincreases its power.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18, "effect": 296}
+  },
+  {
+    "id": 888, "symbol": "STRANGE_STEAM", "name": "Strange Steam", "type": "TYPE_FAIRY",
+    "template": "SIGNAL_BEAM", "animation": "SWIFT",
+    "description": "The user releases a\nstrange vapor that may\nconfuse the foe.",
+    "changes": {"power": 90, "accuracy": 95, "pp": 10, "effectChance": 20, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 889, "symbol": "METEOR_ASSAULT", "name": "Meteor Assault", "type": "TYPE_FIGHTING",
+    "template": "HYPER_BEAM", "animation": "BRICK_BREAK",
+    "description": "After a powerful strike,\nthe user must recharge.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 150, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 890, "symbol": "ETERNABEAM", "name": "Eternabeam", "type": "TYPE_DRAGON",
+    "template": "HYPER_BEAM", "animation": "DRAGON_CLAW",
+    "description": "Eternatus’s most\npowerful attack. The\nuser must rest on the\nnext turn.",
+    "changes": {"power": 160, "accuracy": 90, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 891, "symbol": "STEEL_BEAM", "name": "Steel Beam", "type": "TYPE_STEEL",
+    "template": "HEAD_SMASH", "animation": "IRON_HEAD",
+    "description": "A steel beam strikes the\nfoe at a cost of half\nthe user’s maximum HP.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 140, "accuracy": 95, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 297}
+  },
+  {
+    "id": 892, "symbol": "SKITTER_SMACK", "name": "Skitter Smack", "type": "TYPE_BUG",
+    "template": "MIST_BALL", "animation": "SILVER_WIND",
+    "description": "The user slips behind\nthe target and lowers\nits Sp. Atk.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 70, "accuracy": 90, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 893, "symbol": "FLIP_TURN", "name": "Flip Turn", "type": "TYPE_WATER",
+    "template": "U_TURN", "animation": "WATER_PULSE",
+    "description": "After attacking, the\nuser switches places\nwith a party Pokémon.",
+    "changes": {"power": 60, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 894, "symbol": "DUAL_WINGBEAT", "name": "Dual Wingbeat", "type": "TYPE_FLYING",
+    "template": "DOUBLE_HIT", "animation": "AIR_SLASH",
+    "description": "The user strikes twice\nwith its wings.",
+    "changes": {"power": 40, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 895, "symbol": "SCORCHING_SANDS", "name": "Scorching Sands", "type": "TYPE_GROUND",
+    "template": "FLAME_WHEEL", "animation": "EARTH_POWER",
+    "description": "Scorching sand may burn\nthe target and thaws a\nfrozen user.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 70, "accuracy": 100, "pp": 10, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 896, "symbol": "WICKED_BLOW", "name": "Wicked Blow", "type": "TYPE_DARK",
+    "template": "SLASH", "animation": "NIGHT_SLASH",
+    "description": "The user lands a\npowerful punch for a\ncritical hit.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 280}
+  },
+  {
+    "id": 897, "symbol": "SURGING_STRIKES", "name": "Surging Strikes", "type": "TYPE_WATER",
+    "template": "DOUBLE_HIT", "animation": "WATER_PULSE",
+    "description": "The user strikes three\ntimes. Each strike is a\ncritical hit.",
+    "changes": {"power": 25, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 289}
+  },
+  {
+    "id": 898, "symbol": "FREEZING_GLARE", "name": "Freezing Glare", "type": "TYPE_PSYCHIC",
+    "template": "ICE_BEAM", "animation": "PSYBEAM",
+    "description": "The user fires psychic\npower from its eyes. The\nfoe may freeze.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 20, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 899, "symbol": "THUNDEROUS_KICK", "name": "Thunderous Kick", "type": "TYPE_FIGHTING",
+    "template": "CRUNCH", "animation": "BRICK_BREAK",
+    "description": "A lightning-fast kick\nlowers the target’s\nDefense.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 900, "symbol": "FIERY_WRATH", "name": "Fiery Wrath", "type": "TYPE_DARK",
+    "template": "BITE", "animation": "DARK_PULSE",
+    "description": "A wave of wicked energy\nmay make opposing\nPokémon flinch.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 90, "accuracy": 100, "pp": 10, "effectChance": 20, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 901, "symbol": "THUNDER_CAGE", "name": "Thunder Cage", "type": "TYPE_ELECTRIC",
+    "template": "WRAP", "animation": "SHOCK_WAVE",
+    "description": "Electricity traps and\ndamages the foe for\nseveral turns.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 90, "pp": 15, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 902, "symbol": "DRAGON_ENERGY", "name": "Dragon Energy", "type": "TYPE_DRAGON",
+    "template": "ERUPTION", "animation": "DRAGON_PULSE",
+    "description": "The user’s remaining HP\ndetermines this attack’s\npower.",
+    "changes": {"power": 150, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 903, "symbol": "ASTRAL_BARRAGE", "name": "Astral Barrage", "type": "TYPE_GHOST",
+    "template": "POUND", "animation": "SHADOW_BALL",
+    "description": "The user attacks\nopposing Pokémon with\nsmall, ghostly entities.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 120, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 904, "symbol": "GLACIAL_LANCE", "name": "Glacial Lance", "type": "TYPE_ICE",
+    "template": "POUND", "animation": "ICE_BEAM",
+    "description": "The user hurls an ice\nlance at opposing\nPokémon.",
+    "changes": {"power": 130, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 905, "symbol": "DRAGON_TAIL", "name": "Dragon Tail", "type": "TYPE_DRAGON",
+    "template": "ROAR", "animation": "DRAGON_CLAW",
+    "description": "The foe is made to\nswitch out with an ally.\nIn the wild, the battle\nends.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 60, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": -6, "unkB": 19, "effect": 303}
+  },
+  {
+    "id": 906, "symbol": "CIRCLE_THROW", "name": "Circle Throw", "type": "TYPE_FIGHTING",
+    "template": "ROAR", "animation": "BRICK_BREAK",
+    "description": "The foe is made to\nswitch out with an ally.\nIn the wild, the battle\nends.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 60, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": -6, "unkB": 19, "effect": 303}
+  },
+  {
+    "id": 907, "symbol": "PSYSHOCK", "name": "Psyshock", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "An odd psychic wave\nattacks the target. This\nattack does physical\ndamage.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 100, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 908, "symbol": "PSYSTRIKE", "name": "Psystrike", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "An odd psychic wave\nattacks the target. This\nattack does physical\ndamage.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 100, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 909, "symbol": "HEAVY_SLAM", "name": "Heavy Slam", "type": "TYPE_STEEL",
+    "template": "POUND", "animation": "IRON_HEAD",
+    "description": "The user slams into the\ntarget. The greater the\nweight difference, the\ngreater the damage.",
+    "changes": {"power": 1, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 910, "symbol": "SYNCHRONOISE", "name": "Synchronoise", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "Using an odd shock wave,\nthe user damages same-\ntype Pokémon in the\nsurrounding area.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 120, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 8, "priority": 0, "unkB": 18, "effect": 301}
+  },
+  {
+    "id": 911, "symbol": "ELECTRO_BALL", "name": "Electro Ball", "type": "TYPE_ELECTRIC",
+    "template": "POUND", "animation": "SHOCK_WAVE",
+    "description": "The user hurls an electric\norb. The faster the user is\nthan the foe, the greater\nthe damage.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 1, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 912, "symbol": "FOUL_PLAY", "name": "Foul Play", "type": "TYPE_DARK",
+    "template": "POUND", "animation": "DARK_PULSE",
+    "description": "The user turns the foe’s\npower against it. This\nuses the foe’s Attack\nstat.",
+    "changes": {"power": 95, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 913, "symbol": "HEAT_CRASH", "name": "Heat Crash", "type": "TYPE_FIRE",
+    "template": "POUND", "animation": "FLAMETHROWER",
+    "description": "The user slams down with\nfire. The more the user\noutweighs the foe, the\ngreater the damage.",
+    "changes": {"power": 1, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 914, "symbol": "SECRET_SWORD", "name": "Secret Sword", "type": "TYPE_FIGHTING",
+    "template": "POUND", "animation": "BRICK_BREAK",
+    "description": "The user cuts with its long\nhorn. The odd power in the\nhorn does physical damage\nto the foe.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 85, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 915, "symbol": "SPEED_SWAP", "name": "Speed Swap", "type": "TYPE_PSYCHIC",
+    "template": "ROLE_PLAY", "animation": "PSYBEAM",
+    "description": "The user exchanges Speed\nstats with the target.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 302}
+  },
+  {
+    "id": 916, "symbol": "GUARD_SPLIT", "name": "Guard Split", "type": "TYPE_PSYCHIC",
+    "template": "ROLE_PLAY", "animation": "PSYBEAM",
+    "description": "The user employs its\npsychic power to average\nits Defense and Sp. Def\nstats with the target.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 2, "effect": 302}
+  },
+  {
+    "id": 917, "symbol": "POWER_SPLIT", "name": "Power Split", "type": "TYPE_PSYCHIC",
+    "template": "ROLE_PLAY", "animation": "PSYBEAM",
+    "description": "The user employs its\npsychic power to average\nits Attack and Sp. Atk\nstats with the target.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 2, "effect": 302}
+  },
+  {
+    "id": 918, "symbol": "BODY_PRESS", "name": "Body Press", "type": "TYPE_FIGHTING",
+    "template": "POUND", "animation": "BRICK_BREAK",
+    "description": "The user’s Defense\ndetermines the damage\ndealt by this attack.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 919, "symbol": "ELECTRIC_TERRAIN", "name": "Electric Terrain", "type": "TYPE_ELECTRIC",
+    "template": "MIST", "animation": "SHOCK_WAVE",
+    "description": "The user electrifies the\nground for five turns,\npowering up Electric\nmoves and eluding sleep.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 0, "effect": 304}
+  },
+  {
+    "id": 920, "symbol": "GRASSY_TERRAIN", "name": "Grassy Terrain", "type": "TYPE_GRASS",
+    "template": "MIST", "animation": "MAGICAL_LEAF",
+    "description": "The user turns the\nground to grass for five\nturns, powering up Grass\nmoves and restoring HP.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 0, "effect": 304}
+  },
+  {
+    "id": 921, "symbol": "MISTY_TERRAIN", "name": "Misty Terrain", "type": "TYPE_FAIRY",
+    "template": "MIST", "animation": "SWIFT",
+    "description": "The user covers the ground\nin mist for five turns,\nhalving Dragon moves and\npreventing status.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 0, "effect": 304}
+  },
+  {
+    "id": 922, "symbol": "PSYCHIC_TERRAIN", "name": "Psychic Terrain", "type": "TYPE_PSYCHIC",
+    "template": "MIST", "animation": "PSYBEAM",
+    "description": "The user makes the ground\nweird for five turns,\nboosting Psychic moves and\nblocking priority.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 0, "effect": 304}
+  },
+  {
+    "id": 923, "symbol": "RISING_VOLTAGE", "name": "Rising Voltage", "type": "TYPE_ELECTRIC",
+    "template": "POUND", "animation": "SHOCK_WAVE",
+    "description": "The attack doubles in\npower if its target is\non Electric Terrain.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 70, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 924, "symbol": "HURRICANE", "name": "Hurricane", "type": "TYPE_FLYING",
+    "template": "THUNDER", "animation": "AIR_SLASH",
+    "description": "The foe is caught in a\nfierce wind. It may also\nconfuse the foe.",
+    "changes": {"power": 120, "accuracy": 70, "pp": 10, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 925, "symbol": "FLAME_BURST", "name": "Flame Burst", "type": "TYPE_FIRE",
+    "template": "POUND", "animation": "FLAMETHROWER",
+    "description": "The user attacks the foe\nwith a bursting flame.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 70, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 307}
+  },
+  {
+    "id": 926, "symbol": "HEAL_PULSE", "name": "Heal Pulse", "type": "TYPE_PSYCHIC",
+    "template": "RECOVER", "animation": "PSYBEAM",
+    "description": "The user emits a healing\npulse that restores a\ntarget’s HP by up to\nhalf.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 6, "effect": 308}
+  },
+  {
+    "id": 927, "symbol": "INCINERATE", "name": "Incinerate", "type": "TYPE_FIRE",
+    "template": "POUND", "animation": "FLAMETHROWER",
+    "description": "The user burns the foe\ncompletely, rendering a\nheld Gem or Berry\nuseless.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 60, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18, "effect": 307}
+  },
+  {
+    "id": 928, "symbol": "FREEZE_SHOCK", "name": "Freeze Shock", "type": "TYPE_ICE",
+    "template": "SKY_ATTACK", "animation": "ICE_BEAM",
+    "description": "A two-turn attack that hits\nthe foe with electrically\ncharged ice. It may\nparalyze the foe.",
+    "changes": {"power": 140, "accuracy": 90, "pp": 5, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18, "effect": 306}
+  },
+  {
+    "id": 929, "symbol": "ICE_BURN", "name": "Ice Burn", "type": "TYPE_ICE",
+    "template": "SKY_ATTACK", "animation": "ICE_BEAM",
+    "description": "A two-turn attack that\nsurrounds the foe with\nultracold, freezing wind.\nIt may burn the foe.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 140, "accuracy": 90, "pp": 5, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18, "effect": 306}
+  },
+  {
+    "id": 930, "symbol": "FELL_STINGER", "name": "Fell Stinger", "type": "TYPE_BUG",
+    "template": "POUND", "animation": "SILVER_WIND",
+    "description": "When the user knocks out\na target with this move,\nthe user’s Attack stat\nrises drastically.",
+    "changes": {"power": 50, "accuracy": 100, "pp": 25, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19, "effect": 307}
+  },
+  {
+    "id": 931, "symbol": "TOPSY_TURVY", "name": "Topsy-Turvy", "type": "TYPE_DARK",
+    "template": "TICKLE", "animation": "DARK_PULSE",
+    "description": "All stat changes affecting\nthe target turn topsy-turvy\nand become the opposite of\nthem.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 309}
+  },
+  {
+    "id": 932, "symbol": "BURN_UP", "name": "Burn Up", "type": "TYPE_FIRE",
+    "template": "POUND", "animation": "FLAMETHROWER",
+    "description": "The user burns itself\nout. After using this\nmove, the user will no\nlonger be Fire type.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 140, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 307}
+  },
+  {
+    "id": 933, "symbol": "FLORAL_HEALING", "name": "Floral Healing", "type": "TYPE_FAIRY",
+    "template": "RECOVER", "animation": "SWIFT",
+    "description": "The user restores up to\nhalf the max HP of the\ntarget. It restores more\nHP on Grassy Terrain.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 6, "effect": 308}
+  },
+  {
+    "id": 934, "symbol": "POLLEN_PUFF", "name": "Pollen Puff", "type": "TYPE_BUG",
+    "template": "POUND", "animation": "SILVER_WIND",
+    "description": "The user attacks the foe\nwith exploding pollen\npuff. If target is an\nally, it heals instead.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 90, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 308}
+  },
+  {
+    "id": 935, "symbol": "SHORE_UP", "name": "Shore Up", "type": "TYPE_GROUND",
+    "template": "RECOVER", "animation": "EARTH_POWER",
+    "description": "The user regains up to\nhalf of its max HP. It\nrestores more HP in a\nsandstorm.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 308}
+  },
+  {
+    "id": 936, "symbol": "SPARKLING_ARIA", "name": "Sparkling Aria", "type": "TYPE_WATER",
+    "template": "POUND", "animation": "WATER_PULSE",
+    "description": "The user bursts into\nsong, emitting bubbles.\nAny burnt Pokémon will\nbe healed.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 90, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 8, "priority": 0, "unkB": 18, "effect": 310}
+  },
+  {
+    "id": 937, "symbol": "STRENGTH_SAP", "name": "Strength Sap", "type": "TYPE_GRASS",
+    "template": "RECOVER", "animation": "MAGICAL_LEAF",
+    "description": "The user drains HP equal\nto the foe’s Attack\nstat. It also lowers the\nfoe’s Attack stat.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 308}
+  },
+  {
+    "id": 938, "symbol": "TOXIC_THREAD", "name": "Toxic Thread", "type": "TYPE_POISON",
+    "template": "TICKLE", "animation": "SLUDGE_BOMB",
+    "description": "The user shoots poisonous\nthreads to poison the\ntarget and lower the\ntarget’s Speed stat.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 309}
+  },
+  {
+    "id": 939, "symbol": "AROMATIC_MIST", "name": "Aromatic Mist", "type": "TYPE_FAIRY",
+    "template": "TICKLE", "animation": "SWIFT",
+    "description": "The user raises the Sp.\nDef stat of an ally\nPokémon by using a\nmysterious aroma.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 256, "priority": 0, "unkB": 0, "effect": 309}
+  },
+  {
+    "id": 940, "symbol": "VENOM_DRENCH", "name": "Venom Drench", "type": "TYPE_POISON",
+    "template": "TICKLE", "animation": "SLUDGE_BOMB",
+    "description": "The user sprays a poisonous\nliquid that lowers Attack,\nSp. Atk, and Speed of\npoisoned foes.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 22, "effect": 309}
+  },
+  {
+    "id": 941, "symbol": "HAPPY_HOUR", "name": "Happy Hour", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "Using Happy Hour doubles\nthe amount of prize\nmoney received after\nbattle.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 30, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 0, "effect": 318}
+  },
+  {
+    "id": 942, "symbol": "DYNAMAX_CANNON", "name": "Dynamax Cannon", "type": "TYPE_DRAGON",
+    "template": "POUND", "animation": "DRAGON_CLAW",
+    "description": "The attack deals double\ndamage to a Dynamaxed\ntarget.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 2}
+  },
+  {
+    "id": 943, "symbol": "JAW_LOCK", "name": "Jaw Lock", "type": "TYPE_DARK",
+    "template": "POUND", "animation": "DARK_PULSE",
+    "description": "The user bites the foe,\npreventing either from\nescaping.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 311}
+  },
+  {
+    "id": 944, "symbol": "NO_RETREAT", "name": "No Retreat", "type": "TYPE_FIGHTING",
+    "template": "POUND", "animation": "BRICK_BREAK",
+    "description": "The user raises all five\ncombat stats and loses\nthe ability to switch.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 5, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 320}
+  },
+  {
+    "id": 945, "symbol": "CLANGOROUS_SOUL", "name": "Clangorous Soul", "type": "TYPE_DRAGON",
+    "template": "POUND", "animation": "DRAGON_CLAW",
+    "description": "The user spends a third\nof its HP to raise its\nfive combat stats.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 319}
+  },
+  {
+    "id": 946, "symbol": "DECORATE", "name": "Decorate", "type": "TYPE_FAIRY",
+    "template": "TICKLE", "animation": "SWIFT",
+    "description": "The target’s Attack and\nSp. Atk rise sharply.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 0, "effect": 309}
+  },
+  {
+    "id": 947, "symbol": "BEHEMOTH_BLADE", "name": "Behemoth Blade", "type": "TYPE_STEEL",
+    "template": "POUND", "animation": "IRON_HEAD",
+    "description": "This blade deals double\ndamage to a Dynamaxed\ntarget.",
+    "changes": {"power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 948, "symbol": "BEHEMOTH_BASH", "name": "Behemoth Bash", "type": "TYPE_STEEL",
+    "template": "POUND", "animation": "IRON_HEAD",
+    "description": "This strike deals double\ndamage to a Dynamaxed\ntarget.",
+    "changes": {"power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 949, "symbol": "STEEL_ROLLER", "name": "Steel Roller", "type": "TYPE_STEEL",
+    "template": "POUND", "animation": "IRON_HEAD",
+    "description": "The user destroys the\nterrain. It fails if no\nterrain is active.",
+    "changes": {"power": 130, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 313}
+  },
+  {
+    "id": 950, "symbol": "SCALE_SHOT", "name": "Scale Shot", "type": "TYPE_DRAGON",
+    "template": "POUND", "animation": "DRAGON_CLAW",
+    "description": "The user strikes two to\nfive times. Its Speed\nrises and Defense falls.",
+    "changes": {"power": 25, "accuracy": 90, "pp": 25, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 312}
+  },
+  {
+    "id": 951, "symbol": "MISTY_EXPLOSION", "name": "Misty Explosion", "type": "TYPE_FAIRY",
+    "template": "POUND", "animation": "SWIFT",
+    "description": "The user faints in an\nexplosion. Misty Terrain\nboosts its power.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 8, "priority": 0, "unkB": 18, "effect": 314}
+  },
+  {
+    "id": 952, "symbol": "BURNING_JEALOUSY", "name": "Burning Jealousy", "type": "TYPE_FIRE",
+    "template": "POUND", "animation": "FLAMETHROWER",
+    "description": "The user burns foes\nwhose stats were raised\nthis turn.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 70, "accuracy": 100, "pp": 5, "effectChance": 100, "unk8": 4, "priority": 0, "unkB": 18, "effect": 315}
+  },
+  {
+    "id": 953, "symbol": "POLTERGEIST", "name": "Poltergeist", "type": "TYPE_GHOST",
+    "template": "POUND", "animation": "SHADOW_BALL",
+    "description": "The user attacks with\nthe target’s held item.\nAn item is needed.",
+    "changes": {"power": 110, "accuracy": 90, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 305}
+  },
+  {
+    "id": 954, "symbol": "CORROSIVE_GAS", "name": "Corrosive Gas", "type": "TYPE_POISON",
+    "template": "POUND", "animation": "SLUDGE_BOMB",
+    "description": "A corrosive cloud ruins\nheld items nearby.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 40, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 20, "effect": 317}
+  },
+  {
+    "id": 955, "symbol": "COACHING", "name": "Coaching", "type": "TYPE_FIGHTING",
+    "template": "TICKLE", "animation": "BRICK_BREAK",
+    "description": "The user raises its\nally’s Attack and\nDefense.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 256, "priority": 0, "unkB": 0, "effect": 309}
+  },
+  {
+    "id": 956, "symbol": "TRIPLE_AXEL", "name": "Triple Axel", "type": "TYPE_ICE",
+    "template": "POUND", "animation": "ICE_BEAM",
+    "description": "Up to three kicks land\nwith increasing power.",
+    "changes": {"power": 20, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 316}
+  },
+  {
+    "id": 957, "symbol": "EERIE_SPELL", "name": "Eerie Spell", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "A spell strikes the foe\nand drains three PP from\nits last move.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 90, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 307}
+  },
+  {
+    "id": 958, "symbol": "RETALIATE", "name": "Retaliate", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "If an ally fainted in\nthe previous turn, this\nattack’s damage\nincreases.",
+    "changes": {"power": 70, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 331}
+  },
+  {
+    "id": 959, "symbol": "FREEZE_DRY", "name": "Freeze-Dry", "type": "TYPE_ICE",
+    "template": "ICE_BEAM", "animation": "ICE_BEAM",
+    "description": "An attack which may leave\nthe foe with frostbite. It\nis also super effective on\nWater-types.",
+    "changes": {"power": 70, "accuracy": 100, "pp": 20, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 960, "symbol": "CHIP_AWAY", "name": "Chip Away", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "An attack which is not\naffected by the target’s\nstat changes.",
+    "changes": {"power": 70, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 321}
+  },
+  {
+    "id": 961, "symbol": "HYPERSPACE_HOLE", "name": "Hyperspace Hole", "type": "TYPE_PSYCHIC",
+    "template": "SHADOW_FORCE", "animation": "PSYBEAM",
+    "description": "The user attacks from a\nhyperspace hole, hitting\neven protected targets.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 0, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 16, "effect": 322}
+  },
+  {
+    "id": 962, "symbol": "HYPERSPACE_FURY", "name": "Hyperspace Fury", "type": "TYPE_DARK",
+    "template": "SHADOW_FORCE", "animation": "DARK_PULSE",
+    "description": "The target is hit with many\narms. This hits protected\nfoes, and lowers the user’s\nDefense.",
+    "changes": {"power": 100, "accuracy": 0, "pp": 5, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 16, "effect": 322}
+  },
+  {
+    "id": 963, "symbol": "AUTOTOMIZE", "name": "Autotomize", "type": "TYPE_STEEL",
+    "template": "POUND", "animation": "IRON_HEAD",
+    "description": "The user sheds part of\nits body to make itself\nlighter and sharply\nraise its Speed stat.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 325}
+  },
+  {
+    "id": 964, "symbol": "SACRED_SWORD", "name": "Sacred Sword", "type": "TYPE_FIGHTING",
+    "template": "POUND", "animation": "BRICK_BREAK",
+    "description": "The user attacks by\nslicing with a long\nhorn. The target’s stat\nchanges are ignored.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 321}
+  },
+  {
+    "id": 965, "symbol": "FUSION_FLARE", "name": "Fusion Flare", "type": "TYPE_FIRE",
+    "template": "POUND", "animation": "FLAMETHROWER",
+    "description": "The user brings down a\nhuge flame. It does more\ndamage when influenced\nby an enormous bolt.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 330}
+  },
+  {
+    "id": 966, "symbol": "FUSION_BOLT", "name": "Fusion Bolt", "type": "TYPE_ELECTRIC",
+    "template": "POUND", "animation": "SHOCK_WAVE",
+    "description": "The user throws down a\ngiant bolt. It does more\ndamage when influenced\nby an enormous flame.",
+    "changes": {"power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 330}
+  },
+  {
+    "id": 967, "symbol": "DARKEST_LARIAT", "name": "Darkest Lariat", "type": "TYPE_DARK",
+    "template": "POUND", "animation": "DARK_PULSE",
+    "description": "The user swings both arms\nand hits the target. The\ntarget’s stat changes are\nignored.",
+    "changes": {"power": 85, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 321}
+  },
+  {
+    "id": 968, "symbol": "LASER_FOCUS", "name": "Laser Focus", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user concentrates\nintensely. The attack on\nthe next turn always\nresults in a critical hit.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 30, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 323}
+  },
+  {
+    "id": 969, "symbol": "MOONGEIST_BEAM", "name": "Moongeist Beam", "type": "TYPE_GHOST",
+    "template": "POUND", "animation": "SHADOW_BALL",
+    "description": "The user emits a sinister\nray. This can be used on\nthe target regardless of\nits Ability.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 970, "symbol": "PURIFY", "name": "Purify", "type": "TYPE_POISON",
+    "template": "POUND", "animation": "SLUDGE_BOMB",
+    "description": "The user heals the target’s\nstatus condition. If this\nsucceeds, it also heals the\nuser’s HP.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 6, "effect": 326}
+  },
+  {
+    "id": 971, "symbol": "REVELATION_DANCE", "name": "Revelation Dance", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user attacks the target\nby dancing very hard. The\nuser’s type determines this\nmove’s type.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 90, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 972, "symbol": "SUNSTEEL_STRIKE", "name": "Sunsteel Strike", "type": "TYPE_STEEL",
+    "template": "POUND", "animation": "IRON_HEAD",
+    "description": "The user slams the target\nwith a meteor force. This\nmove disregards the\ntarget’s Ability.",
+    "changes": {"power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 973, "symbol": "THROAT_CHOP", "name": "Throat Chop", "type": "TYPE_DARK",
+    "template": "POUND", "animation": "DARK_PULSE",
+    "description": "The user attacks the foe’s\nthroat to prevent it from\nusing moves that emit sound\nfor two turns.",
+    "changes": {"power": 80, "accuracy": 100, "pp": 15, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19, "effect": 332}
+  },
+  {
+    "id": 974, "symbol": "MAGIC_ROOM", "name": "Magic Room", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "The user creates a bizarre\narea in which Pokémon’s\nheld items lose effect for\nfive turns.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 16, "effect": 324}
+  },
+  {
+    "id": 975, "symbol": "WONDER_ROOM", "name": "Wonder Room", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "The user creates a bizarre\narea where Pokémon’s\nDefense and Sp. Def swap\nfor five turns.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 16, "effect": 324}
+  },
+  {
+    "id": 976, "symbol": "BESTOW", "name": "Bestow", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user passes its held\nitem to the target when\nthe target isn’t holding\nan item.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 16, "effect": 328}
+  },
+  {
+    "id": 977, "symbol": "ION_DELUGE", "name": "Ion Deluge", "type": "TYPE_ELECTRIC",
+    "template": "POUND", "animation": "SHOCK_WAVE",
+    "description": "The user disperses\nelectrically charged\nparticles, changing Normal-\nto Electric- type moves.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 25, "effectChance": 0, "unk8": 16, "priority": 1, "unkB": 0, "effect": 329}
+  },
+  {
+    "id": 978, "symbol": "PLASMA_FISTS", "name": "Plasma Fists", "type": "TYPE_ELECTRIC",
+    "template": "POUND", "animation": "SHOCK_WAVE",
+    "description": "The user attacks with\nelectrically charged fists.\nThis makes Normal-type\nmoves Electric-type.",
+    "changes": {"power": 100, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 329}
+  },
+  {
+    "id": 979, "symbol": "ELECTRIFY", "name": "Electrify", "type": "TYPE_ELECTRIC",
+    "template": "POUND", "animation": "SHOCK_WAVE",
+    "description": "If the target is\nelectrified before its move\nin the turn, the target’s\nmove becomes Electric.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 329}
+  },
+  {
+    "id": 980, "symbol": "TAR_SHOT", "name": "Tar Shot", "type": "TYPE_ROCK",
+    "template": "POUND", "animation": "ROCK_THROW",
+    "description": "Sticky tar slows the\ntarget and makes it\nvulnerable to Fire.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 333}
+  },
+  {
+    "id": 981, "symbol": "BOLT_BEAK", "name": "Bolt Beak", "type": "TYPE_ELECTRIC",
+    "template": "POUND", "animation": "SHOCK_WAVE",
+    "description": "This electric strike\ndoubles in power if the\nuser moves first.",
+    "changes": {"power": 85, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 982, "symbol": "FISHIOUS_REND", "name": "Fishious Rend", "type": "TYPE_WATER",
+    "template": "POUND", "animation": "WATER_PULSE",
+    "description": "This bite doubles in\npower if the user moves\nbefore the target.",
+    "changes": {"power": 85, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 983, "symbol": "LIFE_DEW", "name": "Life Dew", "type": "TYPE_WATER",
+    "template": "POUND", "animation": "WATER_PULSE",
+    "description": "The user and its ally\nregain a quarter of\ntheir maximum HP.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 32, "priority": 0, "unkB": 8, "effect": 327}
+  },
+  {
+    "id": 984, "symbol": "TERRAIN_PULSE", "name": "Terrain Pulse", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "Terrain changes the\npower and type of this\nattack.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 50, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 985, "symbol": "JUNGLE_HEALING", "name": "Jungle Healing", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "MAGICAL_LEAF",
+    "description": "The user heals itself\nand its ally and cures\ntheir status problems.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 32, "priority": 0, "unkB": 0, "effect": 327}
+  },
+  {
+    "id": 986, "symbol": "GEOMANCY", "name": "Geomancy", "type": "TYPE_FAIRY",
+    "template": "SKY_ATTACK", "animation": "SWIFT",
+    "description": "The user’s Sp. Atk, Sp.\nDef, and Speed rise\nsharply on the second\nturn.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 0, "effect": 335}
+  },
+  {
+    "id": 987, "symbol": "FLOWER_SHIELD", "name": "Flower Shield", "type": "TYPE_FAIRY",
+    "template": "HELPING_HAND", "animation": "SWIFT",
+    "description": "The Defense stat of all\nGrass-type Pokémon is\nraised by a strange\npower.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 0, "effect": 344}
+  },
+  {
+    "id": 988, "symbol": "ROTOTILLER", "name": "Rototiller", "type": "TYPE_GROUND",
+    "template": "HELPING_HAND", "animation": "EARTH_POWER",
+    "description": "The Attack and Sp. Atk\nstats of all Grass-type\nPokémon are raised.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 0, "effect": 344}
+  },
+  {
+    "id": 989, "symbol": "STICKY_WEB", "name": "Sticky Web", "type": "TYPE_BUG",
+    "template": "SPIKES", "animation": "SILVER_WIND",
+    "description": "A sticky net is woven\naround the foe’s party\nto slow foes switching\nin.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 128, "priority": 0, "unkB": 4, "effect": 337}
+  },
+  {
+    "id": 990, "symbol": "ROUND", "name": "Round", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user attacks with a\nsong. Others can join\nin, doing more damage.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 60, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 342}
+  },
+  {
+    "id": 991, "symbol": "SMACK_DOWN", "name": "Smack Down", "type": "TYPE_ROCK",
+    "template": "POUND", "animation": "ROCK_THROW",
+    "description": "A projectile is thrown\nat the opponent. A\nflying Pokémon will fall\nto the ground.",
+    "changes": {"power": 50, "accuracy": 100, "pp": 15, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18, "effect": 340}
+  },
+  {
+    "id": 992, "symbol": "KINGS_SHIELD", "name": "King’s Shield", "type": "TYPE_STEEL",
+    "template": "PROTECT", "animation": "IRON_HEAD",
+    "description": "The user protects itself\nfrom damage, and harshly\nlowers the foe’s Attack\nif it makes contact.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 4, "unkB": 0}
+  },
+  {
+    "id": 993, "symbol": "ECHOED_VOICE", "name": "Echoed Voice", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user attacks the\ntarget with a harsh\necho. If used every\nturn, power increases.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 40, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 342}
+  },
+  {
+    "id": 994, "symbol": "CORE_ENFORCER", "name": "Core Enforcer", "type": "TYPE_DRAGON",
+    "template": "POUND", "animation": "DRAGON_CLAW",
+    "description": "If the target has already\nused its move this turn, it\nnullifies the effect of its\nAbility.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 100, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18, "effect": 341}
+  },
+  {
+    "id": 995, "symbol": "SPIKY_SHIELD", "name": "Spiky Shield", "type": "TYPE_GRASS",
+    "template": "PROTECT", "animation": "MAGICAL_LEAF",
+    "description": "Aside from protecting the\nuser from attacks, this\nalso damages attackers who\nmake contact.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 4, "unkB": 0}
+  },
+  {
+    "id": 996, "symbol": "THOUSAND_ARROWS", "name": "Thousand Arrows", "type": "TYPE_GROUND",
+    "template": "POUND", "animation": "EARTH_POWER",
+    "description": "This move also hits\nopposing Pokémon in the\nair. They are knocked\ndown to the ground.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 4, "priority": 0, "unkB": 18, "effect": 340}
+  },
+  {
+    "id": 997, "symbol": "AURORA_VEIL", "name": "Aurora Veil", "type": "TYPE_ICE",
+    "template": "REFLECT", "animation": "ICE_BEAM",
+    "description": "This move reduces damage\nfrom physical and special\nmoves for five turns during\na hailstorm.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 32, "priority": 0, "unkB": 8, "effect": 338}
+  },
+  {
+    "id": 998, "symbol": "BANEFUL_BUNKER", "name": "Baneful Bunker", "type": "TYPE_POISON",
+    "template": "PROTECT", "animation": "SLUDGE_BOMB",
+    "description": "Aside from protecting the\nuser from attacks, this\nalso poisons attackers who\nmake contact.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 4, "unkB": 0}
+  },
+  {
+    "id": 999, "symbol": "GEAR_UP", "name": "Gear Up", "type": "TYPE_STEEL",
+    "template": "HELPING_HAND", "animation": "IRON_HEAD",
+    "description": "The user engages its gears\nto raise the Attack and Sp.\nAtk of allies with the Plus\nor Minus Ability.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 32, "priority": 0, "unkB": 8, "effect": 344}
+  },
+  {
+    "id": 1000, "symbol": "SPECTRAL_THIEF", "name": "Spectral Thief", "type": "TYPE_GHOST",
+    "template": "POUND", "animation": "SHADOW_BALL",
+    "description": "The user hides in the\ntarget’s shadow, steals the\ntarget’s stat boosts, and\nthen attacks.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 334}
+  },
+  {
+    "id": 1001, "symbol": "STOMPING_TANTRUM", "name": "Stomping Tantrum", "type": "TYPE_GROUND",
+    "template": "POUND", "animation": "EARTH_POWER",
+    "description": "If the previous move\nfailed, frustration\ndoubles the power of\nthis move.",
+    "changes": {"power": 75, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 343}
+  },
+  {
+    "id": 1002, "symbol": "CRAFTY_SHIELD", "name": "Crafty Shield", "type": "TYPE_FAIRY",
+    "template": "HELPING_HAND", "animation": "SWIFT",
+    "description": "The user protects itself\nand its allies from\nstatus moves with a\nmysterious power.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 32, "priority": 3, "unkB": 0, "effect": 339}
+  },
+  {
+    "id": 1003, "symbol": "MAT_BLOCK", "name": "Mat Block", "type": "TYPE_FIGHTING",
+    "template": "HELPING_HAND", "animation": "BRICK_BREAK",
+    "description": "Using a pulled-up mat as a\nshield, the user protects\nitself and its allies from\ndamaging moves.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 32, "priority": 0, "unkB": 8, "effect": 339}
+  },
+  {
+    "id": 1004, "symbol": "QUICK_GUARD", "name": "Quick Guard", "type": "TYPE_FIGHTING",
+    "template": "HELPING_HAND", "animation": "BRICK_BREAK",
+    "description": "The user protects itself\nand its allies from\npriority moves.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 32, "priority": 3, "unkB": 8, "effect": 339}
+  },
+  {
+    "id": 1005, "symbol": "WIDE_GUARD", "name": "Wide Guard", "type": "TYPE_ROCK",
+    "template": "HELPING_HAND", "animation": "ROCK_THROW",
+    "description": "The user protects itself\nand its allies from\nwide- ranged attacks.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 32, "priority": 3, "unkB": 8, "effect": 339}
+  },
+  {
+    "id": 1006, "symbol": "MAGNETIC_FLUX", "name": "Magnetic Flux", "type": "TYPE_ELECTRIC",
+    "template": "HELPING_HAND", "animation": "SHOCK_WAVE",
+    "description": "The user manipulates\nmagnets to up Def and Sp.\nDef stats of allies with\nPlus or Minus Ability.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 32, "priority": 0, "unkB": 8, "effect": 344}
+  },
+  {
+    "id": 1007, "symbol": "PHOTON_GEYSER", "name": "Photon Geyser", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "A pillar of light that\ndeals physical or\nspecial damage based on\nthe user’s better stat.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 100, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1008, "symbol": "FAIRY_LOCK", "name": "Fairy Lock", "type": "TYPE_FAIRY",
+    "template": "POUND", "animation": "SWIFT",
+    "description": "By locking down the\nbattlefield, the user keeps\nall Pokémon from fleeing\nduring the next turn.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 16, "effect": 349}
+  },
+  {
+    "id": 1009, "symbol": "AFTER_YOU", "name": "After You", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user helps the\ntarget and makes it use\nits move right after the\nuser.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 0, "effect": 346}
+  },
+  {
+    "id": 1010, "symbol": "QUASH", "name": "Quash", "type": "TYPE_DARK",
+    "template": "POUND", "animation": "DARK_PULSE",
+    "description": "The user suppresses the\ntarget and makes its\nmove go last.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 346}
+  },
+  {
+    "id": 1011, "symbol": "OCTOLOCK", "name": "Octolock", "type": "TYPE_FIGHTING",
+    "template": "POUND", "animation": "BRICK_BREAK",
+    "description": "The target is trapped.\nIts Defense and Sp. Def\nfall each turn.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 348}
+  },
+  {
+    "id": 1012, "symbol": "COURT_CHANGE", "name": "Court Change", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The two sides exchange\ntheir screens and entry\nhazards.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 16, "effect": 347}
+  },
+  {
+    "id": 1013, "symbol": "OBSTRUCT", "name": "Obstruct", "type": "TYPE_DARK",
+    "template": "PROTECT", "animation": "DARK_PULSE",
+    "description": "The user guards against\nattacks, lowering the\nDefense of foes that\ntouch it.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 4, "unkB": 0}
+  },
+  {
+    "id": 1014, "symbol": "EXPANDING_FORCE", "name": "Expanding Force", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "Psychic Terrain powers\nthis attack and spreads\nit to both foes.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 345}
+  },
+  {
+    "id": 1015, "symbol": "METEOR_BEAM", "name": "Meteor Beam", "type": "TYPE_ROCK",
+    "template": "SKULL_BASH", "animation": "ROCK_THROW",
+    "description": "The user raises Sp. Atk\nand attacks on the next\nturn.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 120, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 336}
+  },
+  {
+    "id": 1016, "symbol": "SHELL_SIDE_ARM", "name": "Shell Side Arm", "type": "TYPE_POISON",
+    "template": "SLUDGE_BOMB", "animation": "SLUDGE_BOMB",
+    "description": "The user picks the more\neffective attack style.\nThe target may be\npoisoned.",
+    "changes": {"power": 90, "accuracy": 100, "pp": 10, "effectChance": 10, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1017, "symbol": "GRASSY_GLIDE", "name": "Grassy Glide", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "MAGICAL_LEAF",
+    "description": "The move gains priority\nwhen the user is on\nGrassy Terrain.",
+    "changes": {"power": 70, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 1018, "symbol": "LASH_OUT", "name": "Lash Out", "type": "TYPE_DARK",
+    "template": "POUND", "animation": "DARK_PULSE",
+    "description": "An attack that gets\nstronger if the user’s\nstats fell this turn.",
+    "changes": {"power": 75, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 343}
+  },
+  {
+    "id": 1019, "symbol": "RAGE_POWDER", "name": "Rage Powder", "type": "TYPE_BUG",
+    "template": "FOLLOW_ME", "animation": "SILVER_WIND",
+    "description": "The user scatters a\ncloud of powder, making\nfoes attack only the\nuser.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 16, "priority": 2, "unkB": 0, "effect": 350}
+  },
+  {
+    "id": 1020, "symbol": "TECHNO_BLAST", "name": "Techno Blast", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user fires a beam of\nlight at its foe. The\ntype changes depending\non the Drive held.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 120, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1021, "symbol": "RELIC_SONG", "name": "Relic Song", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user sings an ancient\nsong and attacks the hearts\nof the listeners. It may\ninduce sleep.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 75, "accuracy": 100, "pp": 10, "effectChance": 10, "unk8": 4, "priority": 0, "unkB": 18, "effect": 351}
+  },
+  {
+    "id": 1022, "symbol": "PARTING_SHOT", "name": "Parting Shot", "type": "TYPE_DARK",
+    "template": "TICKLE", "animation": "DARK_PULSE",
+    "description": "With a parting threat,\nthe user lowers the\nfoe’s Attack and Sp. Atk\nstats then switches out.",
+    "changes": {"power": 0, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 352}
+  },
+  {
+    "id": 1023, "symbol": "BEAK_BLAST", "name": "Beak Blast", "type": "TYPE_FLYING",
+    "template": "POUND", "animation": "AIR_SLASH",
+    "description": "The user heats up its\nbeak and attacks.\nContact during heating\ncauses a burn.",
+    "changes": {"power": 100, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": -3, "unkB": 2, "effect": 353}
+  },
+  {
+    "id": 1024, "symbol": "MULTI_ATTACK", "name": "Multi-Attack", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "Cloaking itself in high\nenergy, the user slams\ninto the foe. Its type\ndepends on the memory.",
+    "changes": {"power": 120, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 1025, "symbol": "SHELL_TRAP", "name": "Shell Trap", "type": "TYPE_FIRE",
+    "template": "POUND", "animation": "FLAMETHROWER",
+    "description": "The user sets a shell\ntrap. If the user is hit\nby a physical move, the\ntrap will explode.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 150, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 4, "priority": -3, "unkB": 2, "effect": 353}
+  },
+  {
+    "id": 1026, "symbol": "SPOTLIGHT", "name": "Spotlight", "type": "TYPE_NORMAL",
+    "template": "FOLLOW_ME", "animation": "TACKLE",
+    "description": "The user shines a\nspotlight on the target\nso that only the target\nwill be attacked.",
+    "changes": {"power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 3, "unkB": 6, "effect": 350}
+  },
+  {
+    "id": 1027, "symbol": "GRASS_PLEDGE", "name": "Grass Pledge", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "MAGICAL_LEAF",
+    "description": "When combined with Water\nPledge, its power\nincreases and a vast\nswamp appears.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 354}
+  },
+  {
+    "id": 1028, "symbol": "FIRE_PLEDGE", "name": "Fire Pledge", "type": "TYPE_FIRE",
+    "template": "POUND", "animation": "FLAMETHROWER",
+    "description": "When combined with Grass\nPledge, its power\nincreases and a sea of\nfire appears.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 354}
+  },
+  {
+    "id": 1029, "symbol": "WATER_PLEDGE", "name": "Water Pledge", "type": "TYPE_WATER",
+    "template": "POUND", "animation": "WATER_PULSE",
+    "description": "When combined with Fire\nPledge, its power\nincreases and a rainbow\nappears.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 354}
+  },
+  {
+    "id": 1030, "symbol": "BELCH", "name": "Belch", "type": "TYPE_POISON",
+    "template": "POUND", "animation": "SLUDGE_BOMB",
+    "description": "The user lets out a\ndamaging belch at the\ntarget. The user must eat a\nheld Berry to use this.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 120, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 2, "effect": 355}
+  },
+  {
+    "id": 1031, "symbol": "FLYING_PRESS", "name": "Flying Press", "type": "TYPE_FIGHTING",
+    "template": "POUND", "animation": "BRICK_BREAK",
+    "description": "The user dives down onto\nthe target from the sky.\nThis move is both Fighting\nand Flying type.",
+    "changes": {"power": 100, "accuracy": 95, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 1032, "symbol": "POWDER", "name": "Powder", "type": "TYPE_BUG",
+    "template": "POUND", "animation": "SILVER_WIND",
+    "description": "The user covers the\ntarget in a powder that\nexplodes if it uses a\nFire-type move.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 1, "unkB": 22, "effect": 356}
+  },
+  {
+    "id": 1033, "symbol": "TELEKINESIS", "name": "Telekinesis", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "The user makes the target\nfloat with psychic power.\nThe target is easier to hit\nfor three turns.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 356}
+  },
+  {
+    "id": 1034, "symbol": "TRICK_OR_TREAT", "name": "Trick-or-Treat", "type": "TYPE_GHOST",
+    "template": "POUND", "animation": "SHADOW_BALL",
+    "description": "The foe is brought\ntrick-or-treating. This\nadds Ghost type to the\ntarget’s type.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 356}
+  },
+  {
+    "id": 1035, "symbol": "FORESTS_CURSE", "name": "Forest’s Curse", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "MAGICAL_LEAF",
+    "description": "The user puts a forest\ncurse on the target. The\ntarget is now Grass type\nas well.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 100, "pp": 20, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 22, "effect": 356}
+  },
+  {
+    "id": 1036, "symbol": "INSTRUCT", "name": "Instruct", "type": "TYPE_PSYCHIC",
+    "template": "POUND", "animation": "PSYBEAM",
+    "description": "The user instructs the\ntarget to use the\ntarget’s last move\nagain.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 2, "effect": 357}
+  },
+  {
+    "id": 1037, "symbol": "SKY_DROP", "name": "Sky Drop", "type": "TYPE_FLYING",
+    "template": "FLY", "animation": "AIR_SLASH",
+    "description": "It takes the enemy into\nthe sky, where it can’t\nattack. It is dropped\nnext turn.",
+    "changes": {"power": 60, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19, "effect": 358}
+  },
+  {
+    "id": 1038, "symbol": "SNIPE_SHOT", "name": "Snipe Shot", "type": "TYPE_WATER",
+    "template": "POUND", "animation": "WATER_PULSE",
+    "description": "A pinpoint shot ignores\neffects that draw in\nmoves.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 80, "accuracy": 100, "pp": 15, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1039, "symbol": "STUFF_CHEEKS", "name": "Stuff Cheeks", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "The user eats its held\nBerry and sharply raises\nits Defense.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 359}
+  },
+  {
+    "id": 1040, "symbol": "DRAGON_DARTS", "name": "Dragon Darts", "type": "TYPE_DRAGON",
+    "template": "POUND", "animation": "DRAGON_CLAW",
+    "description": "The user attacks twice,\naiming at both foes in a\nDouble Battle.",
+    "changes": {"power": 50, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 360}
+  },
+  {
+    "id": 1041, "symbol": "TEATIME", "name": "Teatime", "type": "TYPE_NORMAL",
+    "template": "POUND", "animation": "TACKLE",
+    "description": "All Pokémon on the field\neat their held Berries.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 64, "priority": 0, "unkB": 0, "effect": 359}
+  },
+  {
+    "id": 1042, "symbol": "AURA_WHEEL", "name": "Aura Wheel", "type": "TYPE_ELECTRIC",
+    "template": "POUND", "animation": "SHOCK_WAVE",
+    "description": "Morpeko attacks and\nraises its Speed. Its\nform changes the move’s\ntype.",
+    "changes": {"power": 110, "accuracy": 100, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18, "effect": 361}
+  },
+  {
+    "id": 1043, "symbol": "DIRE_CLAW", "name": "Dire Claw", "type": "TYPE_POISON",
+    "template": "CROSS_POISON", "animation": "POISON_JAB",
+    "description": "The user slashes the\nfoe. It may poison,\nparalyze, or put the\nfoe to sleep.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 60, "accuracy": 100, "pp": 15, "effectChance": 50, "unk8": 0, "priority": 0, "unkB": 19, "effect": 364}
+  },
+  {
+    "id": 1044, "symbol": "PSYSHIELD_BASH", "name": "Psyshield Bash", "type": "TYPE_PSYCHIC",
+    "template": "STEEL_WING", "animation": "ZEN_HEADBUTT",
+    "description": "A psychic bash raises\nthe user’s Defense.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 70, "accuracy": 90, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 1045, "symbol": "POWER_SHIFT", "name": "Power Shift", "type": "TYPE_NORMAL",
+    "template": "POWER_TRICK", "animation": "POWER_TRICK",
+    "description": "The user swaps its\nAttack and Defense and\nits Sp. Atk and Sp.\nDef.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 365}
+  },
+  {
+    "id": 1046, "symbol": "STONE_AXE", "name": "Stone Axe", "type": "TYPE_ROCK",
+    "template": "SLASH", "animation": "STONE_EDGE",
+    "description": "A critical-hit slash\nleaves splinters in the\ntarget for three turns.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 80, "accuracy": 90, "pp": 15, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19, "effect": 364}
+  },
+  {
+    "id": 1047, "symbol": "MYSTICAL_POWER", "name": "Mystical Power", "type": "TYPE_PSYCHIC",
+    "template": "CHARGE_BEAM", "animation": "EXTRASENSORY",
+    "description": "The user boosts its\noffensive or defensive\nstats, whichever pair\nis stronger.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 70, "accuracy": 90, "pp": 10, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 18, "effect": 364}
+  },
+  {
+    "id": 1048, "symbol": "RAGING_FURY", "name": "Raging Fury", "type": "TYPE_FIRE",
+    "template": "OUTRAGE", "animation": "FLARE_BLITZ",
+    "description": "The user rampages for\ntwo or three turns,\nthen becomes confused.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 120, "accuracy": 85, "pp": 10, "effectChance": 100, "unk8": 2, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 1049, "symbol": "WAVE_CRASH", "name": "Wave Crash", "type": "TYPE_WATER",
+    "template": "DOUBLE_EDGE", "animation": "WATERFALL",
+    "description": "A rushing wave strikes\nfirst. The user also\ntakes recoil damage.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 75, "accuracy": 100, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 1, "unkB": 19}
+  },
+  {
+    "id": 1050, "symbol": "CHLOROBLAST", "name": "Chloroblast", "type": "TYPE_GRASS",
+    "template": "POUND", "animation": "SOLAR_BEAM",
+    "description": "The user fires gathered\nchlorophyll. It loses\nhalf its maximum HP.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 150, "accuracy": 95, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 18, "effect": 297}
+  },
+  {
+    "id": 1051, "symbol": "MOUNTAIN_GALE", "name": "Mountain Gale", "type": "TYPE_ICE",
+    "template": "BITE", "animation": "AVALANCHE",
+    "description": "The user hurls huge\nchunks of ice that may\nmake the target flinch.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 110, "accuracy": 85, "pp": 5, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1052, "symbol": "VICTORY_DANCE", "name": "Victory Dance", "type": "TYPE_FIGHTING",
+    "template": "BULK_UP", "animation": "DRAGON_DANCE",
+    "description": "The user dances,\nraising its Attack,\nDefense and Speed.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 365}
+  },
+  {
+    "id": 1053, "symbol": "HEADLONG_RUSH", "name": "Headlong Rush", "type": "TYPE_GROUND",
+    "template": "CLOSE_COMBAT", "animation": "EARTHQUAKE",
+    "description": "The user rams the foe,\nlowering its own\nDefense and Sp. Def.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 120, "accuracy": 100, "pp": 5, "effectChance": 0, "unk8": 0, "priority": 0, "unkB": 19}
+  },
+  {
+    "id": 1054, "symbol": "BARB_BARRAGE", "name": "Barb Barrage", "type": "TYPE_POISON",
+    "template": "SLUDGE_BOMB", "animation": "POISON_STING",
+    "description": "Barbs may poison the\nfoe. The power doubles\nif the foe is poisoned.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 75, "accuracy": 100, "pp": 15, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1055, "symbol": "ESPER_WING", "name": "Esper Wing", "type": "TYPE_PSYCHIC",
+    "template": "SLASH", "animation": "PSYCHO_CUT",
+    "description": "Wings of light strike\nfirst. Critical hits\nland more often.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 75, "accuracy": 90, "pp": 10, "effectChance": 0, "unk8": 0, "priority": 1, "unkB": 18}
+  },
+  {
+    "id": 1056, "symbol": "BITTER_MALICE", "name": "Bitter Malice", "type": "TYPE_GHOST",
+    "template": "ICE_BEAM", "animation": "SHADOW_BALL",
+    "description": "The user may freeze the\nfoe. The power doubles\nagainst a frozen\ntarget.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 60, "accuracy": 100, "pp": 15, "effectChance": 20, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1057, "symbol": "SHELTER", "name": "Shelter", "type": "TYPE_STEEL",
+    "template": "BULK_UP", "animation": "IRON_DEFENSE",
+    "description": "The user hardens its\nskin, raising Defense\nand Speed.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 365}
+  },
+  {
+    "id": 1058, "symbol": "TRIPLE_ARROWS", "name": "Triple Arrows", "type": "TYPE_FIGHTING",
+    "template": "CRUNCH", "animation": "AURA_SPHERE",
+    "description": "Arrows lower the foe’s\nDefense and raise the\nuser’s critical-hit\nrate.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 60, "accuracy": 100, "pp": 15, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19, "effect": 364}
+  },
+  {
+    "id": 1059, "symbol": "INFERNAL_PARADE", "name": "Infernal Parade", "type": "TYPE_GHOST",
+    "template": "FLAMETHROWER", "animation": "WILL_O_WISP",
+    "description": "Ghostly flames may burn\nthe foe. The power\ndoubles if it is\nburned.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 75, "accuracy": 100, "pp": 15, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1060, "symbol": "CEASELESS_EDGE", "name": "Ceaseless Edge", "type": "TYPE_DARK",
+    "template": "SLASH", "animation": "NIGHT_SLASH",
+    "description": "The user slashes,\nleaving splinters for\nthree turns. It has a\nhigh critical-hit rate.",
+    "changes": {"class": "CLASS_PHYSICAL", "power": 80, "accuracy": 90, "pp": 15, "effectChance": 100, "unk8": 0, "priority": 0, "unkB": 19, "effect": 364}
+  },
+  {
+    "id": 1061, "symbol": "BLEAKWIND_STORM", "name": "Bleakwind Storm", "type": "TYPE_FLYING",
+    "template": "ICE_BEAM", "animation": "BLIZZARD",
+    "description": "The user whips up icy\nwinds that may freeze\nthe target.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 105, "accuracy": 80, "pp": 5, "effectChance": 20, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1062, "symbol": "WILDBOLT_STORM", "name": "Wildbolt Storm", "type": "TYPE_ELECTRIC",
+    "template": "THUNDERBOLT", "animation": "THUNDER",
+    "description": "The user strikes with\nviolent winds that may\nparalyze the target.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 105, "accuracy": 80, "pp": 5, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1063, "symbol": "SANDSEAR_STORM", "name": "Sandsear Storm", "type": "TYPE_GROUND",
+    "template": "FLAMETHROWER", "animation": "SANDSTORM",
+    "description": "The user attacks with\nscorching sand that may\nburn the foe.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 105, "accuracy": 80, "pp": 5, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18}
+  },
+  {
+    "id": 1064, "symbol": "SPRINGTIDE_STORM", "name": "Springtide Storm", "type": "TYPE_FAIRY",
+    "template": "PSYCHIC", "animation": "SILVER_WIND",
+    "description": "A storm may lower the\nfoe’s Sp. Def or raise\nthe user’s stats,\ndepending on its form.",
+    "changes": {"class": "CLASS_SPECIAL", "power": 105, "accuracy": 80, "pp": 5, "effectChance": 30, "unk8": 0, "priority": 0, "unkB": 18, "effect": 364}
+  },
+  {
+    "id": 1065, "symbol": "LUNAR_BLESSING", "name": "Lunar Blessing", "type": "TYPE_PSYCHIC",
+    "template": "RECOVER", "animation": "MOONLIGHT",
+    "description": "The user restores HP,\ncures status problems\nand raises evasiveness.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 10, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 0, "effect": 365}
+  },
+  {
+    "id": 1066, "symbol": "TAKE_HEART", "name": "Take Heart", "type": "TYPE_PSYCHIC",
+    "template": "CALM_MIND", "animation": "CALM_MIND",
+    "description": "The user heals its\nburn, paralysis or\npoison and raises Sp.\nAtk and Sp. Def.",
+    "changes": {"class": "CLASS_STATUS", "power": 0, "accuracy": 0, "pp": 20, "effectChance": 0, "unk8": 16, "priority": 0, "unkB": 8, "effect": 365}
+  }
+]

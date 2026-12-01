@@ -9,7 +9,14 @@ struct UnkStruct_020851B8 {
     u8 unk_9;
     u8 unk_A;
     u8 unk_B;
+#ifdef CFRU
+    u32 laterBerries;  // Keep the original overlay cursor offsets at 8 through 11.
+#endif
 };
+
+#ifdef CFRU
+u32 Cfru_BerryArtIndex(u32 berry);
+#endif
 
 struct UnkStruct_020851B8 *sub_020851B8(u8 heapID);
 void sub_020851DC(struct UnkStruct_020851B8 *param0, u16 param1, BOOL param2);

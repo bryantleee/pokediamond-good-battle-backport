@@ -1,4 +1,7 @@
 #include "global.h"
+#ifdef CFRU
+#include "cfru_mega.h"
+#endif
 
 #include "constants/decorations.h"
 #include "constants/items.h"
@@ -392,6 +395,10 @@ BOOL ScrCmd_NormalMart(ScriptContext *ctx) // 0147 - todo: Pokemart?
             martIdx++;
         }
     }
+#ifdef CFRU
+    martIdx = (u8)Cfru_StockMegaStones(martItems, martIdx, NELEMS(martItems) - 1,
+        SaveArray_Party_Get(ctx->fieldSystem->saveData), Save_Bag_Get(ctx->fieldSystem->saveData));
+#endif
     martItems[martIdx] = 0xFFFF; // terminator
     ov06_0223D3D0(ctx->taskManager, ctx->fieldSystem, martItems, MART_ITEMS, 0);
     return TRUE;
@@ -441,3 +448,19 @@ BOOL ScrCmd_AccessoriesShop(ScriptContext *ctx) // 0257 - todo: Unsure if this i
     sub_02038AD0(ctx->fieldSystem->taskManager);
     return TRUE;
 }
+
+#ifdef CFRU
+BOOL ScrCmd_CfruBattleShop(ScriptContext *ctx) {
+    static const u16 items[] = {
+#define BATTLE_ITEM(symbol, id, name, templateId, description) ITEM_##symbol,
+#include "../../backport/battle_items.inc"
+#undef BATTLE_ITEM
+#define EXTRA_TM(number, id, move, data, gfx, palette) ITEM_TM##number,
+#include "../../backport/machines.inc"
+#undef EXTRA_TM
+        0xffff
+    };
+    ov06_0223D3D0(ctx->taskManager, ctx->fieldSystem, items, MART_ITEMS, 0);
+    return TRUE;
+}
+#endif

@@ -3667,7 +3667,11 @@ sub_020710C4: ; 0x020710C4
 	mov r1, #0x1
 	bl ClearFrameAndWindow2
 	mov r0, #0xc
+	.ifdef CFRU
+	mov r1, #9
+	.else
 	mov r1, #0x8
+	.endif
 	bl Heap_Alloc
 	add r4, r0, #0x0
 	ldr r0, _02071174 ; =0x000005A4
@@ -3850,6 +3854,20 @@ _02071242:
 	add r0, r5, #0x1
 	lsl r0, r0, #0x18
 	lsr r5, r0, #0x18
+	.ifdef CFRU
+	cmp r1, #2
+	bne _02071258
+	ldr r0, [sp, #8]
+	mov r1, #6
+	mov r2, #0
+	bl GetMonData
+	cmp r0, #0
+	beq _02071258
+	ldr r0, [sp, #4]
+	mov r1, #31
+	strb r1, [r0, r5]
+	add r5, #1
+	.endif
 	b _02071258
 _0207124C:
 	ldr r0, [sp, #0x4]
@@ -4228,8 +4246,12 @@ _020714F8:
 	pop {r4, pc}
 _02071502:
 	add r0, r4, #0x0
+	.ifdef CFRU
+	bl Cfru_ConfirmPartySwitch
+	.else
 	bl sub_02074584
 	mov r0, #0x0
+	.endif
 	pop {r4, pc}
 _0207150C:
 	mov r1, #0x2
@@ -4259,8 +4281,12 @@ _02071522:
 	pop {r4, pc}
 _02071544:
 	add r0, r4, #0x0
+	.ifdef CFRU
+	bl Cfru_ConfirmPartySwitch
+	.else
 	bl sub_02074584
 	mov r0, #0x0
+	.endif
 _0207154C:
 	pop {r4, pc}
 	nop

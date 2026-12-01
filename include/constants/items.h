@@ -13,13 +13,21 @@
 #define POCKET_BAG_VIEW_END 0xFF
 
 #define NUM_BAG_ITEMS        165
+#ifdef CFRU
+#define NUM_BAG_KEY_ITEMS    43
+#define NUM_BAG_TMS_HMS      108
+#define NUM_BAG_BERRIES      67
+#define NUM_BAG_BALLS        27
+#define NUM_BAG_BATTLE_ITEMS 14
+#else
 #define NUM_BAG_KEY_ITEMS    50
 #define NUM_BAG_TMS_HMS      100
-#define NUM_BAG_MAIL         12
-#define NUM_BAG_MEDICINE     40
 #define NUM_BAG_BERRIES      64
 #define NUM_BAG_BALLS        15
 #define NUM_BAG_BATTLE_ITEMS 30
+#endif
+#define NUM_BAG_MAIL         12
+#define NUM_BAG_MEDICINE     40
 
 #define BAG_SLOT_QUANTITY_MAX 999
 #define BAG_TMHM_QUANTITY_MAX 99
@@ -214,6 +222,10 @@
 #define HOLD_EFFECT_SWITCH                122
 #define HOLD_EFFECT_LEECH_BOOST           123
 #define HOLD_EFFECT_CHOICE_SPATK          124
+#ifdef CFRU
+#define HOLD_EFFECT_RING_TARGET 249
+#define HOLD_EFFECT_ARCEUS_FAIRY 250
+#endif
 #define HOLD_EFFECT_ARCEUS_FIRE           125
 #define HOLD_EFFECT_ARCEUS_WATER          126
 #define HOLD_EFFECT_ARCEUS_ELECTRIC       127
@@ -433,7 +445,11 @@
 
 #define FIRST_BERRY_IDX ITEM_CHERI_BERRY
 #define LAST_BERRY_IDX  ITEM_ROWAP_BERRY
+#ifdef CFRU
+#define NUM_BERRIES     67
+#else
 #define NUM_BERRIES     (LAST_BERRY_IDX - FIRST_BERRY_IDX + 1)
+#endif
 
 #define ITEM_BRIGHTPOWDER 213
 #define ITEM_WHITE_HERB   214
@@ -789,7 +805,22 @@
 #define HM_WATERFALL    ITEM_HM07
 #define HM_ROCK_CLIMB   ITEM_HM08
 
-#define NUM_TMS 92
 #define NUM_HMS 8
+#ifdef CFRU
+#define NUM_TMS 100
+#else
+#define NUM_TMS 92
+#endif
+
+#ifdef CFRU
+enum {
+#define BATTLE_ITEM(symbol, id, name, templateId, description) ITEM_##symbol = id,
+#include "../../backport/battle_items.inc"
+#undef BATTLE_ITEM
+#define EXTRA_TM(number, id, move, data, gfx, palette) ITEM_TM##number = id,
+#include "../../backport/machines.inc"
+#undef EXTRA_TM
+};
+#endif
 
 #endif // POKEDIAMOND_CONSTANTS_ITEMS_H

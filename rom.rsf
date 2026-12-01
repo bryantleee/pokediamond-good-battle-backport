@@ -20,7 +20,7 @@ Property
 	MakerCode "01"
 	RemasterVersion 5
 	RomSpeedType 1TROM
-	RomSize 512M
+	RomSize $(ROM_CAPACITY)
 	RomFootPadding TRUE
 	BannerFile $(BNR)
 }
@@ -28,6 +28,6 @@ Property
 RomSpec
 {
 	Segment All
-	HostRoot files/
+	HostRoot $(NITROFS_ROOT)
 	File $(NITROFS_FILES)
 }

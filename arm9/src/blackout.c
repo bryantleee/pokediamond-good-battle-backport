@@ -1,4 +1,7 @@
 #include "blackout.h"
+#ifdef CFRU
+#include "pokemon_storage_system.h"
+#endif
 
 #include "constants/maps.h"
 #include "constants/rgb.h"
@@ -203,6 +206,9 @@ BOOL Task_Blackout(TaskManager *taskManager) {
     case STATE_BLACKOUT_TASK_INIT:
         localFieldData = Save_LocalFieldData_Get(fieldSystem->saveData);
         deathSpawn = LocalFieldData_GetBlackoutSpawn(localFieldData);
+#ifdef CFRU
+        deathSpawn = Cfru_BlackoutSpawn(deathSpawn);
+#endif
         GetDeathWarpData(deathSpawn, &deathWarp);
         GetSpecialSpawnWarpData(deathSpawn, LocalFieldData_GetSpecialSpawnWarpPtr(localFieldData));
         sub_02049160(taskManager, &deathWarp);
@@ -231,7 +237,11 @@ BOOL Task_Blackout(TaskManager *taskManager) {
         break;
     case STATE_BLACKOUT_TASK_QUEUE_SCRIPT:
         SetBlendBrightness(0, (GXBlendPlaneMask)(GX_BLEND_PLANEMASK_BD | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG0), SCREEN_MASK_MAIN | SCREEN_MASK_SUB);
+#ifdef CFRU
+        if (GetMomSpawnId() == Cfru_BlackoutSpawn(LocalFieldData_GetBlackoutSpawn(Save_LocalFieldData_Get(fieldSystem->saveData)))) {
+#else
         if (GetMomSpawnId() == LocalFieldData_GetBlackoutSpawn(Save_LocalFieldData_Get(fieldSystem->saveData))) {
+#endif
             QueueScript(taskManager, 0x7E4, NULL, NULL);
         } else {
             QueueScript(taskManager, 0x7E5, NULL, NULL);

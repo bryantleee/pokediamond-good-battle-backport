@@ -1,5 +1,8 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_TradePrompt
+	.endif
 	.section .text
 	.balign 4, 0
 
@@ -5724,7 +5727,15 @@ ov71_022304AC: ; 0x022304AC
 	ldr r0, _0223053C ; =0x000005A8
 	ldr r3, [r4, r3]
 	add r0, r4, r0
+	.ifdef CFRU
+	push {r0,r2,r3}
+	add r0,r4,#0
+	bl Cfru_TradePrompt
+	add r1,r0,#0
+	pop {r0,r2,r3}
+	.else
 	mov r1, #0x15
+	.endif
 	mov r2, #1
 	bl ov71_02230F40
 	ldr r1, _02230540 ; =ov71_02230548
@@ -5762,6 +5773,12 @@ ov71_02230548: ; 0x02230548
 	beq _022305EE
 	b _02230632
 _0223056E:
+	.ifdef CFRU
+	add r0,r4,#0
+	bl Cfru_TradePrompt
+	cmp r0,#49
+	beq _022305EE
+	.endif
 	add r0, r4, #0
 	add r0, #0x88
 	ldr r0, [r0]

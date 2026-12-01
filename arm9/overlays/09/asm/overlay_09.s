@@ -2571,6 +2571,18 @@ _022132C2:
 	mov r1, #0xa
 	mov r2, #0
 	bl GetMonData
+	.ifdef CFRU
+	push {r0,r1}
+	ldr r0, [r4, #4]
+	mov r1, #112
+	mov r2, #0
+	bl GetMonData
+	add r2, r0, #0
+	pop {r0,r1}
+	add r1, r0, #0
+	ldrh r0, [r4, #8]
+	bl Cfru_AbilityMessage
+	.endif
 	strh r0, [r4, #0x1c]
 	ldr r0, [r4, #4]
 	mov r1, #6
@@ -13511,7 +13523,7 @@ _02218DF2:
 	bne _02218E32
 	add r0, r4, #0
 	bl PCStorage_FindFirstBoxWithEmptySlot
-	cmp r0, #0x12
+	cmp r0, #PC_BOX_COUNT
 	bne _02218E32
 	ldr r0, [r5, #0x10]
 	ldr r2, [r5, #0x18]

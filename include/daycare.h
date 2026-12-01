@@ -45,4 +45,13 @@ void DaycareMon_Extras_Init(DaycareMail *mail);
 void DaycareMon_Init(DaycareMon *mon);
 Daycare *Save_Daycare_Get(SaveData *savedata);
 
+#ifdef CFRU
+void Cfru_InheritIVs(Pokemon *egg, Daycare *daycare);
+u32 Cfru_EggPersonality(Daycare *daycare, u32 pid, u32 ot);
+int Cfru_EverstoneParent(Daycare *daycare);
+void Cfru_GiveRaidEggMove(Pokemon *mon, int species, int stars);
+void Cfru_InheritMovesAndBall(Pokemon *egg, BoxPokemon *father, BoxPokemon *mother);
+int Cfru_OvalCharmScore(int chance);
+#endif
+
 #endif // POKEDIAMOND_DAYCARE_H

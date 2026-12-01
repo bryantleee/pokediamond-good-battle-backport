@@ -7,6 +7,22 @@
 
 	thumb_func_start sub_0207550C
 sub_0207550C: ; 0x0207550C
+.ifdef CFRU
+    ldr r1, _CfruFirstAbilityMedicine
+    sub r1, r0, r1
+    cmp r1, #32
+    bne _CfruCheckAbilityMedicine
+    mov r0, #30
+    bx lr
+_CfruCheckAbilityMedicine:
+    cmp r1, #1
+    bhi _CfruNativeMedicineKind
+    mov r0, #29
+    bx lr
+    .balign 4
+_CfruFirstAbilityMedicine: .word 627
+_CfruNativeMedicineKind:
+.endif
 	push {r3-r5, lr}
 	mov r1, #0x0
 	mov r2, #0xc
@@ -375,7 +391,37 @@ sub_020757F4: ; 0x020757F4
 	bl BufferBoxMonNickname
 	add r0, r6, #0x0
 	bl sub_0207550C
-	cmp r0, #0x1b
+.ifdef CFRU
+    cmp r0, #30
+    bne _CfruAbilityMessageCheck
+    ldr r0, _02075B8C
+    ldr r1, _02075B90
+    ldr r0, [r4, r0]
+    ldrb r1, [r4, r1]
+    ldr r0, [r0]
+    bl Party_GetMonByIndex
+    ldrb r0, [r0, #4]
+    lsr r0, r0, #5
+    mov r1, #1
+    and r1, r0
+    add r1, #205
+    b _CfruShowMedicineMessage
+_CfruAbilityMessageCheck:
+    cmp r0, #29
+    bne _CfruNativeMedicineMessage
+    mov r1, #204
+_CfruShowMedicineMessage:
+    ldr r2, _CfruMedicineMessageBank
+    ldr r0, [r4, r2]
+    add r2, #8
+    ldr r2, [r4, r2]
+    bl ReadMsgDataIntoString
+    pop {r4-r6, pc}
+    .balign 4
+_CfruMedicineMessageBank: .word 0x69c
+_CfruNativeMedicineMessage:
+.endif
+    cmp r0, #0x1b
 	bls _02075828
 	b _02075C40
 _02075828:
@@ -867,7 +913,11 @@ sub_02075C54: ; 0x02075C54
 	ldr r0, [r4, r0]
 	ldrh r0, [r0, #0x24]
 	bl sub_0207550C
-	cmp r0, #0x1c
+.ifdef CFRU
+    cmp r0, #29
+    bhs _02075CB4
+.endif
+    cmp r0, #0x1c
 	bhi _02075CCA
 	add r0, r0, r0
 	add r0, pc
@@ -3104,6 +3154,7 @@ sub_02076F2C: ; 0x02076F2C
 	ldrh r0, [r1, #0x24]
 	cmp r0, #0x0
 	beq _02076FA8
+	.ifndef CFRU ; teaching a TM leaves the disc in the Bag
 	ldrh r0, [r1, #0x26]
 	bl MoveIsHM
 	cmp r0, #0x0
@@ -3115,6 +3166,7 @@ sub_02076F2C: ; 0x02076F2C
 	ldr r0, [r1, #0x4]
 	ldrh r1, [r1, #0x24]
 	bl Bag_TakeItem
+	.endif
 _02076F98:
 	add r0, r5, #0x0
 	bl sub_020772CC

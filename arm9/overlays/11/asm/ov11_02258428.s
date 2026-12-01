@@ -1,5 +1,8 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_PresentedMon
+	.endif
 	.section .text
 	.balign 4, 0
 
@@ -2978,7 +2981,11 @@ _02259D2A:
 	ldrb r2, [r7, r2]
 	ldr r0, [r5]
 	add r1, r6, #0
+	.ifdef CFRU
+	bl Cfru_PresentedMon
+	.else
 	bl ov11_02230014
+	.endif
 	str r0, [sp, #0x20]
 	bl sub_020690E4
 	add r2, r0, #0
@@ -4385,6 +4392,10 @@ _0225A826:
 	add r0, r7, #0
 	mov r2, #2
 	bl ov11_0225A968
+	.ifdef CFRU
+	ldr r0, [sp, #0x18]
+	bl Cfru_FitMoveButton
+	.endif
 	ldr r0, [sp, #0x48]
 	bl String_Delete
 _0225A846:
@@ -4461,6 +4472,11 @@ _0225A8CC:
 	mov r2, #0
 	bl ov11_0225A968
 _0225A8DC:
+	.ifdef CFRU
+	ldrh r0, [r5]
+	cmp r0, #0
+	bne _0225A8F6
+	.endif
 	add r0, r6, #0
 	add r0, #0xd4
 	ldr r0, [r0]
@@ -4475,6 +4491,13 @@ _0225A8DC:
 	cmp r1, r0
 	beq _0225A906
 _0225A8F6:
+	.ifdef CFRU
+	ldr r0, [r7]
+	ldr r1, [sp, #0x50] ; fourth argument, preserved by the entry push
+	ldrh r2, [r5]
+	ldr r3, [sp, #0x28]
+	bl Cfru_MenuMatchup
+	.endif
 	ldr r0, [sp, #0x20]
 	ldr r1, [sp, #0x28]
 	str r0, [sp]

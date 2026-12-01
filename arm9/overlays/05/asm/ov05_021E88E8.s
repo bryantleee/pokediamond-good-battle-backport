@@ -5811,11 +5811,17 @@ _021EB85E:
 	str r0, [r5]
 	b _021EBB72
 _021EB86A:
+	.ifdef CFRU
+	bl Cfru_MugshotPalette
+	add r2, r0, #0
+	.endif
 	ldr r3, [r5, #0x10]
 	mov r0, #0xd
 	ldr r3, [r3, #8]
 	mov r1, #0xc
+	.ifndef CFRU
 	mov r2, #0xb
+	.endif
 	bl ov05_021E3D20
 	mov r0, #0x79
 	mov r2, #8

@@ -3,6 +3,9 @@
 #include "global.h"
 
 #include "pokemon.h"
+#ifdef CFRU
+#include "cfru_regional.h"
+#endif
 
 u16 BoxMon_GetAlternateForm(struct BoxPokemon *boxmon);
 u32 sub_0206B6D4(u32 species, u32 is_egg, u32 form);
@@ -29,6 +32,11 @@ u32 sub_0206B6D4(u32 species, u32 is_egg, u32 form) {
             return 501;
         }
     }
+#ifdef CFRU
+    int regional = Cfru_RegionalIndex(species, form);
+    if (regional >= 0) return 540 + (CFRU_LAST_BASE_SPECIES - SPECIES_VICTINI + 1) + regional;
+    if (Cfru_HasExpandedSpecies((u16)species)) return 540 + species - SPECIES_VICTINI;
+#endif
     if (form != 0) {
         if (species == SPECIES_DEOXYS) {
             return 502 + form;
@@ -54,6 +62,10 @@ u32 sub_0206B6D4(u32 species, u32 is_egg, u32 form) {
 
 u16 BoxMon_GetAlternateForm(struct BoxPokemon *boxmon) {
     u32 species = GetBoxMonData(boxmon, MON_DATA_SPECIES_OR_EGG, NULL);
+#ifdef CFRU
+    u32 form = GetBoxMonData(boxmon, MON_DATA_FORM, NULL);
+    if (Cfru_RegionalIndex(species, form) >= 0) return (u16)form;
+#endif
     switch (species) {
     case SPECIES_UNOWN:
         return GetBoxMonUnownLetter(boxmon);
@@ -79,6 +91,18 @@ u32 sub_0206B7BC(u32 species, u32 form, u32 is_egg) {
         } else {
             species = 494;
         }
+#ifdef CFRU
+    } else if (Cfru_RegionalIndex(species, form) >= 0) {
+        static const u8 forms[] = {
+#include "../../backport/mega/regional_palettes.inc"
+        };
+        return forms[Cfru_RegionalIndex(species, form)];
+    } else if (Cfru_HasExpandedSpecies((u16)species)) {
+        static const u8 palettes[] = {
+#include "../../backport/species/icon_palettes.inc"
+        };
+        return palettes[species - SPECIES_VICTINI];
+#endif
     } else if (species > SPECIES_ARCEUS) {
         species = 0;
     } else if (form != 0) {

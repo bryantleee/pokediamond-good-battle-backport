@@ -1,4 +1,7 @@
 #include "hall_of_fame.h"
+#ifdef CFRU
+#include "cfru_mega.h"
+#endif
 
 #include "global.h"
 
@@ -40,6 +43,11 @@ void Save_HOF_RecordParty(struct HallOfFame *hof, struct Party *party, RTCDate *
                 hof_party->party[j].moves[1] = (u16)GetMonData(mon, MON_DATA_MOVE2, NULL);
                 hof_party->party[j].moves[2] = (u16)GetMonData(mon, MON_DATA_MOVE3, NULL);
                 hof_party->party[j].moves[3] = (u16)GetMonData(mon, MON_DATA_MOVE4, NULL);
+#ifdef CFRU
+                const CfruMegaForm *display = Cfru_MegaFormForStone(hof_party->party[j].species,
+                    (u16)GetMonData(mon, MON_DATA_HELD_ITEM, NULL), hof_party->party[j].moves);
+                if (display) hof_party->party[j].form = display->form;
+#endif
                 if (str != NULL) {
                     GetMonData(mon, MON_DATA_NICKNAME_STRING, str);
                     CopyStringToU16Array(str, hof_party->party[j].nickname, POKEMON_NAME_LENGTH + 1);

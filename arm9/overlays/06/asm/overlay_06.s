@@ -4941,9 +4941,14 @@ _0223BB0C:
 	mov r0, #0
 	pop {r4, r5, r6, r7, pc}
 _0223BB18:
+	.ifdef CFRU
+	add r0, r5, #0
+	bl Cfru_BattlePartnerTrainer
+	.else
 	ldr r0, [r5, #0xc]
 	bl Save_VarsFlags_Get
 	bl Save_VarsFlags_CheckHaveFollower
+	.endif
 	cmp r0, #0
 	beq _0223BB2C
 	mov r0, #1
@@ -5086,9 +5091,14 @@ _0223BBDA:
 	bl ov06_0223C31C
 	b _0223BCCC
 _0223BC5A:
+	.ifdef CFRU
+	add r0, r5, #0
+	bl Cfru_BattlePartnerTrainer
+	.else
 	ldr r0, [r5, #0xc]
 	bl Save_VarsFlags_Get
 	bl sub_0205F368
+	.endif
 	ldr r1, [sp, #0x2c]
 	mov r2, #0xb
 	str r0, [r1, #0x20]
@@ -5393,9 +5403,14 @@ _0223BEA4:
 	str r1, [r0, #8]
 	str r1, [sp, #0x2c]
 	str r1, [r0, #0xc]
+	.ifdef CFRU
+	add r0, r5, #0
+	bl Cfru_BattlePartnerTrainer
+	.else
 	ldr r0, [r5, #0xc]
 	bl Save_VarsFlags_Get
 	bl Save_VarsFlags_CheckHaveFollower
+	.endif
 	cmp r0, #0
 	beq _0223BEF0
 	mov r0, #1
@@ -5523,9 +5538,14 @@ _0223BF7E:
 	bl ov06_0223C31C
 	b _0223C06A
 _0223BFFE:
+	.ifdef CFRU
+	add r0, r5, #0
+	bl Cfru_BattlePartnerTrainer
+	.else
 	ldr r0, [r5, #0xc]
 	bl Save_VarsFlags_Get
 	bl sub_0205F368
+	.endif
 	ldr r1, [sp, #0x24]
 	mov r2, #0xb
 	str r0, [r1, #0x20]
@@ -5695,9 +5715,14 @@ _0223C162:
 	str r0, [r1, #8]
 	str r0, [r1, #0xc]
 	str r0, [sp, #0x48]
+	.ifdef CFRU
+	add r0, r5, #0
+	bl Cfru_BattlePartnerTrainer
+	.else
 	ldr r0, [r5, #0xc]
 	bl Save_VarsFlags_Get
 	bl Save_VarsFlags_CheckHaveFollower
+	.endif
 	cmp r0, #0
 	beq _0223C184
 	mov r0, #1
@@ -5833,9 +5858,14 @@ _0223C222:
 	bl ov06_0223C31C
 	b _0223C2DC
 _0223C2A2:
+	.ifdef CFRU
+	add r0, r5, #0
+	bl Cfru_BattlePartnerTrainer
+	.else
 	ldr r0, [r5, #0xc]
 	bl Save_VarsFlags_Get
 	bl sub_0205F368
+	.endif
 	ldr r1, [r4]
 	mov r2, #0xb
 	str r0, [r1, #0x20]
@@ -7001,6 +7031,11 @@ _0223CB74:
 _0223CB86:
 	bl GF_AssertFail
 _0223CB8A:
+	.ifdef CFRU
+	add r0, r7, #0
+	bl Cfru_WildEncounterLevel
+	add r7, r0, #0
+	.endif
 	add r0, r5, #0
 	add r1, r6, #0
 	add r2, r7, #0
@@ -7050,6 +7085,11 @@ ov06_0223CBD4: ; 0x0223CBD4
 	bne _0223CBE8
 	bl GF_AssertFail
 _0223CBE8:
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_WildEncounterLevel
+	add r4, r0, #0
+	.endif
 	lsl r0, r4, #0x18
 	lsr r1, r0, #0x18
 	cmp r7, #0
@@ -7077,6 +7117,15 @@ _0223CC0A:
 	lsr r0, r0, #0x10
 	bl ov06_0223C968
 _0223CC1E:
+	.ifdef CFRU
+	; The radar generated the opposing party member. r7 is the sparkling flag.
+	ldr r0, [sp, #0x2c]
+	lsl r1, r6, #2
+	add r0, r0, r1
+	ldr r0, [r0, #4]
+	add r1, r7, #0
+	bl Cfru_RadarAbility
+	.endif
 	mov r0, #1
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -7129,7 +7178,16 @@ _0223CC7A:
 	lsl r0, r0, #3
 	add r1, r5, r0
 	ldrh r1, [r1, #4]
+	.ifdef CFRU
+	push {r1, r2, r3, r4}
+	add r1, r5, #0
+	ldr r0, [r5, r0]
+	bl Cfru_RadarSearchSpecies
+	add r5, r0, #0
+	pop {r1, r2, r3, r4}
+	.else
 	ldr r5, [r5, r0]
+	.endif
 	ldr r0, [sp, #0x30]
 	lsl r1, r1, #0x18
 	lsr r7, r1, #0x18
@@ -7159,6 +7217,11 @@ _0223CCBA:
 	ldr r0, [r4]
 	bl sub_0205DD40
 _0223CCC2:
+	.ifdef CFRU
+	add r0, r7, #0
+	bl Cfru_WildEncounterLevel
+	add r7, r0, #0
+	.endif
 	ldr r0, [sp, #0x2c]
 	str r6, [sp]
 	str r0, [sp, #4]
@@ -7225,6 +7288,11 @@ _0223CD46:
 	beq _0223CD4C
 	mov r7, #0xf
 _0223CD4C:
+	.ifdef CFRU
+	add r0, r7, #0
+	bl Cfru_WildEncounterLevel
+	add r7, r0, #0
+	.endif
 	add r0, r5, #0
 	bl ov05_021F522C
 	mov r1, #0x63
@@ -7823,6 +7891,15 @@ _0223D1B8: .word 0x0000FFFF
 
 	thumb_func_start ov06_0223D1BC
 ov06_0223D1BC: ; 0x0223D1BC
+	.ifdef CFRU
+	push {r0, r1, r2, r3, lr}
+	add r0, r2, #0
+	bl Cfru_WildShinyCharm
+	ldr r0, [sp, #0x10]
+	mov lr, r0
+	pop {r0, r1, r2, r3}
+	add sp, #4
+	.endif
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	add r5, r1, #0

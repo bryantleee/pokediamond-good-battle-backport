@@ -1,0 +1,21 @@
+{{ doNotModifyHeader }}
+
+#include "global.h"
+#include "constants/moves.h"
+#include "pokemon.h"
+
+u32 __size[] = {
+##for mon in wotbl
+    ({{ length(mon.moves) }} + 1) * sizeof(LevelUpEntry),
+##endfor
+};
+
+const LevelUpEntry moveset[] = {
+##for mon in wotbl
+    // {{ mon.species }}
+##for move in mon.moves
+    MOVE_{{ move.move }} | ({{ move.level }} << LEVEL_UP_LEARNSET_LEVEL_SHIFT),
+##endfor
+    LEVEL_UP_LEARNSET_END,
+##endfor
+};

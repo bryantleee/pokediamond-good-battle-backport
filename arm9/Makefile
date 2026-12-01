@@ -127,6 +127,62 @@ ASM_PROCESSOR := $(ASM_PROCESSOR_DIR)/compile.sh
 MWASFLAGS = -proc arm5te -g -i ../include -i .. -D$(GAME_VERSION) -D$(GAME_LANGUAGE)
 MWCFLAGS = -O4,p -sym on -gccext,on -proc arm946e -msgstyle gcc -gccinc -ipa file -fp soft -lang c99 -Cpp_exceptions off -inline on,noauto $(foreach dir,$(INCLUDE_DIRS),-i $(dir)) $(foreach dir,$(INCLUDE_RECURSIVE_DIRS),-ir $(dir)) -interworking -DFS_IMPLEMENT -enum int -D$(GAME_VERSION) -D$(GAME_LANGUAGE) -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
 MWCXXFLAGS = -O4,p -sym on -proc arm946e -msgstyle gcc -gccinc -fp soft -lang c99 -Cpp_exceptions off -inline on,noauto $(foreach dir,$(INCLUDE_DIRS),-i $(dir)) $(foreach dir,$(INCLUDE_RECURSIVE_DIRS),-ir $(dir)) -interworking -DFS_IMPLEMENT -enum int -D$(GAME_VERSION) -D$(GAME_LANGUAGE) -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
+ifeq ($(CFRU),1)
+MWASFLAGS += -d CFRU=1
+MWCFLAGS += -DCFRU
+$(BUILD_DIR)/overlays/11/src/cfru_abilities.o: $(BUILD_DIR)/cfru_move_traits.inc $(BUILD_DIR)/cfru_eviolite.inc ../backport/ability_copy.inc ../backport/fling_power.inc
+CFRU_UNBOUND_ABILITIES ?= 0
+CFRU_PORTAL_POWER ?= 0
+$(BUILD_DIR)/unbound-$(CFRU_UNBOUND_ABILITIES)-portal-$(CFRU_PORTAL_POWER).stamp:
+	@mkdir -p $(dir $@)
+	@rm -f $(BUILD_DIR)/unbound-*-portal-*.stamp
+	@touch $@
+$(BUILD_DIR)/src/pokemon.o: $(BUILD_DIR)/unbound-$(CFRU_UNBOUND_ABILITIES)-portal-$(CFRU_PORTAL_POWER).stamp
+$(BUILD_DIR)/src/pokemon.o: MWCFLAGS += -DCFRU_UNBOUND_ABILITIES=$(CFRU_UNBOUND_ABILITIES) -DCFRU_PORTAL_POWER=$(CFRU_PORTAL_POWER)
+CFRU_UNBOUND_SNOWBALL ?= 0
+$(BUILD_DIR)/snowball-$(CFRU_UNBOUND_SNOWBALL).stamp:
+	@mkdir -p $(dir $@)
+	@rm -f $(BUILD_DIR)/snowball-0.stamp $(BUILD_DIR)/snowball-1.stamp
+	@touch $@
+$(BUILD_DIR)/overlays/11/src/cfru_abilities.o: $(BUILD_DIR)/snowball-$(CFRU_UNBOUND_SNOWBALL).stamp
+$(BUILD_DIR)/overlays/11/src/cfru_abilities.o: MWCFLAGS += -i $(BUILD_DIR) -i ../backport -DCFRU_UNBOUND_SNOWBALL=$(CFRU_UNBOUND_SNOWBALL)
+$(BUILD_DIR)/cfru_move_traits.inc: ../backport/move_traits.py ../backport/move_traits.json ../backport/new_moves.json ../backport/new_moves.py ../files/poketool/waza/waza_tbl.json
+	@mkdir -p $(dir $@)
+	python3 ../backport/move_traits.py $@
+$(BUILD_DIR)/cfru_eviolite.inc: ../backport/species/eviolite.py ../backport/species/data.py ../backport/species/species.jsonl ../backport/species/shapes.csv ../files/poketool/personal/evo.json
+	@mkdir -p $(dir $@)
+	python3 ../backport/species/eviolite.py $@
+$(BUILD_DIR)/src/daycare.o: $(BUILD_DIR)/cfru_egg_moves.inc
+$(BUILD_DIR)/src/daycare.o: MWCFLAGS += -i $(BUILD_DIR)
+$(BUILD_DIR)/cfru_egg_moves.inc: ../backport/egg_moves.py ../backport/egg_moves.csv ../backport/new_moves.json ../include/constants/cfru_species.h ../include/constants/species.h ../files/poketool/waza/waza_tbl.json
+	@mkdir -p $(dir $@)
+	python3 $< $@
+
+$(BUILD_DIR)/cfru_egg_moves.inc $(BUILD_DIR)/cfru_tutors.inc: ../backport/species/hisui_moves.py ../backport/species/hisui_moves.json ../backport/species/species.jsonl ../backport/mega/regional.jsonl
+$(BUILD_DIR)/src/pokemon.o: ../backport/hidden_abilities.inc
+$(BUILD_DIR)/src/pokemon.o: MWCFLAGS += -i ../backport
+$(BUILD_DIR)/src/move_relearner.o: $(BUILD_DIR)/cfru_tutors.inc
+$(BUILD_DIR)/src/move_relearner.o: MWCFLAGS += -i $(BUILD_DIR)
+$(BUILD_DIR)/cfru_tutors.inc: ../backport/new_move_tutors.py ../backport/hisui_learnsets.csv ../backport/species/species.jsonl ../backport/mega/regional.jsonl ../backport/new_move_tutors.csv ../backport/new_moves.json ../backport/new_moves.py
+	@mkdir -p $(dir $@)
+	python3 $< $@
+
+$(BUILD_DIR)/gimmick_signatures.inc: ../backport/gimmicks/moves.py ../backport/gimmicks/signatures.csv
+	@mkdir -p $(dir $@)
+	python3 $< $@ --signatures
+$(BUILD_DIR)/gimmick_power.inc: ../backport/gimmicks/power.py ../backport/gimmicks/power.json ../backport/new_moves.json
+	@mkdir -p $(dir $@)
+	python3 $< $@
+$(BUILD_DIR)/overlays/11/src/cfru_gimmick.o: $(BUILD_DIR)/gimmick_power.inc $(BUILD_DIR)/gimmick_signatures.inc ../backport/mega/gmax.inc
+$(BUILD_DIR)/overlays/11/src/cfru_gimmick.o: MWCFLAGS += -i $(BUILD_DIR)
+$(BUILD_DIR)/src/waza.o: $(BUILD_DIR)/cfru_move_pp.inc ../backport/move_call_rules.inc
+$(BUILD_DIR)/src/waza.o: MWCFLAGS += -i $(BUILD_DIR)
+$(BUILD_DIR)/cfru_move_pp.inc: ../backport/gimmicks/moves.py ../backport/gimmicks/gmax.json ../backport/gimmicks/signatures.csv
+$(BUILD_DIR)/cfru_move_pp.inc: ../files/poketool/waza/waza_tbl.json ../backport/moves.csv ../backport/records.py ../backport/new_moves.json ../backport/new_moves.py
+	@mkdir -p $(dir $@)
+	python3 ../backport/records.py $< $(word 2,$^) $@
+endif
+
 MWLDFLAGS = -w off -sym on -proc v5te -interworking -map closure,unused -symtab sort -m _start -msgstyle gcc
 LIBS := -Llib -lsyscall
 ARFLAGS = rcS

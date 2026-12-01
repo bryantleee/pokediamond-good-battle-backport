@@ -614,7 +614,11 @@ ov05_021EC944: ; 0x021EC944
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
 	mov r5, #0
+	 .ifdef CFRU
+	bl Cfru_EverstoneParent
+	.else
 	bl ov05_021EC8A8
+	.endif
 	add r1, r0, #0
 	bpl _021EC960
 	bl MTRandom
@@ -1496,6 +1500,12 @@ ov05_Daycare_CreateEgg: ; 0x021ED00C
 	bl Save_Daycare_GetEggPID
 	add r4, r0, #0
 	add r0, r5, #0
+	.ifdef CFRU
+	add r1, r4, #0
+	add r2, r6, #0
+	bl Cfru_EggPersonality
+	add r4, r0, #0
+	.else
 	bl Save_Daycare_MasudaCheck
 	cmp r0, #0
 	beq _021ED05E
@@ -1517,6 +1527,7 @@ _021ED044:
 	add r5, r5, #1
 	cmp r5, #4
 	blt _021ED044
+	.endif
 _021ED05E:
 	mov r2, #1
 	str r2, [sp]
@@ -1603,7 +1614,11 @@ ov05_Daycare_GiveEggToPlayer: ; 0x021ED0CC
 	bl ov05_Daycare_CreateEgg
 	add r0, r4, #0
 	add r1, r5, #0
+	.ifdef CFRU
+	bl Cfru_InheritIVs
+	.else
 	bl ov05_021EC9D4
+	.endif
 	add r1, sp, #0x10
 	ldrb r1, [r1, #2]
 	add r0, r5, #0
@@ -1616,7 +1631,16 @@ ov05_Daycare_GiveEggToPlayer: ; 0x021ED0CC
 	add r2, r0, #0
 	ldr r1, [sp, #0xc]
 	add r0, r4, #0
+	.ifdef CFRU
+	push {r0, r1, r2, r3}
+	bl Cfru_InheritAbility
+	pop {r0, r1, r2, r3}
+	.endif
+	.ifdef CFRU
+	bl Cfru_InheritMovesAndBall
+	.else
 	bl ov05_021ECB6C
+	.endif
 	mov r0, #1
 	mov r1, #0
 	bl sub_02015CF8
@@ -1961,6 +1985,9 @@ _021ED3AC:
 	bne _021ED3F8
 	ldr r0, [sp]
 	bl ov05_021ED320
+	.ifdef CFRU
+	bl Cfru_OvalCharmScore
+	.endif
 	add r4, r0, #0
 	bl LCRandom
 	mov r1, #0x64

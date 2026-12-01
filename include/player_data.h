@@ -30,7 +30,11 @@ typedef struct PlayerData {
     PlayerProfile profile;
     u16 coins;
     struct IGT igt;
+#ifdef CFRU
+    u16 coinsHigh;
+#else
     u8 padding2[2];
+#endif
 } PlayerData;
 
 u32 Save_PlayerData_sizeof(void);

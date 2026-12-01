@@ -1018,7 +1018,11 @@ _020357D6:
 	str r0, [sp, #0x4]
 	ldrh r2, [r2, #0x0]
 	add r0, r7, #0x0
-	mov r3, #0x2
+	.ifdef CFRU
+    mov r3, #5
+    .else
+    mov r3, #0x2
+    .endif
 	bl BufferIntegerAsString
 	b _0203584C
 _02035834:
@@ -3132,7 +3136,11 @@ _020369C6:
 	add r0, r4, #0x1
 	lsl r0, r0, #0x18
 	lsr r4, r0, #0x18
+	.ifdef CFRU
+	cmp r4, #67
+	.else
 	cmp r4, #0x40
+	.endif
 	blo _0203699A
 	ldr r0, [sp, #0x4]
 	add r3, sp, #0x8

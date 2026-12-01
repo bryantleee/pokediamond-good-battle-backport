@@ -3,6 +3,9 @@
 #include "msgdata/msg.naix"
 
 #include "itemtool.h"
+#ifdef CFRU
+#include "cfru_field_icon.h"
+#endif
 #include "message_format.h"
 #include "msgdata.h"
 #include "nutdata.h"
@@ -82,6 +85,9 @@ BOOL ScrCmd_GetItemName(ScriptContext *ctx) // 00D1 - todo: BufferItemName? Text
     u8 idx = ScriptReadByte(ctx);
     u16 item = ScriptGetVar(ctx);
 
+#ifdef CFRU
+    Cfru_BufferFieldItem(idx, item);
+#endif
     BufferItemName(*messageFormat, idx, item);
 
     return FALSE;
@@ -339,7 +345,11 @@ BOOL ScrCmd_GetBerryName(ScriptContext *ctx) // 017B - todo: BufferBerryName?
     u8 idx = ScriptReadByte(ctx);
     u16 berry = ScriptGetVar(ctx);
     u16 unk = ScriptGetVar(ctx);
+#ifdef CFRU
+    String *nut_name = GetNutName(ItemToBerryId(berry), HEAP_ID_32);
+#else
     String *nut_name = GetNutName((u16)(berry - FIRST_BERRY_IDX), HEAP_ID_32);
+#endif
 
     BufferString(*messageFormat, idx, nut_name, 0, unk < 2, 2);
     String_Delete(nut_name);
@@ -429,6 +439,9 @@ BOOL ScrCmd_GetItemNameWithIndefArticle(ScriptContext *ctx) // 02C4 - todo: Buff
     u8 idx = ScriptReadByte(ctx);
     u16 item = ScriptGetVar(ctx);
 
+#ifdef CFRU
+    Cfru_BufferFieldItem(idx, item);
+#endif
     BufferItemNameWithIndefArticle(*messageFormat, idx, item);
 
     return FALSE;
@@ -440,6 +453,9 @@ BOOL ScrCmd_GetItemNamePlural(ScriptContext *ctx) // 02C5 - todo: BufferPluralIt
     u8 idx = ScriptReadByte(ctx);
     u16 item = ScriptGetVar(ctx);
 
+#ifdef CFRU
+    Cfru_BufferFieldItem(idx, item);
+#endif
     BufferItemNamePlural(*messageFormat, idx, item);
 
     return FALSE;

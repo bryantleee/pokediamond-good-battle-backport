@@ -1963,7 +1963,11 @@ ov05_021E29C8: ; 0x021E29C8
 	str r0, [sp, #4]
 	add r0, r5, #0
 	mov r1, #0
+	.ifdef CFRU
+	mov r3, #9
+	.else
 	mov r3, #5
+	.endif
 	bl BufferIntegerAsString
 	ldr r2, [sp, #0x10]
 	add r0, r5, #0

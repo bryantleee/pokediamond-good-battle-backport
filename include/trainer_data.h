@@ -66,6 +66,9 @@ typedef struct Trainer {
 } Trainer;
 
 typedef struct BattleSetup BattleSetup;
+#ifdef CFRU
+int Cfru_BattleMusic(int stock, const BattleSetup *setup);
+#endif
 
 void EnemyTrainerSet_Init(BattleSetup *setup, struct SaveData *r4, enum HeapID heapID);
 s32 TrainerData_GetAttr(u32 tr_idx, u32 attr_no);
@@ -73,6 +76,9 @@ BOOL TrainerMessageWithIdPairExists(u32 pos, u32 idx, enum HeapID heapID);
 void GetTrainerMessageByIdPair(u32 pos, u32 idx, struct String *str, enum HeapID heapID);
 void TrainerData_ReadTrData(u32 idx, struct TrainerData *dest);
 void TrainerData_ReadTrPoke(u32 idx, union TrainerMon *dest);
+#ifdef CFRU
+int Cfru_WildEncounterLevel(int original);
+#endif
 int TrainerClass_GetGenderOrTrainerCount(int a0);
 void CreateNPCTrainerParty(BattleSetup *setup, s32 party_id, enum HeapID heapID);
 

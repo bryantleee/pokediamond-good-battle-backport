@@ -2963,7 +2963,11 @@ _0207B3EC: .word 0x00000262
 sub_0207B3F0: ; 0x0207B3F0
 	push {r4, lr}
 	add r4, r0, #0x0
+	.ifdef CFRU
+	bl Cfru_NextSummaryMon
+	.else
 	bl sub_0207B4A4
+	.endif
 	mov r1, #0x0
 	mvn r1, r1
 	cmp r0, r1

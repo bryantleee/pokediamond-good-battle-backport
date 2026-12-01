@@ -1,5 +1,8 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_TransferBlocked
+	.endif
 	.section .text
 	.balign 4, 0
 
@@ -9950,11 +9953,20 @@ _02232574:
 	bl ov80_02233018
 	cmp r0, #0
 	beq _022325CE
+	.ifdef CFRU
+	mov r1,#0x25
+	cmp r0,#2
+	bne _CfruTradeText_02232668
+	mov r1,#149
+_CfruTradeText_02232668:
+	.endif
 	ldr r0, _02232668 ; =0x00000F0F
 	mov r2, #1
 	str r0, [sp]
 	add r0, r5, #0
+	.ifndef CFRU
 	mov r1, #0x25
+	.endif
 	mov r3, #0
 	str r2, [sp, #4]
 	bl ov80_02232B34
@@ -10190,11 +10202,20 @@ _02232774:
 	bl ov80_02233018
 	cmp r0, #0
 	beq _022327CE
+	.ifdef CFRU
+	mov r1,#0x25
+	cmp r0,#2
+	bne _CfruTradeText_02232844
+	mov r1,#149
+_CfruTradeText_02232844:
+	.endif
 	ldr r0, _02232844 ; =0x00000F0F
 	mov r2, #1
 	str r0, [sp]
 	add r0, r5, #0
+	.ifndef CFRU
 	mov r1, #0x25
+	.endif
 	mov r3, #0
 	str r2, [sp, #4]
 	bl ov80_02232B34
@@ -11265,6 +11286,15 @@ _02233014:
 ov80_02233018: ; 0x02233018
 	push {r3, r4, r5, r6, r7, lr}
 	add r7, r0, #0
+	.ifdef CFRU
+	bl Cfru_TransferBlocked
+	cmp r0,#0
+	beq _CfruGtsCheckRibbon
+	mov r0,#2
+	pop {r3,r4,r5,r6,r7,pc}
+_CfruGtsCheckRibbon:
+	add r0,r7,#0
+	.endif
 	mov r4, #0
 	bl AcquireBoxMonLock
 	ldr r5, _02233050 ; =0x02237220

@@ -1,6 +1,15 @@
 #include "global.h"
 #define IN_POKEMON_C
 #include "constants/abilities.h"
+#ifdef CFRU
+#include "cfru_mega.h"
+#include "cfru_regional.h"
+#include "cfru_balls.h"
+#include "save_local_field_data.h"
+#include "constants/weather.h"
+#include "pokemon_storage_system.h"
+#include "bag.h"
+#endif
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/sinnoh_dex.h"
@@ -44,7 +53,7 @@ u8 Party_MaskMonsWithPokerus(struct Party *party_p, u8 mask);
 BOOL BoxMon_HasPokerus(struct BoxPokemon *boxmon);
 BOOL BoxMon_IsImmuneToPokerus(struct BoxPokemon *boxmon);
 void BoxMon_UpdateArceusForm(struct BoxPokemon *boxmon);
-void LoadLevelUpLearnset_HandleAlternateForm(int species, int form, u16 *levelUpLearnset);
+void LoadLevelUpLearnset_HandleAlternateForm(int species, int form, LevelUpEntry *levelUpLearnset);
 void sub_0206A054(struct BoxPokemon *boxmon, PlayerProfile *a1, u32 pokeball, u32 a3, u32 encounterType, enum HeapID heapID);
 BOOL MonHasMove(struct Pokemon *pokemon, u16 move);
 BOOL sub_0206A144(struct BoxPokemon *boxmon, u32 a1);
@@ -72,7 +81,7 @@ u8 GetBoxMonUnownLetter(struct BoxPokemon *boxmon);
 #define CHECKSUM(boxmon)       CalcMonChecksum((u16 *)(boxmon)->substructs, sizeof((boxmon)->substructs))
 #define SHINY_CHECK(otid, pid) ((                                                                                                                      \
                                     ((((otid) & 0xFFFF0000u) >> 16u)) ^ (((otid) & 0xFFFFu)) ^ ((((pid) & 0xFFFF0000u) >> 16u)) ^ (((pid) & 0xFFFFu))) \
-    < 8u)
+    < SHINY_ODDS)
 #define CALC_UNOWN_LETTER(pid) ((u32)((((pid) & 0x3000000) >> 18) | (((pid) & 0x30000) >> 12) | (((pid) & 0x300) >> 6) | (((pid) & 0x3) >> 0)) % 28u)
 
 const u16 sItemOdds[2][2] = {
@@ -327,6 +336,13 @@ void CreateBoxMon(struct BoxPokemon *boxPokemon, int species, int level, int fix
     }
     exp = GetBoxMonGender(boxPokemon);
     SetBoxMonData(boxPokemon, MON_DATA_GENDER, &exp);
+#ifdef CFRU
+    if (Cfru_GenderForm(species) && exp == MON_FEMALE) {
+        u8 female = 1;
+        SetBoxMonData(boxPokemon,MON_DATA_FORM,&female);
+        sub_0206A1CC(boxPokemon);
+    }
+#endif
     InitBoxMonMoveset(boxPokemon);
     ReleaseBoxMonLock(boxPokemon, decry);
 }
@@ -708,6 +724,15 @@ u32 GetBoxMonDataInternal(struct BoxPokemon *boxmon, int attr, void *dest) {
     case MON_DATA_MOVE3_PP:
     case MON_DATA_MOVE4_PP:
         ret = blockB->movePP[attr - MON_DATA_MOVE1_PP];
+#ifdef CFRU
+        {
+            int slot = attr - MON_DATA_MOVE1_PP;
+            u8 maxPP = WazaGetMaxPp(blockB->moves[slot], blockB->movePpUps[slot]);
+            if (ret > maxPP) {
+                ret = maxPP;
+            }
+        }
+#endif
         break;
     case MON_DATA_MOVE1_PP_UPS:
     case MON_DATA_MOVE2_PP_UPS:
@@ -793,6 +818,16 @@ u32 GetBoxMonDataInternal(struct BoxPokemon *boxmon, int attr, void *dest) {
         ret = blockB->gender;
         break;
     case MON_DATA_FORM:
+#ifdef CFRU
+        if (blockA->species == SPECIES_XERNEAS) {
+            ret = 1; /* Neutral outside battle. */
+            break;
+        }
+        if (blockA->species == SPECIES_SILVALLY && blockA->ability == ABILITY_RKS_SYSTEM) {
+            ret = (u32)Cfru_MemoryType(blockA->heldItem);
+            break;
+        }
+#endif
         ret = blockB->alternateForm;
         break;
     case MON_DATA_UNUSED_113:
@@ -921,6 +956,12 @@ u32 GetBoxMonDataInternal(struct BoxPokemon *boxmon, int attr, void *dest) {
         break;
     case MON_DATA_TYPE_1:
     case MON_DATA_TYPE_2:
+#ifdef CFRU
+        if (blockA->species == SPECIES_SILVALLY && blockA->ability == ABILITY_RKS_SYSTEM) {
+            ret = (u32)Cfru_MemoryType(blockA->heldItem);
+            break;
+        }
+#endif
         if (blockA->species == SPECIES_ARCEUS && blockA->ability == ABILITY_MULTITYPE) {
             ret = (u32)GetArceusTypeByHeldItemEffect((u16)GetItemAttr(blockA->heldItem, 1, HEAP_ID_DEFAULT));
         } else {
@@ -947,12 +988,23 @@ void SetMonData(struct Pokemon *pokemon, int attr, void *value) {
             return;
         }
     }
+#ifdef CFRU
+    BOOL recalcForm = FALSE;
+    if (attr == MON_DATA_HELD_ITEM) {
+        u16 sp = GetSubstruct(&pokemon->box,pokemon->box.pid,0)->blockA.species;
+        int form = Cfru_ItemForm(sp,*(const u16 *)value);
+        recalcForm = form >= 0 && form != GetSubstruct(&pokemon->box,pokemon->box.pid,1)->blockB.alternateForm;
+    }
+#endif
     SetMonDataInternal(pokemon, attr, value);
     if (!pokemon->box.party_lock) {
         ENCRYPT_PTY(pokemon);
         pokemon->box.checksum = CHECKSUM(&pokemon->box);
         ENCRYPT_BOX(&pokemon->box);
     }
+#ifdef CFRU
+    if (recalcForm) CalcMonStats(pokemon);
+#endif
 }
 
 void SetMonDataInternal(struct Pokemon *pokemon, int attr, void *value) {
@@ -968,6 +1020,11 @@ void SetMonDataInternal(struct Pokemon *pokemon, int attr, void *value) {
         pokemon->party.capsule = VALUE(u8);
         break;
     case MON_DATA_HP:
+#ifdef CFRU
+        if (VALUE(u16)==0 && pokemon->box.hisuiProgress &&
+            GetSubstruct(&pokemon->box,pokemon->box.pid,0)->blockA.species==SPECIES_BASCULIN)
+            pokemon->box.hisuiProgress=0;
+#endif
         pokemon->party.hp = VALUE(u16);
         break;
     case MON_DATA_MAX_HP:
@@ -1028,7 +1085,9 @@ void SetBoxMonDataInternal(struct BoxPokemon *boxmon, int attr, void *value) {
     u16 namebuf[POKEMON_NAME_LENGTH + 1];
     u16 namebuf2[POKEMON_NAME_LENGTH + 1];
     u16 namebuf3[POKEMON_NAME_LENGTH + 1];
+#ifndef CFRU
     struct String *speciesName;
+#endif
 
     PokemonDataBlockA *blockA = &GetSubstruct(boxmon, boxmon->pid, 0)->blockA;
     PokemonDataBlockB *blockB = &GetSubstruct(boxmon, boxmon->pid, 1)->blockB;
@@ -1054,10 +1113,47 @@ void SetBoxMonDataInternal(struct BoxPokemon *boxmon, int attr, void *value) {
         boxmon->checksum = VALUE(u16);
         break;
     case MON_DATA_SPECIES:
+#ifdef CFRU
+        if (blockA->species != VALUE(u16)) {
+            boxmon->hisuiProgress = 0;
+            if (VALUE(u16) && Cfru_HisuiStoneEvolution(blockA->species,ITEM_HISUI_ROCK)==VALUE(u16)) {
+                blockB->alternateForm = Cfru_TakeEvolutionForm(boxmon);
+            } else if (blockA->species == SPECIES_KUBFU && VALUE(u16) == SPECIES_URSHIFU) {
+                blockB->alternateForm = Cfru_TakeEvolutionForm(boxmon);
+            } else if (blockA->species == SPECIES_MILCERY && VALUE(u16) == SPECIES_ALCREMIE) {
+                blockB->alternateForm = Cfru_TakeEvolutionForm(boxmon);
+            } else if (blockA->species == SPECIES_TOXEL && VALUE(u16) == SPECIES_TOXTRICITY) {
+                // The donor uses the two personality-based evolution branches.
+                blockB->alternateForm = (boxmon->pid >> 16) % 10 < 5;
+            } else if (Cfru_GenderForm(VALUE(u16))) {
+                blockB->alternateForm = GetGenderBySpeciesAndPersonality(VALUE(u16),boxmon->pid) == MON_FEMALE;
+            } else if (blockB->alternateForm) {
+                blockB->alternateForm = Cfru_RegionalEvolutionForm(blockA->species, blockB->alternateForm, VALUE(u16));
+            }
+        }
+#endif
         blockA->species = VALUE(u16);
         break;
     case MON_DATA_HELD_ITEM:
         blockA->heldItem = VALUE(u16);
+#ifdef CFRU
+        {
+            int newForm = Cfru_ItemForm(blockA->species, blockA->heldItem);
+            if (newForm >= 0 && newForm != blockB->alternateForm && (blockA->species != SPECIES_ARCEUS || blockA->ability == ABILITY_MULTITYPE)) {
+                blockB->alternateForm = (u8)newForm;
+                blockA->ability = (u8)GetMonBaseStat_HandleFormConversion(blockA->species,newForm,BASE_ABILITY_1);
+                if (blockA->species == SPECIES_ZACIAN || blockA->species == SPECIES_ZAMAZENTA) {
+                    u16 move = blockA->species == SPECIES_ZACIAN ? MOVE_BEHEMOTH_BLADE : MOVE_BEHEMOTH_BASH;
+                    for (int i = 0; i < MAX_MON_MOVES; i++)
+                        if (blockB->moves[i] == (newForm ? MOVE_IRON_HEAD : move))
+                            blockB->moves[i] = newForm ? move : MOVE_IRON_HEAD;
+                }
+            }
+        }
+        if (blockA->species == SPECIES_SILVALLY && blockA->ability == ABILITY_RKS_SYSTEM) {
+            blockB->alternateForm = (u8)Cfru_MemoryType(blockA->heldItem);
+        }
+#endif
         break;
     case MON_DATA_OT_ID:
         blockA->otID = VALUE(u32);
@@ -1155,6 +1251,13 @@ void SetBoxMonDataInternal(struct BoxPokemon *boxmon, int attr, void *value) {
     case MON_DATA_MOVE3:
     case MON_DATA_MOVE4:
         blockB->moves[attr - MON_DATA_MOVE1] = VALUE(u16);
+#ifdef CFRU
+        if (blockA->species == SPECIES_KELDEO) {
+            blockB->alternateForm = 0;
+            for (int i=0; i<MAX_MON_MOVES; i++)
+                if (blockB->moves[i] == MOVE_SECRET_SWORD) blockB->alternateForm = 1;
+        }
+#endif
         break;
     case MON_DATA_MOVE1_PP:
     case MON_DATA_MOVE2_PP:
@@ -1360,9 +1463,13 @@ void SetBoxMonDataInternal(struct BoxPokemon *boxmon, int attr, void *value) {
         blockB->spdefIV = (VALUE(u32) >> 25) & 0x1F;
         break;
     case MON_DATA_SPECIES_NAME:
+#ifdef CFRU
+        GetSpeciesNameIntoArray(blockA->species, HEAP_ID_DEFAULT, blockC->nickname);
+#else
         speciesName = GetSpeciesName(blockA->species, HEAP_ID_DEFAULT);
         CopyStringToU16Array(speciesName, blockC->nickname, POKEMON_NAME_LENGTH + 1);
         String_Delete(speciesName);
+#endif
         break;
     }
 #undef VALUE
@@ -1839,6 +1946,9 @@ void FreeMonPersonal(struct BaseStats *personal) {
 int GetMonBaseStat_HandleFormConversion(int species, int form, enum BaseStat attr) {
     int ret;
     struct BaseStats *personal = AllocAndLoadMonPersonal(ResolveMonForm(species, form), HEAP_ID_DEFAULT);
+#ifdef CFRU
+    Cfru_FusionPersonal(species, form, personal);
+#endif
     ret = GetPersonalAttr(personal, attr);
     FreeMonPersonal(personal);
     return ret;
@@ -2073,19 +2183,19 @@ u32 GenerateShinyPersonality(u32 otid) {
     int r4;
     u16 r6;
     u16 r5;
-    otid = (u32)((((otid & 0xFFFF0000) >> 16) ^ (otid & 0xFFFF)) >> 3u);
-    r6 = (u16)(LCRandom() & 7);
-    r5 = (u16)(LCRandom() & 7);
-    for (r4 = 0; r4 < 13; r4++) {
+    otid = (u32)((((otid & 0xFFFF0000) >> 16) ^ (otid & 0xFFFF)) >> SHINY_XOR_BITS);
+    r6 = (u16)(LCRandom() & (SHINY_ODDS - 1));
+    r5 = (u16)(LCRandom() & (SHINY_ODDS - 1));
+    for (r4 = 0; r4 < 16 - SHINY_XOR_BITS; r4++) {
         if (MaskOfFlagNo(r4) & otid) {
             if (LCRandom() & 1) {
-                r6 |= MaskOfFlagNo(r4 + 3);
+                r6 |= MaskOfFlagNo(r4 + SHINY_XOR_BITS);
             } else {
-                r5 |= MaskOfFlagNo(r4 + 3);
+                r5 |= MaskOfFlagNo(r4 + SHINY_XOR_BITS);
             }
         } else if (LCRandom() & 1) {
-            r6 |= MaskOfFlagNo(r4 + 3);
-            r5 |= MaskOfFlagNo(r4 + 3);
+            r6 |= MaskOfFlagNo(r4 + SHINY_XOR_BITS);
+            r5 |= MaskOfFlagNo(r4 + SHINY_XOR_BITS);
         }
     }
     return (u32)((r5 << 16) | r6);
@@ -2119,6 +2229,24 @@ void sub_02068C00(struct SomeDrawPokemonStruct *spC, int species, u8 gender, u8 
     spC->unk6 = 0;
     spC->unk8 = 0;
     spC->unkC = 0;
+#ifdef CFRU
+    if (form == 26) {
+        int original = Cfru_MaxArtwork(species, personality);
+        if (original >= 0 || species != SPECIES_UNOWN) {
+            // Unown's native exclamation-mark form is also 26.
+            if (original < 0) original = 0;
+            if (original != 26) {
+                sub_02068C00(spC, species, gender, sp10, shiny, (u8)original, personality);
+                spC->unk8 = 0xD5;
+                return;
+            }
+        }
+    }
+    if (Cfru_DrawMega(spC, species, sp10, shiny, form)) {
+        if (form == 27 || form == 28) spC->unk8 = 0xD5;
+        return;
+    }
+#endif
     switch (species) {
     case SPECIES_BURMY:
         if (form > 2) {
@@ -2415,6 +2543,37 @@ BOOL sub_020690E8(struct Pokemon *pokemon) {
     return FALSE;
 }
 
+#ifdef CFRU
+LocalFieldData *Save_LocalFieldData_Get(SaveData *save);
+u32 LocalFieldData_GetWeatherType(LocalFieldData *data);
+
+static BOOL Cfru_EvolutionWeather(void) {
+    SaveData *save = sub_020225F8();
+    if (!save) return FALSE;
+    u32 weather = LocalFieldData_GetWeatherType(Save_LocalFieldData_Get(save));
+    return weather == WEATHER_RAIN || weather == WEATHER_HEAVY_RAIN
+        || weather == WEATHER_THUNDERSTORM || weather == WEATHER_FOG;
+}
+
+static BOOL Cfru_PartyHasType(Party *party, int type) {
+    if (!party) return FALSE;
+    for (int i = 0; i < Party_GetCount(party); ++i) {
+        Pokemon *member = Party_GetMonByIndex(party, i);
+        if (!GetMonData(member, MON_DATA_IS_EGG, NULL)
+            && (GetMonData(member, MON_DATA_TYPE_1, NULL) == type || GetMonData(member, MON_DATA_TYPE_2, NULL) == type)) return TRUE;
+    }
+    return FALSE;
+}
+
+static BOOL Cfru_KnowsFairyMove(Pokemon *mon) {
+    for (int i = 0; i < 4; ++i) {
+        int move = (int)GetMonData(mon, MON_DATA_MOVE1 + i, NULL);
+        if (move && GetWazaAttr((u16)move, MOVEATTR_TYPE) == TYPE_FAIRY) return TRUE;
+    }
+    return FALSE;
+}
+#endif
+
 u16 GetMonEvolution(struct Party *party, struct Pokemon *pokemon, u32 context, u32 usedItem, u32 *method_ret) {
     u16 target = SPECIES_NONE;
     u32 sp40;
@@ -2441,14 +2600,59 @@ u16 GetMonEvolution(struct Party *party, struct Pokemon *pokemon, u32 context, u
     if (method_ret == NULL) {
         method_ret = &sp40;
     }
+#ifdef CFRU
+    // NARC members are four-byte aligned (seven six-byte records plus two pad bytes).
+    evoTable = Heap_Alloc(HEAP_ID_DEFAULT, (7 * sizeof(struct Evolution) + 3) & ~3u);
+#else
     evoTable = Heap_Alloc(HEAP_ID_DEFAULT, 7 * sizeof(struct Evolution));
+#endif
     LoadMonEvolutionTable(species, evoTable);
+#ifdef CFRU
+    Cfru_RegionalEvolutions(species, GetMonData(pokemon, MON_DATA_FORM, NULL), evoTable);
+#endif
     switch (context) {
     case 0:
         level = (u8)GetMonData(pokemon, MON_DATA_LEVEL, NULL);
         friendship = (u16)GetMonData(pokemon, MON_DATA_FRIENDSHIP, NULL);
+#ifdef CFRU
+        target=Cfru_HisuiProgressEvolution(species,GetMonData(pokemon,MON_DATA_FORM,NULL),pokemon->box.hisuiProgress);
+        if (target) { *method_ret=EVO_LEVEL; break; }
+        // Eevee already fills all seven retail table slots. Its Fairy move takes precedence over time of day.
+        if (species == SPECIES_MILCERY && ((usedItem >= ITEM_FLOWER_SWEET && usedItem <= ITEM_STAR_SWEET) ||
+            usedItem == ITEM_LOVE_SWEET || usedItem == ITEM_STRAWBERRY_SWEET)) {
+            target = SPECIES_ALCREMIE;
+            *method_ret = 0;
+            break;
+        }
+        if (species == SPECIES_EEVEE && friendship >= 220 && Cfru_KnowsFairyMove(pokemon)) {
+            target = SPECIES_SYLVEON;
+            *method_ret = EVO_HAS_MOVE;
+            break;
+        }
+#endif
         for (i = 0; i < 7; i++) {
             switch (evoTable[i].method) {
+#ifdef CFRU
+            case EVO_LEVEL_DAY:
+            case EVO_LEVEL_NIGHT:
+                if (level >= evoTable[i].param && IsNighttime() == (evoTable[i].method == EVO_LEVEL_NIGHT)) {
+                    target = evoTable[i].target;
+                    *method_ret = evoTable[i].method;
+                }
+                break;
+            case EVO_TYPE_IN_PARTY:
+                if (level >= (evoTable[i].param & 0xFF) && Cfru_PartyHasType(party, evoTable[i].param >> 8)) {
+                    target = evoTable[i].target;
+                    *method_ret = EVO_TYPE_IN_PARTY;
+                }
+                break;
+            case EVO_RAINY_FOGGY_OW:
+                if (level >= evoTable[i].param && Cfru_EvolutionWeather()) {
+                    target = evoTable[i].target;
+                    *method_ret = EVO_RAINY_FOGGY_OW;
+                }
+                break;
+#endif
             case EVO_NONE:
                 break;
             case EVO_FRIENDSHIP:
@@ -2591,6 +2795,13 @@ u16 GetMonEvolution(struct Party *party, struct Pokemon *pokemon, u32 context, u
         }
         break;
     case 1:
+#ifdef CFRU
+        if (species == SPECIES_FEEBAS && heldItem == ITEM_PRISM_SCALE) {
+            target = SPECIES_MILOTIC;
+            *method_ret = EVO_TRADE_ITEM;
+            break;
+        }
+#endif
         for (i = 0; i < 7; i++) {
             switch (evoTable[i].method) {
             case EVO_TRADE:
@@ -2611,7 +2822,34 @@ u16 GetMonEvolution(struct Party *party, struct Pokemon *pokemon, u32 context, u
         break;
     case 2:
     case 3:
+#ifdef CFRU
+        target=Cfru_HisuiStoneEvolution(species,usedItem);
+        if (target) { *method_ret=0; break; }
+        if (species == SPECIES_MILCERY && ((usedItem >= ITEM_FLOWER_SWEET && usedItem <= ITEM_STAR_SWEET) ||
+            usedItem == ITEM_LOVE_SWEET || usedItem == ITEM_STRAWBERRY_SWEET)) {
+            target = SPECIES_ALCREMIE;
+            *method_ret = 0;
+            break;
+        }
+        if (species == SPECIES_EEVEE && (usedItem == ITEM_ICE_STONE || usedItem == ITEM_LEAF_STONE)) {
+            target = usedItem == ITEM_ICE_STONE ? SPECIES_GLACEON : SPECIES_LEAFEON;
+            *method_ret = 0;
+            break;
+        }
+#endif
         for (i = 0; i < 7; i++) {
+#ifdef CFRU
+            if (evoTable[i].method == EVO_TRADE && usedItem == ITEM_LINK_STONE) {
+                target = evoTable[i].target;
+                *method_ret = 0;
+                break;
+            }
+            if (evoTable[i].method == EVO_CORONET && usedItem == ITEM_THUNDERSTONE) {
+                target = evoTable[i].target;
+                *method_ret = 0;
+                break;
+            }
+#endif
             if (evoTable[i].method == EVO_STONE && usedItem == evoTable[i].param) {
                 target = evoTable[i].target;
                 *method_ret = 0;
@@ -2631,12 +2869,20 @@ u16 GetMonEvolution(struct Party *party, struct Pokemon *pokemon, u32 context, u
         break;
     }
     Heap_Free(evoTable);
+#ifdef CFRU
+    if ((usedItem==ITEM_HISUI_ROCK && target) || (species == SPECIES_KUBFU && target == SPECIES_URSHIFU) || (species == SPECIES_MILCERY && target == SPECIES_ALCREMIE))
+        Cfru_RecordEvolutionItem(pokemon, usedItem);
+#endif
     return target;
 }
 
 u16 ReadFromPersonalPmsNarc(u16 species) {
     u16 ret = SPECIES_NONE;
+    #ifdef CFRU
+    GF_ASSERT(species < SPECIES_EGG || Cfru_HasExpandedSpecies(species));
+#else
     GF_ASSERT(species < SPECIES_EGG);
+#endif
     {
         FSFile file;
         FS_InitFile(&file);
@@ -2667,13 +2913,13 @@ u16 GetEggSpecies(u16 species) {
 
 void InitBoxMonMoveset(struct BoxPokemon *boxmon) {
     BOOL decry;
-    u16 *levelUpLearnset;
+    LevelUpEntry *levelUpLearnset;
     int i;
     u16 species;
     u32 form;
     u8 level;
     u16 move;
-    levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(u16));
+    levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(LevelUpEntry));
     decry = AcquireBoxMonLock(boxmon);
     species = (u16)GetBoxMonData(boxmon, MON_DATA_SPECIES, NULL);
     form = GetBoxMonData(boxmon, MON_DATA_FORM, NULL);
@@ -2761,9 +3007,35 @@ void BoxMonSetMoveInSlot(struct BoxPokemon *boxmon, u16 move, u8 slot) {
     SetBoxMonData(boxmon, MON_DATA_MOVE1_PP + slot, &pp);
 }
 
+#ifdef CFRU
+u32 Cfru_LearnNextMove(struct Pokemon *mon, u32 *cursor, u16 *move, BOOL afterEvolution) {
+    u16 species = (u16)GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u32 form = GetMonData(mon, MON_DATA_FORM, NULL);
+    u8 level = (u8)GetMonData(mon, MON_DATA_LEVEL, NULL);
+    LevelUpEntry *learnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(LevelUpEntry));
+    u32 result = 0;
+
+    LoadLevelUpLearnset_HandleAlternateForm(species, (int)form, learnset);
+    while (learnset[*cursor] != LEVEL_UP_LEARNSET_END) {
+        LevelUpEntry entry = learnset[(*cursor)++];
+        u16 learnLevel = LEVEL_UP_LEARNSET_LVL(entry);
+        if (learnLevel == level || (afterEvolution && learnLevel == 0)) {
+            *move = LEVEL_UP_LEARNSET_MOVE(entry);
+            result = sub_02069698(mon, *move);
+            break;
+        }
+    }
+    Heap_Free(learnset);
+    return result;
+}
+
+u32 sub_02069818(struct Pokemon *mon, u32 *cursor, u16 *move) {
+    return Cfru_LearnNextMove(mon, cursor, move, FALSE);
+}
+#else
 u32 sub_02069818(struct Pokemon *pokemon, u32 *r5, u16 *sp0) {
     u32 ret = 0;
-    u16 *levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(u16));
+    LevelUpEntry *levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(LevelUpEntry));
     u16 species = (u16)GetMonData(pokemon, MON_DATA_SPECIES, NULL);
     u32 form = GetMonData(pokemon, MON_DATA_FORM, NULL);
     u8 level = (u8)GetMonData(pokemon, MON_DATA_LEVEL, NULL);
@@ -2788,6 +3060,7 @@ u32 sub_02069818(struct Pokemon *pokemon, u32 *r5, u16 *sp0) {
     Heap_Free(levelUpLearnset);
     return ret;
 }
+#endif
 
 void sub_020698E0(struct Pokemon *pokemon, int slot1, int slot2) {
     sub_020698E8(&pokemon->box, slot1, slot2);
@@ -2886,6 +3159,9 @@ u8 Party_GetMaxLevel(struct Party *party) {
 }
 
 u16 SpeciesToSinnohDexNo(u16 species) {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) return 0;
+#endif
     u16 ret;
     ReadFromNarcMemberByIdPair(&ret, NARC_POKETOOL_POKEZUKAN, 0, species * sizeof(u16), sizeof(u16));
     return ret;
@@ -2926,7 +3202,7 @@ s8 GetFlavorPreferenceFromPID(u32 personality, int flavor) {
 
 int Species_LoadLearnsetTable(u16 species, u32 form, u16 *dest) {
     int i;
-    u16 *levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(u16));
+    LevelUpEntry *levelUpLearnset = Heap_Alloc(HEAP_ID_DEFAULT, MAX_LEARNED_MOVES * sizeof(LevelUpEntry));
     LoadLevelUpLearnset_HandleAlternateForm(species, (int)form, levelUpLearnset);
     for (i = 0; levelUpLearnset[i] != LEVEL_UP_LEARNSET_END; i++) {
         dest[i] = LEVEL_UP_LEARNSET_MOVE(levelUpLearnset[i]);
@@ -3083,6 +3359,9 @@ void BoxMon_UpdateArceusForm(struct BoxPokemon *boxmon) {
 
 u32 GetArceusTypeByHeldItemEffect(u16 heldEffect) {
     switch (heldEffect) {
+#ifdef CFRU
+    case HOLD_EFFECT_ARCEUS_FAIRY: return TYPE_FAIRY;
+#endif
     case HOLD_EFFECT_ARCEUS_FIRE:
         return TYPE_FIRE;
     case HOLD_EFFECT_ARCEUS_WATER:
@@ -3120,7 +3399,7 @@ u32 GetArceusTypeByHeldItemEffect(u16 heldEffect) {
     }
 }
 
-void LoadLevelUpLearnset_HandleAlternateForm(int species, int form, u16 *levelUpLearnset) {
+void LoadLevelUpLearnset_HandleAlternateForm(int species, int form, LevelUpEntry *levelUpLearnset) {
     ReadWholeNarcMemberByIdPair(levelUpLearnset, NARC_POKETOOL_PERSONAL_WOTBL, ResolveMonForm(species, form));
 }
 
@@ -3154,6 +3433,17 @@ void sub_0206A014(struct Pokemon *pokemon, PlayerProfile *a1, u32 pokeball, u32 
 void sub_0206A054(struct BoxPokemon *boxmon, PlayerProfile *a1, u32 pokeball, u32 a3, u32 encounterType, enum HeapID heapID) {
     sub_020808AC(boxmon, a1, 0, a3, heapID);
     SetBoxMonData(boxmon, MON_DATA_MET_GAME, (void *)&gGameVersion);
+#ifdef CFRU
+    if ((pokeball >= ITEM_FAST_BALL && pokeball <= ITEM_BEAST_BALL) || pokeball == ITEM_PARK_BALL) {
+        u16 stored = (u16)pokeball;
+        SetBoxMonData(boxmon, MON_DATA_RESERVED_158, &stored);
+        if (pokeball == ITEM_FRIEND_BALL) {
+            u8 friendship = 200;
+            SetBoxMonData(boxmon, MON_DATA_FRIENDSHIP, &friendship);
+        }
+        pokeball = (u32)Cfru_BallGraphic((int)pokeball);
+    }
+#endif
     SetBoxMonData(boxmon, MON_DATA_POKEBALL, &pokeball);
     SetBoxMonData(boxmon, MON_DATA_MET_TERRAIN, &encounterType);
 }
@@ -3220,12 +3510,254 @@ void sub_0206A1C4(struct Pokemon *pokemon) {
     sub_0206A1CC(&pokemon->box);
 }
 
+#ifdef CFRU
+void Cfru_WildShinyCharm(Pokemon *mon) {
+    u32 ot = GetMonData(mon, MON_DATA_OT_ID, NULL);
+    u32 old = mon->box.pid;
+    if (SHINY_CHECK(ot, old) || !Bag_HasItem(Save_Bag_Get(sub_020225F8()), ITEM_SHINY_CHARM, 1, HEAP_ID_FIELD)) return;
+    for (int i = 0; i < 2; ++i) {
+        u32 roll = LCRandom();
+        roll |= (u32)LCRandom() << 16;
+        if (SHINY_CHECK(ot, roll)) {
+            int species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+            int gender = GetGenderBySpeciesAndPersonality(species, old);
+            u32 shiny;
+            do {
+                shiny = GenerateShinyPersonality(ot);
+            } while (GetNatureFromPersonality(shiny) != GetNatureFromPersonality(old) ||
+                     (shiny & 1) != (old & 1) || GetGenderBySpeciesAndPersonality(species, shiny) != gender);
+            sub_0206A23C(mon, shiny);
+            break;
+        }
+    }
+}
+
+static const struct { u16 species; u8 ability, form; u16 message; } sAbilityAliases[] = {
+#if CFRU_UNBOUND_ABILITIES
+    { SPECIES_MAGCARGO, ABILITY_STORM_DRAIN, 0, ABILITY_EVAPORATE },
+    { SPECIES_SPEAROW, ABILITY_MERCILESS, 0, ABILITY_DRILL_BEAK },
+    { SPECIES_FEAROW, ABILITY_MERCILESS, 0, ABILITY_DRILL_BEAK },
+    { SPECIES_SUNFLORA, ABILITY_GALE_WINGS, 0, ABILITY_GRASS_DASH },
+    { SPECIES_SEVIPER, ABILITY_GALE_WINGS, 0, ABILITY_SLIPPERY_TAIL },
+#endif
+#if CFRU_PORTAL_POWER
+    { SPECIES_HOOPA, ABILITY_FILTER, 1, ABILITY_PORTAL_POWER },
+#endif
+    { SPECIES_KLEAVOR, ABILITY_TOUGH_CLAWS, 0, ABILITY_SHARPNESS },
+    { SPECIES_SAMUROTT, ABILITY_TOUGH_CLAWS, 1, ABILITY_SHARPNESS },
+    { SPECIES_MEOWTH, ABILITY_STURDY, 0, 280 },
+    { SPECIES_PERSIAN, ABILITY_STURDY, 0, 280 },
+    { SPECIES_MACHOKE, ABILITY_STURDY, 0, 281 },
+    { SPECIES_MACHAMP, ABILITY_STURDY, 0, 281 },
+    { SPECIES_PONYTA, ABILITY_MOXIE, 0, 282 },
+    { SPECIES_RAPIDASH, ABILITY_MOXIE, 0, 282 },
+    { SPECIES_BLITZLE, ABILITY_MOXIE, 0, 283 },
+    { SPECIES_ZEBSTRIKA, ABILITY_MOXIE, 0, 283 },
+    { SPECIES_PIDOVE, ABILITY_MOXIE, 0, 284 },
+    { SPECIES_TRANQUILL, ABILITY_MOXIE, 0, 284 },
+    { SPECIES_UNFEZANT, ABILITY_MOXIE, 0, 284 },
+    { SPECIES_BALTOY, ABILITY_MULTISCALE, 0, 285 },
+    { SPECIES_CLAYDOL, ABILITY_MULTISCALE, 0, 285 },
+    { SPECIES_MOTHIM, ABILITY_PROTEAN, 0, 286 },
+    { SPECIES_MAREEP, ABILITY_GOOEY, 0, 287 },
+    { SPECIES_FLAAFFY, ABILITY_GOOEY, 0, 287 },
+    { SPECIES_AMPHAROS, ABILITY_GOOEY, 0, 287 },
+    { SPECIES_GIRAFARIG, ABILITY_PARENTAL_BOND, 0, 288 },
+    { SPECIES_SWABLU, ABILITY_COTTON_DOWN, 0, 289 },
+    { SPECIES_ALTARIA, ABILITY_COTTON_DOWN, 0, 289 },
+    { SPECIES_WHISMUR, ABILITY_PUNK_ROCK, 0, 290 },
+    { SPECIES_LOUDRED, ABILITY_PUNK_ROCK, 0, 290 },
+    { SPECIES_EXPLOUD, ABILITY_PUNK_ROCK, 0, 290 },
+    { SPECIES_VIBRAVA, ABILITY_PUNK_ROCK, 0, 291 },
+    { SPECIES_FLYGON, ABILITY_PUNK_ROCK, 0, 291 },
+    { SPECIES_NOIBAT, ABILITY_PUNK_ROCK, 0, 291 },
+    { SPECIES_NOIVERN, ABILITY_PUNK_ROCK, 0, 291 },
+    { SPECIES_GLACEON, ABILITY_ICE_SCALES, 0, 292 },
+    { SPECIES_SMOOCHUM, ABILITY_ICE_SCALES, 0, 292 },
+    { SPECIES_JYNX, ABILITY_ICE_SCALES, 0, 292 },
+    { SPECIES_DUSTOX, ABILITY_ICE_SCALES, 0, 293 },
+    { SPECIES_CRABOMINABLE, ABILITY_GORILLA_TACTICS, 0, 294 },
+    { SPECIES_SHIELDON, ABILITY_DAUNTLESS_SHIELD, 0, 295 },
+    { SPECIES_BASTIODON, ABILITY_DAUNTLESS_SHIELD, 0, 295 },
+    { SPECIES_VESPIQUEN, ABILITY_DAUNTLESS_SHIELD, 0, 296 },
+    { SPECIES_LITLEO, ABILITY_MOXIE, 0, 297 },
+    { SPECIES_PYROAR, ABILITY_MOXIE, 0, 297 },
+    { SPECIES_REGIELEKI, ABILITY_LIGHTNING_ROD, 0, ABILITY_TRANSISTOR },
+    { SPECIES_REGIDRAGO, ABILITY_PRESSURE, 0, ABILITY_DRAGONS_MAW },
+    { SPECIES_URSHIFU, ABILITY_INNER_FOCUS, 0, ABILITY_UNSEEN_FIST },
+    { SPECIES_SLOWBRO, ABILITY_GLUTTONY, 1, ABILITY_QUICK_DRAW },
+    { SPECIES_SLOWKING, ABILITY_GLUTTONY, 1, ABILITY_CURIOUS_MEDICINE },
+    { SPECIES_ARROKUDA, ABILITY_STALWART, 0, 269 },
+    { SPECIES_BARRASKEWDA, ABILITY_STALWART, 0, 269 },
+    { SPECIES_SOLGALEO, ABILITY_FULL_METAL_BODY, 0, 268 },
+    { SPECIES_SCORBUNNY, ABILITY_PROTEAN, 0, 256 },
+    { SPECIES_RABOOT, ABILITY_PROTEAN, 0, 256 },
+    { SPECIES_CINDERACE, ABILITY_PROTEAN, 0, 256 },
+    { SPECIES_GLASTRIER, ABILITY_MOXIE, 0, 264 },
+    { SPECIES_SPECTRIER, ABILITY_MOXIE, 0, 265 },
+    { SPECIES_CALYREX, ABILITY_UNNERVE, 1, 266 },
+    { SPECIES_CALYREX, ABILITY_UNNERVE, 2, 267 }
+};
+
+int Cfru_AbilityStorageByte(int message) {
+    if ((unsigned)message <= 255) return message;
+    for (int i = 0; i < NELEMS(sAbilityAliases); ++i)
+        if (sAbilityAliases[i].message == message) return sAbilityAliases[i].ability;
+    return ABILITY_NONE;
+}
+
+int Cfru_AbilityMessage(int species, int storedAbility, int form) {
+    // The DS saves one byte per ability. CFRU also shares identical effects.
+    // Message IDs are independent of that byte, so regional names and both
+    // riders can use separate names/descriptions in the summary.
+    for (int i = 0; i < NELEMS(sAbilityAliases); i++) {
+        if (species == sAbilityAliases[i].species && storedAbility == sAbilityAliases[i].ability
+            && (sAbilityAliases[i].form == 0 || sAbilityAliases[i].form == form)) return sAbilityAliases[i].message;
+    }
+    return storedAbility;
+}
+
+int Cfru_MemoryType(unsigned item) {
+    static const u8 types[] = {
+        TYPE_FIGHTING, TYPE_FLYING, TYPE_POISON, TYPE_GROUND, TYPE_ROCK, TYPE_BUG,
+        TYPE_GHOST, TYPE_STEEL, TYPE_FIRE, TYPE_WATER, TYPE_GRASS, TYPE_ELECTRIC,
+        TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON, TYPE_DARK, TYPE_FAIRY
+    };
+    unsigned slot = item - ITEM_FIGHTING_MEMORY;
+    return slot < NELEMS(types) ? types[slot] : TYPE_NORMAL;
+}
+
+BOOL Cfru_HasExpandedSpecies(u16 species) {
+    return species >= SPECIES_VICTINI && species <= CFRU_LAST_BASE_SPECIES;
+}
+
+static const u8 sHiddenAbilities[CFRU_LAST_BASE_SPECIES + 1] = {
+#include "hidden_abilities.inc"
+};
+
+int Cfru_HiddenAbility(int species, int form) {
+#if CFRU_UNBOUND_ABILITIES
+    if (species == SPECIES_SPEAROW || species == SPECIES_FEAROW) return ABILITY_MERCILESS;
+    if (species == SPECIES_SUNFLORA || species == SPECIES_SEVIPER) return ABILITY_GALE_WINGS;
+#endif
+#if CFRU_PORTAL_POWER
+    if (species == SPECIES_HOOPA && form == 1) return ABILITY_FILTER;
+#endif
+    int index = ResolveMonForm(species, form);
+    return index >= CFRU_FIRST_FORM_PERSONAL ? (u8)Cfru_RegionalHidden(index - CFRU_FIRST_FORM_PERSONAL)
+        : (u32)index < NELEMS(sHiddenAbilities) ? sHiddenAbilities[index] : ABILITY_NONE;
+}
+
+static u8 HiddenAbilityForMon(struct BoxPokemon *box) {
+    return (u8)Cfru_HiddenAbility((int)GetBoxMonData(box,MON_DATA_SPECIES,NULL),(int)GetBoxMonData(box,MON_DATA_FORM,NULL));
+}
+
+BOOL Cfru_SetHiddenAbility(struct BoxPokemon *box) {
+    u8 ability = HiddenAbilityForMon(box);
+    if (ability == ABILITY_NONE) return FALSE;
+    SetBoxMonData(box, MON_DATA_ABILITY, &ability);
+    box->hiddenAbility = TRUE;
+    return TRUE;
+}
+
+BOOL Cfru_UseAbilityMedicine(Pokemon *mon, u16 item, BOOL apply) {
+    BoxPokemon *box = &mon->box;
+    int species = GetBoxMonData(box, MON_DATA_SPECIES, NULL);
+    if (species == SPECIES_NONE || GetBoxMonData(box, MON_DATA_IS_EGG, NULL)) return FALSE;
+    u8 current = (u8)GetBoxMonData(box, MON_DATA_ABILITY, NULL);
+    if (item == ITEM_DREAM_MIST) {
+        u8 hidden = HiddenAbilityForMon(box);
+        if (!hidden || hidden == current || box->hiddenAbility) return FALSE;
+        if (apply) {
+            SetBoxMonData(box, MON_DATA_ABILITY, &hidden);
+            box->hiddenAbility = TRUE;
+        }
+        return TRUE;
+    }
+    if (item != ITEM_ABILITY_CAPSULE || box->hiddenAbility) return FALSE;
+    int form = GetBoxMonData(box, MON_DATA_FORM, NULL);
+    u8 first = (u8)GetMonBaseStat_HandleFormConversion(species, form, BASE_ABILITY_1);
+    u8 second = (u8)GetMonBaseStat_HandleFormConversion(species, form, BASE_ABILITY_2);
+    if (!first || !second || first == second || (current != first && current != second)) return FALSE;
+    if (apply) {
+        u8 replacement = current == first ? second : first;
+        box->abilitySlotFlipped = ((box->pid & 1) != (replacement == second));
+        SetBoxMonData(box, MON_DATA_ABILITY, &replacement);
+    }
+    return TRUE;
+}
+
+void Cfru_RadarAbility(struct Party *party, BOOL sparkling) {
+    int count = Party_GetCount(party);
+    if (!count) return;
+    Pokemon *mon = Party_GetMonByIndex(party, count - 1);
+    u16 species = (u16)GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u8 abilityChance = 5;
+    if (species && species == Cfru_RadarTarget()) {
+        /* CFRU's search-level thresholds and one/two/three-star potential odds. */
+        static const u8 bonuses[][5] = {
+            {0, 0, 0, 0, 0}, {5, 14, 1, 0, 0}, {10, 17, 9, 1, 5},
+            {25, 17, 16, 7, 15}, {50, 15, 17, 6, 20}, {100, 8, 24, 12, 23}
+        };
+        int level = Cfru_RadarSearchLevel(species, TRUE);
+        int row = NELEMS(bonuses) - 1;
+        while (level < bonuses[row][0]) --row;
+        int roll = LCRandom() % 100;
+        int perfect = 0;
+        for (int i = 1; i <= 3; ++i) {
+            roll -= bonuses[row][i];
+            if (roll < 0) { perfect = i; break; }
+        }
+        int ivValue = 31;
+        u8 remaining[] = {0, 1, 2, 3, 4, 5};
+        for (int i = 0; i < perfect; ++i) {
+            int index = LCRandom() % (6 - i);
+            SetMonData(mon, MON_DATA_HP_IV + remaining[index], &ivValue);
+            remaining[index] = remaining[5 - i];
+        }
+        if (perfect) CalcMonStats(mon);
+        if (bonuses[row][4] > abilityChance) abilityChance = bonuses[row][4];
+    }
+    if (sparkling || LCRandom() % 100 < abilityChance) {
+        Cfru_SetHiddenAbility(&mon->box);
+    }
+}
+
+void Cfru_InheritAbility(struct Pokemon *egg, struct BoxPokemon *first, struct BoxPokemon *second) {
+    if (!first->hiddenAbility && !second->hiddenAbility) {
+        return;
+    }
+    struct BoxPokemon *parent = first;
+    if (GetBoxMonData(first, MON_DATA_SPECIES, NULL) == SPECIES_DITTO
+        || (GetBoxMonData(second, MON_DATA_SPECIES, NULL) != SPECIES_DITTO
+            && GetBoxMonData(first, MON_DATA_GENDER, NULL) != MON_FEMALE)) {
+        parent = second;
+    }
+    if (parent->hiddenAbility && LCRandom() % 100 < 60) {
+        Cfru_SetHiddenAbility(&egg->box);
+    }
+}
+#endif
+
 void sub_0206A1CC(struct BoxPokemon *boxmon) {
     BOOL decry = AcquireBoxMonLock(boxmon);
+#ifdef CFRU
+    if (boxmon->hiddenAbility && Cfru_SetHiddenAbility(boxmon)) {
+        ReleaseBoxMonLock(boxmon, decry);
+        return;
+    }
+#endif
     int species = (int)GetBoxMonData(boxmon, MON_DATA_SPECIES, NULL);
     int pid = (int)GetBoxMonData(boxmon, MON_DATA_PERSONALITY, NULL);
+#ifdef CFRU
+    pid ^= boxmon->abilitySlotFlipped;
+    int form = GetBoxMonData(boxmon, MON_DATA_FORM, NULL);
+    int ability1 = GetMonBaseStat_HandleFormConversion(species, form, BASE_ABILITY_1);
+    int ability2 = GetMonBaseStat_HandleFormConversion(species, form, BASE_ABILITY_2);
+#else
     int ability1 = (int)GetMonBaseStat(species, BASE_ABILITY_1);
     int ability2 = (int)GetMonBaseStat(species, BASE_ABILITY_2);
+#endif
 
     if (ability2 != ABILITY_NONE) {
         if (pid & 1) {
@@ -3277,10 +3809,19 @@ void sub_0206A23C(struct Pokemon *r5, u32 personality) {
 
 void LoadMonPersonal(int species, struct BaseStats *personal) {
     ReadWholeNarcMemberByIdPair(personal, NARC_POKETOOL_PERSONAL_PERSONAL, species);
+#if CFRU_UNBOUND_ABILITIES
+    if (species == SPECIES_MAGCARGO) personal->abilities[0] = ABILITY_STORM_DRAIN;
+#endif
 }
 
 void LoadMonBaseStats_HandleAlternateForm(int species, int form, struct BaseStats *personal) {
     ReadWholeNarcMemberByIdPair(personal, NARC_POKETOOL_PERSONAL_PERSONAL, ResolveMonForm(species, form));
+#if CFRU_UNBOUND_ABILITIES
+    if (species == SPECIES_MAGCARGO) personal->abilities[0] = ABILITY_STORM_DRAIN;
+#endif
+#ifdef CFRU
+    Cfru_FusionPersonal(species, form, personal);
+#endif
 }
 
 void LoadMonEvolutionTable(u16 species, struct Evolution *evo) {
@@ -3398,6 +3939,10 @@ PokemonDataBlock *GetSubstruct(struct BoxPokemon *boxMon, u32 personality, u8 su
 }
 
 int ResolveMonForm(int species, int form) {
+#ifdef CFRU
+    int regional = Cfru_RegionalIndex(species, form);
+    if (regional >= 0) return CFRU_FIRST_FORM_PERSONAL + regional;
+#endif
     switch (species) {
     case SPECIES_DEOXYS:
         if (form != 0 && form <= 3) {
@@ -3476,6 +4021,13 @@ BOOL sub_0206A9AC(struct BoxPokemon *boxmon, PlayerProfile *sb2, enum HeapID hea
 }
 
 int sub_0206AA30(int x) {
+#ifdef CFRU
+    if (x == TRAINER_CLASS_PKMN_TRAINER_M || x == TRAINER_CLASS_PKMN_TRAINER_F ||
+        x == TRAINER_CLASS_PKMN_TRAINER_LUCAS || x == TRAINER_CLASS_PKMN_TRAINER_DAWN) {
+        unsigned int appearance = Cfru_TrainerAppearance();
+        if (appearance) return (int)appearance - 1;
+    }
+#endif
     switch (x) {
     case TRAINER_CLASS_PKMN_TRAINER_BARRY:
         return TRAINER_BACKPIC_BARRY;

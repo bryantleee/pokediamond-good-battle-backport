@@ -226,14 +226,20 @@ arm7:
 
 include filesystem.mk
 
+ROM_CAPACITY := 512M
+NITROFS_ROOT := files/
+ifeq ($(CFRU),1)
+include backport/files.mk
+endif
+
 # TODO: Rules for Pearl
 # FIXME: Computed secure area CRC in header is incorrect due to first 8 bytes of header not actually being "encryObj"
 $(ROM): rom.rsf arm9 arm7 $(BNR) tools/bin/rom_header.template.sbin
-	$(MAKEROM) -DBUILD_DIR="$(BUILD_DIR)" -DBNR="$(BNR)" -DTITLE_NAME="$(TITLE_NAME)" -DNITROFS_FILES="$(NITROFS_FILES)" $< $@
+	$(MAKEROM) -DBUILD_DIR="$(BUILD_DIR)" -DBNR="$(BNR)" -DTITLE_NAME="$(TITLE_NAME)" -DROM_CAPACITY="$(ROM_CAPACITY)" -DNITROFS_ROOT="$(NITROFS_ROOT)" -DNITROFS_FILES="$(NITROFS_FILES)" $< $@
 ifeq ($(SHIFTED),0)
 	$(FIXROM) $@ --secure-crc $(SECURE_CRC) --game-code $(GAME_CODE)
 else
-	$(FIXROM) $@ --game-code $(GAME_CODE)
+	$(FIXROM) $@ --game-code $(GAME_CODE) $(if $(filter 1,$(CFRU)),--device-capacity)
 endif
 
 # Make sure build directory exists before compiling anything
@@ -315,6 +321,16 @@ print-% : ; $(info $* is a $(flavor $*) variable set to [$($*)]) @true
 
 ### Other targets
 
+# Use the checkout's optional Linux runner for every recursive build.
+ifeq ($(UNAME_S),Linux)
+ifeq ($(origin WINE),file)
+ifneq ($(wildcard tools/bin/wibo),)
+cfru cfru-unbound: private CFRU_RUNNER := WINE="$(abspath tools/bin/wibo)"
+endif
+endif
+endif
+cfru:             ; @+$(MAKE) GAME_VERSION=DIAMOND CFRU=1 $(CFRU_RUNNER)
+cfru-unbound:     ; @+$(MAKE) GAME_VERSION=DIAMOND CFRU=1 CFRU_VARIANT=unbound CFRU_UNBOUND_ABILITIES=1 CFRU_PORTAL_POWER=1 CFRU_UNBOUND_SNOWBALL=1 $(CFRU_RUNNER)
 diamond:          ; @+$(MAKE) GAME_VERSION=DIAMOND
 pearl:            ; @+$(MAKE) GAME_VERSION=PEARL
 compare_diamond:  ; @+$(MAKE) GAME_VERSION=DIAMOND COMPARE=1
@@ -323,4 +339,4 @@ clean_diamond:    ; @+$(MAKE) GAME_VERSION=DIAMOND clean
 clean_pearl:      ; @+$(MAKE) GAME_VERSION=PEARL clean
 compare:            compare_diamond
 
-.PHONY: diamond pearl compare_diamond compare_pearl compare clean_diamond clean_pearl
+.PHONY: cfru cfru-unbound diamond pearl compare_diamond compare_pearl compare clean_diamond clean_pearl

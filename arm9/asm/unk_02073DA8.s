@@ -908,6 +908,11 @@ _02074534: .word 0x000005A4
 	thumb_func_start sub_02074538
 sub_02074538: ; 0x02074538
 	push {r4, lr}
+	.ifdef CFRU
+	add r4, r0, #0
+	bl Cfru_CancelPartySwitch
+	add r0, r4, #0
+	.endif
 	ldr r1, _02074578 ; =0x00000B23
 	add r4, r0, #0x0
 	ldrb r2, [r4, r1]

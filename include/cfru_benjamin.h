@@ -1,0 +1,9 @@
+#ifndef POKEDIAMOND_CFRU_BENJAMIN_H
+#define POKEDIAMOND_CFRU_BENJAMIN_H
+#include "global.h"
+int Cfru_PreviousBattleStage(int species, int form);
+BOOL Cfru_TryDevolve(void *system, u8 *ctx, int battler);
+BOOL Cfru_ShowDevolution(u8 *ctx, int nextCommand);
+BOOL Cfru_DevolveSelfDestruct(void *system, u8 *ctx);
+BOOL Cfru_DevolutionAbility(void *system, u8 *ctx);
+#endif

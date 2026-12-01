@@ -1252,6 +1252,30 @@ void sub_02008290(struct UnkStruct_02006D98 *param0, u32 param1) {
     param0->unk2E4 &= (param1 ^ ~0);
 }
 
+#ifdef CFRU
+// Each Diamond character sheet has two 80x80 scanline frames, low nibble first.
+// Copy outwards from the original image in-place by visiting the outer pixels first.
+static void Cfru_EnlargeSprite(u8 *raw) {
+    int y, frame, distance, half;
+    for (y = 0; y < 80; y++) {
+        int sy = 79 - (79 - y)*4/5;
+        for (frame = 0; frame < 2; frame++) {
+            for (distance = 0; distance < 40; distance++) {
+                for (half = 0; half < 2; half++) {
+                    int x = half ? 79 - distance : distance;
+                    int sx = 40 + (x-40)*4/5;
+                    int source = sy*80 + frame*40 + sx/2;
+                    int dest = y*80 + frame*40 + x/2;
+                    int color = (raw[source] >> (4*(sx & 1))) & 15;
+                    int shift = (x & 1)*4;
+                    raw[dest] = (u8)((raw[dest] & ~(15 << shift)) | (color << shift));
+                }
+            }
+        }
+    }
+}
+#endif
+
 void sub_020082A8(struct UnkStruct_02006D98 *param0) {
     NNSG2dCharacterData *st58;
     int st54;
@@ -1276,6 +1300,10 @@ void sub_020082A8(struct UnkStruct_02006D98 *param0) {
             st50 = st58->pRawData;
             sub_02008A74(st50);
             sub_020088EC(&param0->unk000[st54], st50);
+#ifdef CFRU
+            if ((param0->unk000[st54].unk04.field_08 & 0xFF) == 0xD5)
+                Cfru_EnlargeSprite(st50);
+#endif
 
             if (st54 == 3) {
                 for (st14 = 0; st14 < 0x50; st14++) {
@@ -1378,6 +1406,17 @@ void sub_020086F4(struct UnkStruct_02006D98 *param0) {
             NNS_G2dGetUnpackedPaletteData(st10, &st18);
             param0->unk2D0.fmt = st18->fmt;
             r1 = st18->pRawData;
+#ifdef CFRU
+            if ((param0->unk000[st14].unk04.field_08 & 0xFF) == 0xD5) {
+                for (r7 = 1; r7 < 16; r7++) {
+                    int color = r1[r7];
+                    int red = ((color & 31)*3+31)/4;
+                    int green = (((color >> 5) & 31)*3)/4;
+                    int blue = (((color >> 10) & 31)*3+12)/4;
+                    r1[r7] = (u16)(red | (green << 5) | (blue << 10));
+                }
+            }
+#endif
             for (r7 = 0; r7 < 0x10; r7++) {
                 param0->unk2B0[st14 * 0x10 + r7] = r1[r7];
                 param0->unk2B4[st14 * 0x10 + r7] = r1[r7];

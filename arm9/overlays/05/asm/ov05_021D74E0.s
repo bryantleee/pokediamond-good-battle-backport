@@ -1120,6 +1120,10 @@ ov05_021D7E4C: ; 0x021D7E4C
 	ldr r0, [r4, #0x40]
 	bl ov05_021DB44C
 	str r0, [r4, #0x48]
+	.ifdef CFRU
+	add r1, r4, #0
+	bl Cfru_SeasonalMapLighting
+	.endif
 	add r0, r4, #0
 	bl ov05_021DC0B8
 	ldr r1, [r4, #4]

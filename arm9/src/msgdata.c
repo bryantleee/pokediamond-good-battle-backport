@@ -286,9 +286,20 @@ void ReadMsgDataIntoU16Array(struct MsgData *msgData, u32 msg_no, u16 *dest) {
 }
 
 void GetSpeciesNameIntoArray(u16 species, enum HeapID heapID, u16 *dest) {
+#ifdef CFRU
+    // The persisted nickname and the retail array callers have ten text slots.
+    // The Pokédex and other variable-size strings can use the full species name.
+    struct String *name = GetSpeciesName(species, heapID);
+    unsigned length = name ? name->size : 0;
+    if (length > POKEMON_NAME_LENGTH) length = POKEMON_NAME_LENGTH;
+    if (length) MI_CpuCopy8(name->data, dest, length * sizeof(*dest));
+    dest[length] = EOS;
+    if (name) String_Delete(name);
+#else
     struct MsgData *msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_MSGDATA_MSG, NARC_msg_narc_0362_bin, heapID);
     ReadMsgDataIntoU16Array(msgData, species, dest);
     DestroyMsgData(msgData);
+#endif
 }
 
 struct String *ReadMsgData_ExpandPlaceholders(MessageFormat *messageFormat, struct MsgData *msgData, u32 msgno, enum HeapID heapID) {
@@ -311,10 +322,14 @@ struct String *GetMoveName(u32 move, enum HeapID heapID) {
     struct MsgData *msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_MSGDATA_MSG, NARC_msg_narc_0588_bin, heapID);
     struct String *ret;
     if (msgData != NULL) {
+#ifdef CFRU
+        ret = NewString_ReadMsgData(msgData, move);
+#else
         ret = String_New(16, heapID);
         if (ret != NULL) {
             ReadMsgDataIntoString(msgData, move, ret);
         }
+#endif
         DestroyMsgData(msgData);
         return ret;
     }

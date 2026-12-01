@@ -15,6 +15,9 @@ BOOL Pokedex_IsNatDexEnabled(struct Pokedex *pokedex) {
 }
 
 u32 Pokedex_ConvertToCurrentDexNo(BOOL isNationalDex, u32 species) {
+#ifdef CFRU
+    if (isNationalDex && Cfru_HasExpandedSpecies((u16)species)) return species - 8;
+#endif
     if (!isNationalDex) {
         species = SpeciesToSinnohDexNo((u16)species);
     }

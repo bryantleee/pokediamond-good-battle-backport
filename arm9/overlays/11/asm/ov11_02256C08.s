@@ -1,5 +1,8 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_PresentedMon
+	.endif
 	.section .text
 	.balign 4, 0
 
@@ -1198,7 +1201,11 @@ ov11_022574F0: ; 0x022574F0
 	ldrb r1, [r1]
 	ldrb r2, [r2]
 	ldr r0, [r5, #0xc]
+	.ifdef CFRU
+	bl Cfru_PresentedMon
+	.else
 	bl ov11_02230014
+	.endif
 	bl sub_020690E4
 	add r2, r0, #0
 	add r0, r4, #0

@@ -263,6 +263,20 @@ _020559D8:
 	ldr r0, _02055A30 ; =0x00000655
 	bl PlaySE
 _020559F8:
+    .ifdef CFRU
+    cmp r5, #0x21  ; sandy ground
+    bne _CfruGrassFootstep
+    ldr r0, _CfruSandSound
+    bl PlaySE
+    b _02055A20
+_CfruGrassFootstep:
+    cmp r5, #2  ; ordinary tall grass
+    bne _CfruStockFootstep
+    ldr r0, _02055A34
+    bl PlaySE
+    b _02055A20
+_CfruStockFootstep:
+    .endif
 	add r0, r4, #0x0
 	bl MapObject_GetMovementCommand
 	bl sub_020570F0
@@ -287,6 +301,9 @@ _02055A28: .word 0x00000641
 _02055A2C: .word 0x00000642
 _02055A30: .word 0x00000655
 _02055A34: .word 0x00000653
+    .ifdef CFRU
+_CfruSandSound: .word 1620
+    .endif
 
 	thumb_func_start sub_02055A38
 sub_02055A38: ; 0x02055A38
@@ -2628,6 +2645,15 @@ sub_02056CCC: ; 0x02056CCC
 	add r1, r6, r7
 	add r2, r5, r2
 	bl GetMetatileBehavior
+    .ifdef CFRU
+    cmp r0, #0x7f  ; CFRU omnidirectional jump tile
+    bne _CfruDirectionalLedge
+    cmp r4, #3
+    bhi _02056D54
+    mov r0, #1
+    pop {r3-r7, pc}
+_CfruDirectionalLedge:
+    .endif
 	cmp r4, #0x3
 	bhi _02056D54
 	add r1, r4, r4

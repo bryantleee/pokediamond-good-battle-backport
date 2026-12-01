@@ -43,7 +43,13 @@ BOOL ScrCmd_GetCoins(struct ScriptContext *ctx) // 0078 - todo: Coins_GetValue i
     u16 *coins_ptr = Save_PlayerData_GetCoinsAddr(ctx->fieldSystem->saveData);
     u16 *ret_ptr = ScriptGetVarPointer(ctx);
 
+#ifdef CFRU
+    /* Existing field scripts store the result in a 16-bit variable. */
+    CoinBalance balance = Coins_GetValue(coins_ptr);
+    *ret_ptr = balance > 0xffff ? 0xffff : (u16)balance;
+#else
     *ret_ptr = Coins_GetValue(coins_ptr);
+#endif
 
     return FALSE;
 }
@@ -88,7 +94,7 @@ BOOL ScrCmd_HasEnoughCoinsImmediate(struct ScriptContext *ctx) // 0274 - todo: C
     u16 *ret_ptr = ScriptGetVarPointer(ctx);
 
     u32 amount = ScriptReadWord(ctx);
-    u16 coins = Coins_GetValue(coins_ptr);
+    CoinBalance coins = Coins_GetValue(coins_ptr);
 
     if (coins < amount) {
         *ret_ptr = 0;
@@ -109,7 +115,7 @@ BOOL ScrCmd_HasEnoughCoinsAddress(struct ScriptContext *ctx) // 02A9 - todo: Can
     u16 *ret_ptr = ScriptGetVarPointer(ctx);
 
     u16 amount = *ScriptGetVarPointer(ctx);
-    u16 coins = Coins_GetValue(coins_ptr);
+    CoinBalance coins = Coins_GetValue(coins_ptr);
 
     if (coins < amount) {
         *ret_ptr = 0;

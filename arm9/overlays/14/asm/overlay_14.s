@@ -10,7 +10,11 @@ StoragePC_Overlay_Init: ; 0x021D74E0
 	add r5, r0, #0
 	mov r0, #3
 	mov r1, #9
+	.ifdef CFRU
+	lsl r2, r2, #0xf ; expanded item and species messages plus the 30-slot move buffer
+	.else
 	lsl r2, r2, #0xe
+	.endif
 	bl Heap_Create
 	mov r2, #0xf
 	mov r0, #3
@@ -346,6 +350,25 @@ _021D7764:
 _021D776A:
 	b _021D7970
 _021D776C:
+    .ifdef CFRU
+    ldr r3, _021D7974
+    ldr r1, [r3, #0x48]
+    bl Cfru_SelectStorageCursor
+    cmp r0, #0
+    beq _CfruKeepBrowsing
+    cmp r0, #1
+    bne _CfruNoBoxMon
+    add r0, r4, #0
+    ldr r1, _CfruPCSelectionExit
+    bl ov14_021D7600
+_CfruNoBoxMon:
+    mov r0, #0
+    pop {r4, pc}
+    .align 2,0
+_CfruPCSelectionExit: .word ov14_021D850C
+_CfruKeepBrowsing:
+    add r0, r4, #0
+    .endif
 	ldr r1, _021D7974 ; =gSystem
 	ldr r2, [r1, #0x48]
 	mov r1, #1
@@ -4783,6 +4806,35 @@ ov14_021D9C1C: ; 0x021D9C1C
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 _021D9C36:
+    .ifdef CFRU
+    push {r6, r7}
+    add r0, r5, #0
+    mov r1, #0
+    mov r2, #0
+    bl ov14_021DC58C
+    add r6, r0, #0
+    add r0, r5, #0
+    mov r1, #7
+    mov r2, #0
+    bl ov14_021DC58C
+    add r7, r0, #0
+    add r0, r5, #0
+    mov r1, #5
+    mov r2, #0
+    bl ov14_021DC58C
+    add r2, r0, #0
+    add r1, r7, #0
+    add r0, r6, #0
+    bl Cfru_IsBoundFusion
+    pop {r6, r7}
+    cmp r0, #0
+    beq _CfruCanRelease
+    mov r0, #45
+    str r0, [r4]
+    mov r0, #0
+    pop {r3, r4, r5, pc}
+_CfruCanRelease:
+    .endif
 	add r0, r5, #0
 	bl ov14_021DC430
 	add r0, r5, #0
@@ -5274,7 +5326,7 @@ ov14_021DA018: ; 0x021DA018
 	str r0, [sp]
 	ldrb r0, [r1, #2]
 	str r1, [sp, #4]
-	cmp r0, #0x12
+	cmp r0, #PC_BOX_COUNT
 	bhs _021DA0AE
 	add r0, r1, #0
 	ldrb r0, [r0, #3]
@@ -6683,7 +6735,7 @@ _021DAB3E:
 	ldrsb r0, [r4, r0]
 	cmp r0, #0
 	bge _021DAB6E
-	mov r0, #0x11
+	mov r0, #(PC_BOX_COUNT-1)
 	strb r0, [r4, #5]
 _021DAB6E:
 	mov r1, #5
@@ -6705,7 +6757,7 @@ _021DAB86:
 	add r1, r1, #1
 	strb r1, [r4, #5]
 	ldrsb r0, [r4, r0]
-	cmp r0, #0x12
+	cmp r0, #PC_BOX_COUNT
 	blt _021DAB9E
 	mov r0, #0
 	strb r0, [r4, #5]
@@ -7031,12 +7083,12 @@ _021DAE34:
 	bl ov14_021DC474
 	add r1, r7, r0
 	bpl _021DAE44
-	add r1, #0x12
+	add r1, #PC_BOX_COUNT
 	b _021DAE4A
 _021DAE44:
-	cmp r1, #0x12
+	cmp r1, #PC_BOX_COUNT
 	blt _021DAE4A
-	sub r1, #0x12
+	sub r1, #PC_BOX_COUNT
 _021DAE4A:
 	mov r0, #0x83
 	lsl r0, r0, #2
@@ -9657,7 +9709,7 @@ ov14_021DC278: ; 0x021DC278
 	add r2, r0, #0
 	add r2, #0x40
 	ldrb r2, [r2]
-	cmp r2, #0x12
+	cmp r2, #PC_BOX_COUNT
 	blo _021DC298
 	mov r2, #0
 	strb r2, [r1]
@@ -9680,7 +9732,7 @@ ov14_021DC2A4: ; 0x021DC2A4
 	sub r2, r2, #1
 	b _021DC2B8
 _021DC2B6:
-	mov r2, #0x11
+	mov r2, #(PC_BOX_COUNT-1)
 _021DC2B8:
 	ldr r3, _021DC2C0 ; =ov14_021DB580
 	strb r2, [r1]
@@ -13154,13 +13206,13 @@ _021DDD18: .word 0x0000B3A8
 ov14_021DDD1C: ; 0x021DDD1C
 	cmp r1, r0
 	bls _021DDD2A
-	mov r2, #0x12
+	mov r2, #PC_BOX_COUNT
 	sub r3, r1, r0
 	sub r1, r2, r1
 	add r0, r0, r1
 	b _021DDD32
 _021DDD2A:
-	mov r2, #0x12
+	mov r2, #PC_BOX_COUNT
 	sub r2, r2, r0
 	add r3, r1, r2
 	sub r0, r0, r1
@@ -21978,7 +22030,7 @@ ov14_021E2188: ; 0x021E2188
 	ldr r0, [r0]
 	sub r0, r0, #3
 	bpl _021E2192
-	add r0, #0x12
+	add r0, #PC_BOX_COUNT
 _021E2192:
 	bx lr
 
@@ -22001,6 +22053,13 @@ _021E21AC: .word 0x00004BE4
 
 	thumb_func_start ov14_021E21B0
 ov14_021E21B0: ; 0x021E21B0
+	.ifdef CFRU
+	; The native thumbnail cache has 18 cells. Render later boxes on demand.
+	cmp r1, #18
+	blo _CfruThumbnailCached
+	bx lr
+_CfruThumbnailCached:
+	.endif
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
 	ldr r0, [r5, #0x18]
@@ -22036,6 +22095,10 @@ ov14_021E21E4: ; 0x021E21E4
 	lsl r0, r0, #4
 	add r6, r1, r0
 	add r4, r2, #0
+	.ifdef CFRU
+	cmp r4, #18
+	bhs _021E2214
+	.endif
 	ldr r0, _021E2238 ; =0x00004BE4
 	add r1, r5, r4
 	ldrb r0, [r1, r0]
@@ -22158,7 +22221,7 @@ _021E22E2:
 	add r1, r7, #0
 	bl ov14_021E21B0
 	add r7, r7, #1
-	cmp r7, #0x12
+	cmp r7, #PC_BOX_COUNT
 	blt _021E230A
 	mov r7, #0
 _021E230A:
@@ -22226,7 +22289,7 @@ _021E236E:
 	mov r1, #1
 	bl sub_020200A0
 	add r4, r4, #1
-	cmp r4, #0x12
+	cmp r4, #PC_BOX_COUNT
 	blt _021E2388
 	mov r4, #0
 _021E2388:
@@ -22317,14 +22380,30 @@ _021E242C:
 	str r5, [sp, #4]
 	mov r0, #0
 	str r0, [sp, #8]
+	.ifdef CFRU
+	cmp r4, #18
+	blo _CfruCountCached
+	ldr r0, [r7, #0xc]
+	bl ov14_021DC44C
+	add r1, r4, #0
+	bl PCStorage_CountMonsAndEggsInBox
+	add r1, r0, #0
+	mov r2, #2
+	ldr r0, [r7, #0x44]
+	b _CfruCountReady
+_CfruCountCached:
+	.endif
 	add r1, #0x94
 	mov r2, #2
 	ldr r0, [r7, #0x44]
 	ldr r1, [r1]
+	.ifdef CFRU
+_CfruCountReady:
+	.endif
 	add r3, r2, #0
 	bl sub_0200B9EC
 	add r4, r4, #1
-	cmp r4, #0x12
+	cmp r4, #PC_BOX_COUNT
 	blt _021E2450
 	mov r4, #0
 _021E2450:
@@ -25539,9 +25618,9 @@ ov14_021E3C94: ; 0x021E3C94
 	ldr r0, [r0, #4]
 	bl ov14_021DC474
 	add r4, r0, #3
-	cmp r4, #0x12
+	cmp r4, #PC_BOX_COUNT
 	blt _021E3CB2
-	sub r4, #0x12
+	sub r4, #PC_BOX_COUNT
 _021E3CB2:
 	ldr r5, [sp, #8]
 	mov r0, #0
@@ -25590,7 +25669,7 @@ _021E3CC2:
 _021E3D14:
 	sub r4, r4, #1
 	bpl _021E3D1A
-	mov r4, #0x11
+	mov r4, #(PC_BOX_COUNT-1)
 _021E3D1A:
 	ldr r0, [sp, #0xc]
 	add r6, #0x20
@@ -25627,9 +25706,9 @@ ov14_021E3D38: ; 0x021E3D38
 	ble _021E3D74
 	sub r0, r0, r7
 	add r5, r0, #4
-	cmp r5, #0x12
+	cmp r5, #PC_BOX_COUNT
 	blt _021E3D64
-	sub r5, #0x12
+	sub r5, #PC_BOX_COUNT
 _021E3D64:
 	ldr r0, [sp, #4]
 	mov r6, #1
@@ -25643,7 +25722,7 @@ _021E3D74:
 	sub r0, r0, r7
 	sub r5, r0, #3
 	bpl _021E3D7C
-	add r5, #0x12
+	add r5, #PC_BOX_COUNT
 _021E3D7C:
 	ldr r0, [sp, #4]
 	mov r6, #0
@@ -25674,10 +25753,10 @@ _021E3D9C:
 	bl ov14_021E1FF8
 	add r5, r5, r6
 	bpl _021E3DB6
-	mov r5, #0x11
+	mov r5, #(PC_BOX_COUNT-1)
 	b _021E3DBC
 _021E3DB6:
-	cmp r5, #0x12
+	cmp r5, #PC_BOX_COUNT
 	blt _021E3DBC
 	mov r5, #0
 _021E3DBC:
@@ -27033,9 +27112,9 @@ ov14_021E4790: ; 0x021E4790
 	ldr r0, [r6, #4]
 	bl ov14_021DC474
 	add r4, r0, #3
-	cmp r4, #0x12
+	cmp r4, #PC_BOX_COUNT
 	blt _021E47A4
-	sub r4, #0x12
+	sub r4, #PC_BOX_COUNT
 _021E47A4:
 	mov r0, #0
 	add r7, r6, #0
@@ -27080,7 +27159,7 @@ _021E47AE:
 	bl AddTextPrinterParameterized2
 	sub r4, r4, #1
 	bpl _021E4800
-	mov r4, #0x11
+	mov r4, #(PC_BOX_COUNT-1)
 _021E4800:
 	ldr r0, [sp, #0x10]
 	add r5, r5, #4

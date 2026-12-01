@@ -1,5 +1,21 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_ChoiceEffect
+	.endif
+	.ifdef CFRU
+	.extern Cfru_FrontierWelcome
+	.extern Cfru_RecordMoveItem
+	.extern Cfru_BeginGemHit
+	.extern Cfru_ConvertMove
+	.extern Cfru_GimmickTurnEnd
+	.extern Cfru_GimmickOnDamage
+	.extern Cfru_RaidDamage
+	.extern Cfru_TryDancer
+	.extern Cfru_IsCopiedDance
+	.extern Cfru_Magician
+	.extern Cfru_FinishRaid
+	.endif
 	.section .text
 	.balign 4, 0
 
@@ -7,11 +23,17 @@
 ov11_0223D1DC: ; 0x0223D1DC
 	push {r3, r4, r5, lr}
 	ldr r1, _0223D22C ; =0x0000314C
+	.ifdef CFRU
+	ldr r1, [r1]
+	.endif
 	add r5, r0, #0
 	mov r0, #5
 	bl Heap_Alloc
 	add r4, r0, #0
 	ldr r2, _0223D22C ; =0x0000314C
+	.ifdef CFRU
+	ldr r2, [r2]
+	.endif
 	mov r0, #0
 	add r1, r4, #0
 	bl MIi_CpuClearFast
@@ -39,7 +61,11 @@ _0223D216:
 	add r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.align 2, 0
+	.ifdef CFRU
+_0223D22C: .word gCfruBattleContextSize
+	.else
 _0223D22C: .word 0x0000314C
+	.endif
 _0223D230: .word 0x000003DE
 _0223D234: .word 0x00002120
 
@@ -63,6 +89,14 @@ ov11_0223D238: ; 0x0223D238
 	mov r0, #0x29
 	str r0, [r4, #8]
 _0223D25E:
+	.ifdef CFRU
+	add r0, r5, #0
+	add r1, r4, #0
+	bl Cfru_UpdateAbilityPopup
+	add r0, r5, #0
+	add r1, r4, #0
+	bl Cfru_UpdateGas
+	.endif
 	ldr r2, [r4, #8]
 	add r0, r5, #0
 	lsl r3, r2, #2
@@ -73,6 +107,11 @@ _0223D25E:
 	ldr r0, [r4, #8]
 	cmp r0, #0x2b
 	bne _0223D276
+	.ifdef CFRU
+	add r0, r5, #0
+	add r1, r4, #0
+	bl Cfru_FinishRaid
+	.endif
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 _0223D276:
@@ -133,7 +172,11 @@ _0223D2D6:
 	ldr r0, [sp]
 	add r1, r5, #0
 	add r2, r4, #0
+	.ifdef CFRU
+	bl Cfru_LoadBattleMon
+	.else
 	bl ov11_02242B78
+	.endif
 	add r4, r4, #1
 	cmp r4, r7
 	blt _0223D2D6
@@ -195,6 +238,15 @@ ov11_0223D350: ; 0x0223D350
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
 	add r4, r1, #0
+	.ifdef CFRU
+	bl Cfru_FrontierWelcome
+	cmp r0, #0
+	beq _CfruCheckWelcomeAbilities
+	pop {r3, r4, r5, pc}
+_CfruCheckWelcomeAbilities:
+	add r0, r5, #0
+	add r1, r4, #0
+	.endif
 	bl ov11_022476DC
 	add r2, r0, #0
 	beq _0223D370
@@ -308,7 +360,14 @@ _0223D3DA:
 	str r6, [sp, #0x44]
 	str r0, [sp, #0x1c]
 _0223D430:
+	.ifdef CFRU
+	add r0, r6, #0
+	add r1, r4, #0
+	add r2, r7, #0
+	bl Cfru_MegaSelection
+	.else
 	ldrb r0, [r6, r4]
+	.endif
 	add r5, r6, r4
 	cmp r0, #0x10
 	bhi _0223D50A
@@ -2987,7 +3046,11 @@ _0223E884:
 	ldr r0, [r4, #0x18]
 	add r0, r0, #1
 	str r0, [r4, #0x18]
+	.ifdef CFRU
+	b _CfruEndConditionBranch
+	.else
 	b _0223F08C
+	.endif
 _0223E88C:
 	mov r3, #0xc0
 	add r0, r5, #0
@@ -3286,6 +3349,11 @@ _0223EAB0:
 	ldr r0, [r6, r2]
 	tst r0, r7
 	beq _0223EAFE
+	.ifdef CFRU
+	add r0, r4, #0
+	add r1, r5, #0
+	bl Cfru_BindingLoss
+	.else
 	sub r2, #0x20
 	ldr r2, [r6, r2]
 	sub r1, #0xc1
@@ -3293,6 +3361,7 @@ _0223EAB0:
 	mul r0, r1
 	mov r1, #0x10
 	bl ov11_022476C0
+	.endif
 	ldr r1, _0223EDA4 ; =0x0000215C
 	mov r2, #0x3b
 	str r0, [r4, r1]
@@ -3323,6 +3392,7 @@ _0223EB22:
 	ldr r0, [r4, #0x18]
 	add r0, r0, #1
 	str r0, [r4, #0x18]
+_CfruEndConditionBranch:
 	b _0223F08C
 _0223EB2A:
 	mov r0, #0x7b
@@ -4022,6 +4092,27 @@ _0223F07A:
 	str r0, [r4, #0x18]
 	b _0223F08C
 _0223F082:
+	.ifdef CFRU
+	add r0, r4, #0
+	add r1, r5, #0
+	bl Cfru_ResidualMoveScript
+	add r2, r0, #0
+	cmp r0, #0
+	beq _CfruTerrainHealDone
+	mov r0, #0x46
+	lsl r0, r0, #2
+	str r5, [r4, r0] ; battlerIdTemp
+	add r0, r4, #0
+	mov r1, #1
+	bl ov11_022431DC
+	ldr r0, [r4, #8]
+	str r0, [r4, #0xc]
+	mov r0, #0x15
+	str r0, [r4, #8]
+	mov r0, #1
+	str r0, [sp, #0x10]
+_CfruTerrainHealDone:
+	.endif
 	mov r0, #0
 	str r0, [r4, #0x18]
 	ldr r0, [r4, #0x1c]
@@ -4345,6 +4436,28 @@ _0223F2F8:
 	mov r0, #0
 	str r0, [r4, #0x24]
 _0223F302:
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_TickTerrain
+	cmp r0, #0
+	beq _CfruTerrainTickDone
+	; This was the last field condition. Resume at the next controller state.
+	mov r0, #0
+	str r0, [r4, #0x20]
+	str r0, [r4, #0x24]
+	add r0, r4, #0
+	mov r1, #1
+	mov r2, #0x9b
+	lsl r2, r2, #1
+	add r2, #1 ; subscript 311
+	bl ov11_022431DC
+	mov r0, #0xc
+	str r0, [r4, #0xc]
+	mov r0, #0x15
+	str r0, [r4, #8]
+	b _0223F30C
+_CfruTerrainTickDone:
+	.endif
 	mov r0, #0
 	str r0, [r4, #0x20]
 	str r0, [r4, #0x24]
@@ -4535,9 +4648,21 @@ _0223F474:
 	sub r1, #0x7c
 	str r3, [r5, r1]
 _0223F478:
+	.ifdef CFRU
+	mov r3, #0xc1
+	lsl r3, r3, #6
+	ldr r2, [r5, r3]
+	ldr r1, [r5, #0x64]
+	add r0, r5, #0
+	bl Cfru_ConvertMove
+	add r1, r0, #0
+	mov r3, #0xc1
+	lsl r3, r3, #6
+	.else
 	mov r3, #0xc1
 	lsl r3, r3, #6
 	ldr r1, [r5, r3]
+	.endif
 	add r0, r3, #4
 	str r1, [r5, r0]
 	mov r0, #0x16
@@ -4545,6 +4670,9 @@ _0223F478:
 	str r4, [sp]
 	mov r0, #0
 	str r0, [sp, #4]
+	.ifdef CFRU
+	add r3, r3, #4
+	.endif
 	ldr r3, [r5, r3]
 	ldr r0, [sp, #8]
 	lsl r3, r3, #0x10
@@ -4686,6 +4814,17 @@ _0223F594:
 	mov r5, #0xdf
 	b _0223F5D2
 _0223F598:
+.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_RaidCatchBlocked
+	cmp r0, #0
+	beq _CfruCanThrow
+	mov r5, #81
+	lsl r5, r5, #2
+	sub r5, r5, #1
+	b _0223F5D2
+_CfruCanThrow:
+.endif
 	add r0, r7, #0
 	mov r5, #0xb
 	bl ov11_0222FF74
@@ -5931,11 +6070,19 @@ _0223FF42:
 	bl _s32_div_f
 	cmp r1, #0
 	beq _0223FF82
+	.ifdef CFRU
+	add r0, r4, #0
+	mov r1, #0
+	bl Cfru_MoveThaws
+	cmp r0, #0
+	bne _0223FF9E
+	.else
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0x7d
 	beq _0223FF9E
 	cmp r0, #0xfd
 	beq _0223FF9E
+	.endif
 	add r0, r4, #0
 	mov r1, #1
 	mov r2, #0x1c
@@ -6252,9 +6399,17 @@ _022401CA:
 	tst r0, r1
 	beq _02240276
 	bl LCRandom
+	.ifdef CFRU
+	mov r1, #100
+	bl _u32_div_f
+	cmp r1, #33 ; CFRU self-hit rolls are 0 through 33 inclusive
+	bls _02240204
+	mov r1, #1 ; subscript archive
+	.else
 	mov r1, #1
 	tst r0, r1
 	beq _02240204
+	.endif
 	add r0, r4, #0
 	mov r2, #0x26
 	bl ov11_022431DC
@@ -6523,11 +6678,19 @@ _022403FE:
 	mov r0, #0x20
 	tst r0, r1
 	beq _0224042E
+	.ifdef CFRU
+	add r0, r4, #0
+	mov r1, #0
+	bl Cfru_MoveThaws
+	cmp r0, #0
+	beq _0224042E
+	.else
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0x7d
 	beq _0224041A
 	cmp r0, #0xfd
 	bne _0224042E
+	.endif
 _0224041A:
 	add r0, r4, #0
 	mov r1, #1
@@ -6759,6 +6922,14 @@ _022405D0:
 	bne _022405DE
 	mov r4, #0
 _022405DE:
+	.ifdef CFRU
+	ldr r0, [sp, #0x38]
+	bl Cfru_IgnoreEvasion
+	cmp r0, #0
+	beq _CfruKeepEvasion
+	mov r4, #0
+_CfruKeepEvasion:
+	.endif
 	ldr r0, _0224086C ; =0x00002DB0
 	ldr r1, [sp, #0x14]
 	add r2, r5, r0
@@ -6839,6 +7010,13 @@ _02240646:
 	mov r0, #6
 	lsl r0, r0, #6
 	ldr r1, [r5, r0]
+	.ifdef CFRU
+	add r2, r1, #0
+	ldr r1, [sp, #8]
+	add r0, r5, #0
+	bl Cfru_LocalWeather
+	add r1, r0, #0
+	.endif
 	mov r0, #0x30
 	tst r0, r1
 	beq _02240688
@@ -6850,6 +7028,17 @@ _02240646:
 	bne _02240688
 	mov r4, #0x32
 _02240688:
+    .ifdef CFRU
+    ldr r0, [sp, #0x38]
+    push {r0, r1}
+    add r0, r5, #0
+    add r1, r6, #0
+    ldr r2, [sp, #0x10]
+    add r3, r4, #0
+    bl Cfru_WonderSkin
+    add sp, #8
+    add r4, r0, #0
+    .endif
 	ldr r0, _0224087C ; =ov11_0225E178
 	lsl r1, r7, #1
 	ldrb r0, [r0, r1]
@@ -6871,6 +7060,13 @@ _02240688:
 	lsl r0, r0, #0x10
 	lsr r4, r0, #0x10
 _022406B6:
+    .ifdef CFRU
+    add r0, r5, #0
+    add r1, r6, #0
+    add r2, r4, #0
+    bl Cfru_VictoryStar
+    add r4, r0, #0
+    .endif
 	mov r0, #0xd
 	str r0, [sp]
 	ldr r0, [sp, #4]
@@ -7060,6 +7256,14 @@ _0224082A:
 	lsl r0, r0, #0x10
 	lsr r4, r0, #0x10
 _02240846:
+    .ifdef CFRU
+    add r0, r5, #0
+    ldr r1, [sp, #8]
+    ldr r2, [sp, #0x38]
+    bl Cfru_IgnoreAccuracy
+    cmp r0, #0
+    bne _02240860
+    .endif
 	bl LCRandom
 	mov r1, #0x64
 	bl _s32_div_f
@@ -7105,6 +7309,18 @@ ov11_02240890: ; 0x02240890
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _022408AE:
+	.ifdef CFRU
+	add r0, r5, #0
+	add r1, r7, #0
+	add r2, r6, #0
+	add r3, r4, #0
+	bl Cfru_ShieldRule
+	cmp r0, #1
+	beq _02240900
+	cmp r0, #2
+	beq _0224091C
+	ldr r0, _02240A54
+	.endif
 	lsl r1, r6, #6
 	add r3, r5, r1
 	mov r1, #0x75
@@ -7223,6 +7439,13 @@ _0224096E:
 	mov r0, #6
 	lsl r0, r0, #6
 	ldr r1, [r5, r0]
+	.ifdef CFRU
+	add r2, r1, #0
+	add r1, r6, #0
+	add r0, r5, #0
+	bl Cfru_LocalWeather
+	add r1, r0, #0
+	.endif
 	mov r0, #3
 	tst r0, r1
 	beq _022409B8
@@ -7257,6 +7480,21 @@ _022409B8:
 	bic r2, r0
 	str r2, [r5, r1]
 _022409DC:
+	.ifdef CFRU
+	add r0, r5, #0
+	add r1, r7, #0
+	add r2, r6, #0
+	add r3, r4, #0
+	bl Cfru_CanHitAirborne
+	cmp r0, #0
+	beq .Lcfru_airborne_check
+	ldr r0, _02240A54
+	ldr r1, [r5, r0]
+	mov r2, #4
+	orr r1, r2
+	str r1, [r5, r0]
+.Lcfru_airborne_check:
+	.endif
 	ldr r1, _02240A60 ; =0x0000216C
 	mov r2, #1
 	ldr r0, [r5, r1]
@@ -7354,7 +7592,21 @@ _02240A80:
 	mov ip, r0
 	lsl r0, r3, #0x1b
 	lsr r0, r0, #0x1f
+	.ifdef CFRU
+	bne _CfruCanReflect
+	mov r0, ip
+	push {r0, r2, r3, r5}
+	add r0, r4, #0
+	bl Cfru_TryMagicBounce
+	add r1, r0, #0
+	pop {r0, r2, r3, r5}
+	mov ip, r0
+	cmp r1, #0
 	beq _02240B12
+_CfruCanReflect:
+	.else
+	beq _02240B12
+	.endif
 	ldr r0, _02240BC4 ; =0x00003044
 	ldr r0, [r4, r0]
 	lsl r0, r0, #4
@@ -7532,7 +7784,13 @@ ov11_02240BF4: ; 0x02240BF4
 	ldr r2, [r4, #0x48]
 	add r5, r0, #0
 	cmp r2, #6
+	.ifdef CFRU
+	bls _CfruBeforeMoveCase
+	b _02240CEA
+_CfruBeforeMoveCase:
+	.else
 	bhi _02240CEA
+	.endif
 	add r2, r2, r2
 	add r2, pc
 	ldrh r2, [r2, #6]
@@ -7561,7 +7819,12 @@ _02240C26:
 	bne _02240C38
 	bl ov11_0223FDB0
 	cmp r0, #1
+	.ifdef CFRU
+	bne _02240C38
+	pop {r3, r4, r5, pc}
+	.else
 	beq _02240D2C
+	.endif
 _02240C38:
 	ldr r0, [r4, #0x48]
 	add r0, r0, #1
@@ -7648,6 +7911,22 @@ _02240CCE:
 	add r0, r0, #1
 	str r0, [r4, #0x48]
 _02240CD4:
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_ChangeMoveUserType
+	cmp r0, #0
+	beq _CfruMoveTypeReady
+	add r2, r0, #0
+	add r0, r4, #0
+	mov r1, #1
+	bl ov11_022431DC
+	ldr r0, [r4, #8]
+	str r0, [r4, #0xc]
+	mov r0, #0x15
+	str r0, [r4, #8]
+	pop {r3, r4, r5, pc}
+_CfruMoveTypeReady:
+	.endif
 	ldr r3, _02240D34 ; =0x00003044
 	ldr r2, [r4, #0x64]
 	ldr r3, [r4, r3]
@@ -7958,6 +8237,42 @@ ov11_02240EF8: ; 0x02240EF8
 	sub r2, #0x28
 	str r1, [r4, r2]
 _02240F1E:
+    .ifdef CFRU
+    add r0, r4, #0
+    bl Cfru_BeginGemHit
+    cmp r0, #0
+    beq _CfruPostGemDamage
+    ldr r0, [r4, #8]
+    str r0, [r4, #0xc]
+    add r0, r4, #0
+    mov r1, #1
+    mov r2, #185
+    lsl r2, r2, #1
+    bl ov11_022431DC
+    mov r0, #21
+    str r0, [r4, #8]
+    pop {r3-r7, pc}
+_CfruPostGemDamage:
+	add r0, r4, #0
+	bl Cfru_RaidDamage
+	add r0, r5, #0
+	add r1, r4, #0
+	bl Cfru_DamageScript
+	sub r0, #255
+	cmp r0, #91
+	bne _CfruApplyFormDamage
+	add r0, r4, #0
+	mov r1, #1
+	mov r2, #173
+	lsl r2, r2, #1
+	bl ov11_022431DC
+	mov r0, #28
+	str r0, [r4, #0xC]
+	mov r0, #21
+	str r0, [r4, #8]
+	pop {r3-r7,pc}
+_CfruApplyFormDamage:
+	.endif
 	ldr r0, _02241268 ; =0x00002144
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -8011,6 +8326,15 @@ _02240F6C:
 	lsl r2, r2, #0x18
 	tst r2, r3
 	beq _02241044
+	.ifdef CFRU
+	push {r0,r1,r2,r3}
+	add r0, r4, #0
+	ldr r1, [r4, #0x6c]
+	bl Cfru_BypassesSubstitute
+	cmp r0, #0
+	pop {r0,r1,r2,r3}
+	bne _02241044
+	.endif
 	ldr r2, _02241268 ; =0x00002144
 	ldr r2, [r4, r2]
 	cmp r2, #0
@@ -8133,6 +8457,14 @@ _0224106A:
 	lsl r0, r0, #0x16
 	lsr r0, r0, #0x1f
 	bne _022410D0
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_TrySturdy
+	cmp r0, #0
+	beq _CfruSturdyMiss
+	b _0224113E
+_CfruSturdyMiss:
+	.endif
 	cmp r7, #0x40
 	bne _022410A4
 	bl LCRandom
@@ -8356,6 +8688,10 @@ _022411D4:
 	add r1, #0xe0
 	str r5, [r0, r1]
 _02241232:
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_GimmickOnDamage
+	.endif
 	ldr r1, [r4, #0x6c]
 	mov r0, #0xc0
 	mul r0, r1
@@ -8422,9 +8758,16 @@ _022412A0:
 	ldr r0, [r4, r3]
 	add r3, #0x18
 	str r0, [r4, r3]
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_DamageNotice
+	add r2, r0, #0
+	.endif
 	add r0, r4, #0
 	mov r1, #1
+	.ifndef CFRU
 	mov r2, #2
+	.endif
 	bl ov11_022431DC
 	mov r0, #0x15
 	str r0, [r4, #8]
@@ -8654,6 +8997,12 @@ _0224147E:
 	cmp r0, #1
 	beq _02241498
 _02241490:
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_PoisonTouch
+	cmp r0, #0
+	bne _02241498
+	.endif
 	mov r0, #0
 	str r0, [r4, #0x3c]
 	mov r0, #0x1e
@@ -8788,6 +9137,10 @@ _02241582:
 	add r0, r0, #1
 	str r0, [r4, #0x40]
 _02241588:
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_RecordMoveItem
+	.endif
 	ldr r0, [r4, #0x40]
 	add r1, r4, #0
 	add r0, r0, #1
@@ -8832,6 +9185,12 @@ _022415B6:
 	str r0, [r4, #8]
 	pop {r3, r4, r5, r6, r7, pc}
 _022415E0:
+	.ifdef CFRU
+	ldr r1, [r4, #0x64]
+	add r0, r4, #0
+	bl Cfru_ActiveMoveType
+	add r2, r0, #0
+	.else
 	ldr r1, [r4, #0x64]
 	add r0, r4, #0
 	bl ov11_02246D1C
@@ -8850,6 +9209,7 @@ _022415F0:
 	add r1, r4, r0
 	ldr r0, _02241718 ; =0x000003E2
 	ldrb r2, [r1, r0]
+	.endif
 _02241604:
 	ldr r0, [r4, #0x40]
 	add r0, r0, #1
@@ -8893,7 +9253,18 @@ _0224164A:
 	cmp r0, #0
 	beq _02241674
 	cmp r2, #0xa
+	.ifdef CFRU
+	beq .LCfruThawTarget
+	add r0, r4, #0
+	mov r1, #1
+	bl Cfru_MoveThaws
+	ldr r3, [r4, #0x6c]
+	cmp r0, #0
+	beq _02241674
+.LCfruThawTarget:
+	.else
 	bne _02241674
+	.endif
 	mov r0, #0x46
 	lsl r0, r0, #2
 	str r3, [r4, r0]
@@ -9003,14 +9374,30 @@ ov11_02241734: ; 0x02241734
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r6, _02241820 ; =0x0000217D
 	add r4, r1, #0
+	.ifdef CFRU
+	str r0, [sp]
+	add r0, r4, #0
+    bl Cfru_ParentalBond
+    ldr r0, [sp]
+    add r1, r4, #0
+    bl Cfru_SecondDart
+    add r7, r0, #0
+    ldr r0, [sp]
+	add r1, r4, #0
+	.endif
 	ldrb r2, [r4, r6]
 	str r0, [sp]
 	cmp r2, #0
 	beq _0224181A
 	ldr r3, [r4, #0x74]
-	mov ip, r3
-	cmp r3, #0xff
-	bne _022417CC
+    mov ip, r3
+    .ifdef CFRU
+    cmp r7,#0
+    bne _CfruContinueDarts
+    .endif
+    cmp r3, #0xff
+    bne _022417CC
+_CfruContinueDarts:
 	ldr r3, [r4, #0x64]
 	mov r7, #0xc0
 	add r5, r3, #0
@@ -9405,10 +9792,31 @@ ov11_02241A58: ; 0x02241A58
 ov11_02241A5C: ; 0x02241A5C
 	push {r3, r4, r5, lr}
 	add r4, r1, #0
+	.ifdef CFRU
+	add r5, r0, #0
+	bl Cfru_Magician
+	cmp r0,#0
+	beq _CfruCompleteMove
+	pop {r3,r4,r5,pc}
+_CfruCompleteMove:
+    add r0,r4,#0
+    bl Cfru_IsCopiedDance
+    cmp r0,#0
+    beq _CfruRegularMoveResult
+    b _CfruNextDancer
+_CfruRegularMoveResult:
+	add r0, r4, #0
+	bl Cfru_RecordMoveResult
+	add r0, r5, #0
+	.endif
 	ldr r1, [r4, #0x64]
 	add r5, r0, #0
 	add r0, r4, #0
+	.ifdef CFRU
+	bl Cfru_ChoiceEffect
+	.else
 	bl ov11_02249D90
+	.endif
 	ldr r1, _02241B60 ; =0x0000213C
 	lsl r0, r0, #0x18
 	ldr r3, [r4, r1]
@@ -9536,6 +9944,18 @@ _02241B48:
 	add r0, r5, #0
 	add r1, r4, #0
 	bl ov11_0224ABF8
+	.ifdef CFRU
+_CfruNextDancer:
+    add r0,r5,#0
+    add r1,r4,#0
+    bl Cfru_TryDancer
+    cmp r0,#0
+    beq _CfruEndDance
+    pop {r3,r4,r5,pc}
+_CfruEndDance:
+	add r0,r4,#0
+	bl Cfru_FinishInstruct
+	.endif
 	mov r0, #0x27
 	str r0, [r4, #8]
 	pop {r3, r4, r5, pc}
@@ -10689,11 +11109,25 @@ ov11_0224246C: ; 0x0224246C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r5, r0, #0
+    .ifdef CFRU
+	str r1, [sp]
+	add r6, r2, #0
+	str r3, [sp, #4]
+    bl Cfru_ShowDevolution
+    cmp r0, #0
+    beq _CfruContinueFaint
+    add sp, #8
+    pop {r3, r4, r5, r6, r7, pc}
+_CfruContinueFaint:
+	ldr r0, _02242504 ; =0x000021EC
+	ldrb r0, [r5, r0]
+    .else
 	ldr r0, _02242504 ; =0x000021EC
 	str r1, [sp]
 	ldrb r0, [r5, r0]
 	add r6, r2, #0
 	str r3, [sp, #4]
+    .endif
 	mov r4, #0
 	bl MaskOfFlagNo
 	ldr r1, _02242508 ; =0x0000213C
@@ -10820,6 +11254,12 @@ _02242564:
 ov11_0224256C: ; 0x0224256C
 	push {r4, r5, r6, lr}
 	add r5, r1, #0
+	.ifdef CFRU
+	ldr r1, [r5, #0x64]
+	add r0, r5, #0
+	bl Cfru_ActiveMoveType
+	add r4, r0, #0
+	.else
 	ldr r1, [r5, #0x64]
 	add r0, r5, #0
 	bl ov11_02246D1C
@@ -10838,6 +11278,7 @@ _02242580:
 	add r1, r5, r0
 	ldr r0, _02242754 ; =0x000003E2
 	ldrb r4, [r1, r0]
+	.endif
 _02242594:
 	mov r0, #0xc1
 	lsl r0, r0, #6
@@ -10881,7 +11322,11 @@ _022425DE:
 	cmp r1, #0xff
 	beq _02242628
 	add r0, r5, #0
+	.ifdef CFRU
+	bl Cfru_ChoiceEffect
+	.else
 	bl ov11_02249D90
+	.endif
 	ldr r1, _0224275C ; =0x0000213C
 	lsl r0, r0, #0x18
 	ldr r3, [r5, r1]
@@ -11515,6 +11960,12 @@ _02242AB8:
 	ldr r0, [sp, #4]
 	cmp r0, #0x61
 	bne _02242B34
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_SheerForce
+	cmp r0, #0
+	bne _02242B34
+	.endif
 	ldr r1, [r4, #0x64]
 	add r0, r4, #0
 	bl ov11_02246D1C
@@ -11620,8 +12071,16 @@ ov11_0225E179: ; 0x0225E179
 ov11_0225E194: ; 0x0225E194
 	.word ov11_0223D2C4
 	.word ov11_0223D308, ov11_0223D320, ov11_0223D350, ov11_0223D380
+	.ifdef CFRU
+	.word ov11_0223D3B8, Cfru_CalcExecutionOrder, ov11_0223DD20, ov11_0223DE74
+	.else
 	.word ov11_0223D3B8, ov11_0223DBA4, ov11_0223DD20, ov11_0223DE74
+	.endif
+	.ifdef CFRU
+	.word ov11_0223DEB8, ov11_0223E69C, ov11_0223F0DC, Cfru_GimmickTurnEnd
+	.else
 	.word ov11_0223DEB8, ov11_0223E69C, ov11_0223F0DC, ov11_0223F328
+	.endif
 	.word ov11_0223F380, ov11_0223F4C0, ov11_0223F620, ov11_0223F664
 	.word ov11_0223F728, ov11_0223F770, ov11_0223F7CC, ov11_0223F82C
 	.word ov11_02240BD8, ov11_02240BF4, ov11_02240D40, ov11_02240E30

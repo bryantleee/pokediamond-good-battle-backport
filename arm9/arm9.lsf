@@ -158,6 +158,17 @@ Static arm9
     Object unk_02038C78.o
     Object scrcmd.o
     Object scrcmd_mart.o
+    Object cfru_mega_data.o
+    Object cfru_raid.o
+    Object cfru_regional.o
+    Object cfru_totem.o
+    Object cfru_facility.o
+    Object cfru_mine.o
+    Object cfru_field_icon.o
+    Object cfru_mugshot.o
+    Object cfru_partner.o
+    Object cfru_summary.o
+    Object cfru_party_items.o
     Object scrcmd_3.o
     Object scrcmd_names.o
     Object scrcmd_5.o
@@ -808,6 +819,18 @@ Overlay OVERLAY_11
     Object ov11_0225C91C.o
     Object ov11_0225D3EC.o
     Object ov11_0225D6A4.o
+    Object cfru_ability_popup.o
+    Object cfru_trainer_slide.o
+    Object cfru_abilities.o
+    Object cfru_balls.o
+    Object cfru_facility_battle.o
+    Object cfru_illusion.o
+    Object cfru_mega.o
+    Object cfru_gimmick.o
+    Object cfru_reactive_items.o
+    Object cfru_ai_switch.o
+    Object cfru_benjamin.o
+    Object cfru_moves.o
 }
 
 Overlay OVERLAY_12
@@ -843,6 +866,7 @@ Overlay OVERLAY_16
     ##Pokedex/Battle Sprites##
     After arm9
     Object overlay_16.o
+    Object cfru_dex.o
 }
 
 Overlay OVERLAY_17

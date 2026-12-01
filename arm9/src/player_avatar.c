@@ -4,6 +4,9 @@
 
 #include "constants/sprites.h"
 
+#ifdef CFRU
+#include "pokemon_storage_system.h"
+#endif
 #include "map_object.h"
 #include "scrcmd.h"
 
@@ -413,6 +416,15 @@ void PlayerAvatar_ToggleAutomaticHeightUpdatingImmediate(PlayerAvatar *avatar, B
 }
 
 u32 PlayerAvatar_GetSpriteByStateAndGender(s32 state, u32 gender) {
+#ifdef CFRU
+    unsigned int style = Cfru_Wardrobe();
+    if (style == 1 || style == 2) gender = style - 1;
+    if (state == PLAYER_STATE_WALKING) {
+        if (style == 3) return gender == PLAYER_GENDER_MALE ? SPRITE_CONTESTHERO : SPRITE_CONT_HEROINE;
+        if (style == 4) return gender == PLAYER_GENDER_MALE ? SPRITE_CAMPBOY : SPRITE_PICNICGIRL;
+        if (style == 5) return gender == PLAYER_GENDER_MALE ? SPRITE_SKIERM : SPRITE_SKIERW;
+    }
+#endif
     if (gender == PLAYER_GENDER_MALE) {
         switch (state) {
         case PLAYER_STATE_WALKING:

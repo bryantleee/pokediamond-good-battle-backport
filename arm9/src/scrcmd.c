@@ -17,6 +17,9 @@
 #include "camera.h"
 #include "easy_chat.h"
 #include "encounter.h"
+#ifdef CFRU
+#include "cfru_field_icon.h"
+#endif
 #include "fashion_case.h"
 #include "gf_rtc.h"
 #include "hall_of_fame.h"
@@ -83,7 +86,11 @@ extern void ov05_021E1C54(u32 param0);
 extern u32 sub_02052714(u32 param0);
 extern void ov05_021E1ECC(u32 param0);
 extern u32 ov05_021E1F34(FieldSystem *fieldSystem, u8 param1, u8 param2, u8 param3, u8 param4, u16 *param5, MessageFormat *messageFormat, Window *window, MsgData *msgData);
+#ifdef CFRU
+extern void ov05_021E1F58(u32 param0, u16 message, u8 param2, u8 param3);
+#else
 extern void ov05_021E1F58(u32 param0, u8 param1, u8 param2, u8 param3);
+#endif
 extern void ov05_021E1F60(u32 param0);
 extern void ov05_021E26CC(u32 param0, u8 param1);
 extern void ov05_021E2B80(u32 param0, u8 param1);
@@ -807,6 +814,9 @@ BOOL ScrCmd_Message(ScriptContext *ctx) // 002B - todo: MessageAll?
 {
     u8 id = ScriptReadByte(ctx);
     ov05_ShowMessageInField(ctx, ctx->msgData, id);
+#ifdef CFRU
+    Cfru_ShowFieldItem(ctx, ctx->msgData->file_id, id);
+#endif
     return FALSE;
 }
 
@@ -826,6 +836,9 @@ BOOL ScrCmd_MessageFrom2(ScriptContext *ctx) // 01FB - todo: MessageFromNarc?
     u16 msg = ScriptGetVar(ctx);
     MsgData *msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_MSGDATA_MSG, arc, HEAP_ID_32);
     ov05_021E2BD0(ctx, msgData, msg, 1, NULL);
+#ifdef CFRU
+    Cfru_ShowFieldItem(ctx, arc, msg);
+#endif
     DestroyMsgData(msgData);
     SetupNativeScript(ctx, sub_0203A2F0);
     return TRUE;
@@ -909,6 +922,9 @@ BOOL ScrCmd_Unk002C(ScriptContext *ctx) // 002C - todo: Message?
 {
     u8 msg = ScriptReadByte(ctx);
     ov05_021E2BD0(ctx, ctx->msgData, msg, 1, NULL);
+#ifdef CFRU
+    Cfru_ShowFieldItem(ctx, ctx->msgData->file_id, msg);
+#endif
     SetupNativeScript(ctx, sub_0203A2F0);
     return TRUE;
 }
@@ -953,6 +969,9 @@ BOOL ScrCmd_Unk020C(ScriptContext *ctx) // 020C
     LocalMapObject **lastInteracted = FieldSysGetAttrAddr(ctx->fieldSystem, SCRIPTENV_LAST_INTERACTED);
     u8 msg = (u8)MapObject_GetType(*lastInteracted);
     ov05_021E2BD0(ctx, ctx->msgData, msg, 1, NULL);
+#ifdef CFRU
+    Cfru_ShowFieldItem(ctx, ctx->msgData->file_id, msg);
+#endif
     SetupNativeScript(ctx, sub_0203A2F0);
     return TRUE;
 }
@@ -963,6 +982,9 @@ BOOL ScrCmd_Unk002F(ScriptContext *ctx) // 002F
 
     if (!sub_02030F40()) {
         ov05_021E2BD0(ctx, ctx->msgData, msg, 1, NULL);
+#ifdef CFRU
+    Cfru_ShowFieldItem(ctx, ctx->msgData->file_id, msg);
+#endif
     } else {
         UnkStruct_0203A288 unkStruct;
         ov05_021E2BB8(&unkStruct, ctx);
@@ -1061,6 +1083,9 @@ BOOL ScrCmd_Unk0033(ScriptContext *ctx) // 0033 - todo: OpenMessageBox?
 
 BOOL ScrCmd_CloseMessageBox(ScriptContext *ctx) // 0034
 {
+#ifdef CFRU
+    Cfru_CloseFieldItem(ctx->fieldSystem);
+#endif
     FieldSystem *fieldSystem = ctx->fieldSystem;
     Window *window = FieldSysGetAttrAddr(fieldSystem, SCRIPTENV_WINDOW);
     u8 *unk2 = FieldSysGetAttrAddr(fieldSystem, SCRIPTENV_UNKNOWN_06);
@@ -1476,7 +1501,11 @@ BOOL ScrCmd_Unk0046(ScriptContext *ctx) { // 0046 - todo: AddListOption?
     u16 unk2 = ScriptGetVar(ctx);
     u16 unk3 = ScriptGetVar(ctx);
     u16 unk4 = ScriptGetVar(ctx);
+#ifdef CFRU
+    ov05_021E1F58(*unk, unk2, (u8)unk3, (u8)unk4);
+#else
     ov05_021E1F58(*unk, (u8)unk2, (u8)unk3, (u8)unk4);
+#endif
     return FALSE;
 }
 
@@ -3710,6 +3739,36 @@ BOOL ScrCmd_SetGameStat(ScriptContext *ctx) { // 01E7
     return FALSE;
 }
 
+#ifdef CFRU
+unsigned Cfru_MarshCounter(u16 *counter, unsigned steps, unsigned operation, unsigned amount) {
+    unsigned limit = steps ? 600 : 65535;
+    unsigned used = *counter > limit ? limit : *counter;
+    unsigned value = steps ? limit - used : used;
+    switch (operation) {
+    case 1: value = amount > limit ? limit : amount; break;
+    case 2: value += amount > limit - value ? limit - value : amount; break;
+    case 3: value -= amount > value ? value : amount; break;
+    default: return value;
+    }
+    *counter = (u16)(steps ? limit - value : value);
+    return value;
+}
+
+BOOL ScrCmd_CfruMarshCounter(ScriptContext *ctx) {
+    u16 steps = ScriptGetVar(ctx);
+    u16 operation = ScriptGetVar(ctx);
+    u16 amount = ScriptGetVar(ctx);
+    u16 *result = ScriptGetVarPointer(ctx);
+    SaveData *save = ctx->fieldSystem->saveData;
+    *result = 0;
+    if (steps > 1 || !Save_VarsFlags_CheckSafariSysFlag(Save_VarsFlags_Get(save))) return FALSE;
+    LocalFieldData *local = Save_LocalFieldData_Get(save);
+    u16 *counter = steps ? LocalFieldData_GetSafariStepsCounter(local) : LocalFieldData_GetSafariBallsCounter(local);
+    *result = (u16)Cfru_MarshCounter(counter, steps, operation, amount);
+    return FALSE;
+}
+#endif
+
 BOOL ScrCmd_EnableDisableSafariZone(ScriptContext *ctx) { // 0202
     LocalFieldData *localFieldData = Save_LocalFieldData_Get(ctx->fieldSystem->saveData);
     SaveVarsFlags *varsFlags = Save_VarsFlags_Get(ctx->fieldSystem->saveData);
@@ -3849,6 +3908,10 @@ BOOL ScrCmd_NPCTradeGetRequestedSpecies(ScriptContext *ctx) { // 0228
 BOOL ScrCmd_NPCTradeExecute(ScriptContext *ctx) { // 0229
     NPCTradeAppData **tradeData = FieldSysGetAttrAddr(ctx->fieldSystem, SCRIPTENV_MISC_DATA_PTR);
     u16 partyPosition = ScriptGetVar(ctx);
+#ifdef CFRU
+    Party *party = SaveArray_Party_Get(ctx->fieldSystem->saveData);
+    if (partyPosition >= Party_GetCount(party) || Cfru_TransferBlocked(&Party_GetMonByIndex(party,partyPosition)->box)) return FALSE;
+#endif
     CallTask_NPCTrade(ctx->taskManager, *tradeData, partyPosition, HEAP_ID_FIELD);
     return TRUE;
 }

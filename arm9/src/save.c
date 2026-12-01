@@ -8,6 +8,10 @@
 #include "heap.h"
 #include "save_data_read_error.h"
 #include "save_data_write_error.h"
+#ifdef CFRU
+#include "bag.h"
+#include "pokemon_storage_system.h"
+#endif
 
 // TODO: Migrate to headers
 
@@ -321,6 +325,11 @@ int sub_02022AD8(struct SaveData *save) {
         if (FlashLoadChunk(0, r6, 0x20000)) {
             sub_0202293C(&sp2C[0], save, r6, 0);
             sub_0202293C(&sp14[0], save, r6, 1);
+#ifdef CFRU
+            if (sp14[0].unk_0 && !PCStorage_ReadExtension(save, r6, 0, FALSE)) {
+                sp14[0].unk_0 = FALSE;
+            }
+#endif
         } else {
             sub_0202288C(&sp2C[0]);
             sub_0202288C(&sp14[0]);
@@ -328,6 +337,11 @@ int sub_02022AD8(struct SaveData *save) {
         if (FlashLoadChunk(0x40000, r4, 0x20000)) {
             sub_0202293C(&sp2C[1], save, r4, 0);
             sub_0202293C(&sp14[1], save, r4, 1);
+#ifdef CFRU
+            if (sp14[1].unk_0 && !PCStorage_ReadExtension(save, r4, 1, FALSE)) {
+                sp14[1].unk_0 = FALSE;
+            }
+#endif
         } else {
             sub_0202288C(&sp2C[1]);
             sub_0202288C(&sp14[1]);
@@ -394,7 +408,13 @@ BOOL Save_LoadDynamicRegion(struct SaveData *save) {
             return FALSE;
         }
     }
+#ifdef CFRU
+    if (!PCStorage_ReadExtension(save, save->dynamic_region, save->unk_20220[1], TRUE)) return FALSE;
+    Cfru_MigrateMachinePocket(Save_Bag_Get(save));
     return TRUE;
+#else
+    return TRUE;
+#endif
 }
 
 int sub_02022D54(struct SaveData *save, int chunk, u8 slot) {
@@ -447,6 +467,11 @@ int sub_02022E78(struct SaveData *save, struct AsyncWriteManager *a1) {
     BOOL sp0;
     switch (a1->state) {
     case 0:
+#ifdef CFRU
+        if (a1->curSector == 1 && !PCStorage_WriteExtension(save, save->unk_20220[1] == 0)) {
+            return 3;
+        }
+#endif
         a1->lockId = sub_02022D54(save, a1->curSector, (u8)(save->unk_20220[a1->curSector] == 0));
         a1->state++;
         // fallthrough

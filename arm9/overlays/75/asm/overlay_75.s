@@ -513,6 +513,10 @@ ov75_021E6FEC: ; 0x021E6FEC
 	bl ov75_021E6FDC
 	bl sub_0202AB4C
 	strb r4, [r0]
+	.ifdef CFRU
+	add r0, r4, #0
+	bl Cfru_RememberRepel
+	.endif
 	pop {r4, pc}
 	thumb_func_end ov75_021E6FEC
 
@@ -1597,6 +1601,13 @@ ov75_021E77E8: ; 0x021E77E8
 	lsr r0, r0, #0x18
 	cmp r0, #1
 	bhi _021E784C
+	.ifdef CFRU
+	cmp r0, #0
+	bne _CfruBerryColumn
+	mov r0, #0x2b
+	b _021E784E
+_CfruBerryColumn:
+	.endif
 	mov r0, #0x23
 	b _021E784E
 _021E784C:
@@ -8488,6 +8499,15 @@ ov75_021EAE90: ; 0x021EAE90
 	mov r0, #0x69
 	ldrh r2, [r6]
 	lsl r0, r0, #2
+	.ifdef CFRU
+	ldr r1, =698
+	cmp r2, r1
+	blo _CfruStockDisc
+	sub r2, r2, r1
+	add r2, #93
+	b _CfruDiscDigits
+_CfruStockDisc:
+	.endif
 	cmp r2, r0
 	bhs _021EAEDA
 	add r1, r0, #0
@@ -8495,6 +8515,9 @@ ov75_021EAE90: ; 0x021EAE90
 	sub r1, r2, r1
 	lsl r1, r1, #0x10
 	lsr r2, r1, #0x10
+	.ifdef CFRU
+_CfruDiscDigits:
+	.endif
 	mov r1, #2
 	str r1, [sp]
 	add r3, r5, #4
@@ -8506,6 +8529,12 @@ ov75_021EAE90: ; 0x021EAE90
 	sub r0, #0x94
 	ldr r0, [r5, r0]
 	add r3, r1, #0
+	.ifdef CFRU
+	cmp r2, #100
+	bne _CfruDrawDisc
+	mov r3, #3
+_CfruDrawDisc:
+	.endif
 	bl sub_0200BA78
 	lsl r2, r4, #0x10
 	ldrh r1, [r6, #2]
@@ -8538,6 +8567,7 @@ _021EAEDA:
 	pop {r4, r5, r6, pc}
 	nop
 _021EAF08: .word 0x00010200
+	.ltorg
 	thumb_func_end ov75_021EAE90
 
 	thumb_func_start ov75_021EAF0C
@@ -11234,7 +11264,11 @@ ov75_021EC66C: ; 0x021EC66C
 
 	.global ov75_021EC674
 ov75_021EC674: ; 0x021EC674
+	.ifdef CFRU
+	.byte 165, 40, 27, 108, 67, 12, 14, 43
+	.else
 	.byte 0xA5, 0x28, 0x0F, 0x64, 0x40, 0x0C, 0x1E, 0x32
+	.endif
 
 	.global ov75_021EC67C
 ov75_021EC67C: ; 0x021EC67C

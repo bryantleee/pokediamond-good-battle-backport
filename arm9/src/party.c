@@ -1,4 +1,5 @@
 #include "party.h"
+#include "constants/items.h"
 
 #include "global.h"
 
@@ -112,3 +113,16 @@ BOOL Party_HasMon(struct Party *party, u16 species) {
 struct Party *SaveArray_Party_Get(struct SaveData *ptr) {
     return (struct Party *)SaveArray_Get(ptr, 2);
 }
+
+#ifdef CFRU
+BOOL Cfru_PartyHasExpShare(struct Party *party) {
+    for (int i = 0; i < Party_GetCount(party); i++) {
+        struct Pokemon *mon = Party_GetMonByIndex(party, i);
+        if (!GetMonData(mon, MON_DATA_IS_EGG, NULL)
+            && GetMonData(mon, MON_DATA_HELD_ITEM, NULL) == ITEM_EXP__SHARE) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#endif

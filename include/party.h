@@ -18,4 +18,8 @@ BOOL SwapSlotsInParty(struct Party *party, int pos1, int pos2);
 void CopyParty(struct Party *src, struct Party *dest);
 struct Party *SaveArray_Party_Get(struct SaveData *ptr);
 
+#ifdef CFRU
+BOOL Cfru_PartyHasExpShare(struct Party *party);
+#endif
+
 #endif // POKEDIAMOND_PARTY_H

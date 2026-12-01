@@ -1243,7 +1243,16 @@ ov16_021D7E48: ; 0x021D7E48
 	mov r1, #0xf
 	mov r2, #2
 	bl ov16_021DB388
+	.ifdef CFRU
+	add r4, r0, #0
+	mov r0, #1
 	add r1, r6, #0
+	bl Pokedex_ConvertToCurrentDexNo
+	add r1, r0, #0
+	add r0, r4, #0
+	.else
+	add r1, r6, #0
+	.endif
 	add r2, r6, #0
 	add r3, r5, #0
 	add r4, r0, #0
@@ -4567,6 +4576,11 @@ ov16_021D9798: ; 0x021D9798
 	mov r1, #0
 	add r5, r0, #0
 	bl memset
+	.ifdef CFRU
+	add r0, r5, #0
+	add r1, r6, #0
+	bl Cfru_DexListsInit
+	.endif
 	ldr r0, [r4]
 	str r0, [r5]
 	ldr r1, [r4, #8]
@@ -4692,6 +4706,9 @@ _021D98AC: .word 0x00001760
 ov16_021D98B0: ; 0x021D98B0
 	push {r4, lr}
 	add r4, r0, #0
+	.ifdef CFRU
+	bl Cfru_DexListsFree
+	.endif
 	ldr r0, _021D98D4 ; =0x00001754
 	ldr r0, [r4, r0]
 	bl String_Delete
@@ -5250,7 +5267,11 @@ _021D9C82:
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
+	.ifdef CFRU
+_021D9CA8: .word 905 * 2
+	.else
 _021D9CA8: .word 0x000003DA
+	.endif
 _021D9CAC: .word 0x00001738
 	thumb_func_end ov16_021D9A90
 
@@ -5410,6 +5431,12 @@ ov16_021D9D94: ; 0x021D9D94
 
 	thumb_func_start ov16_021D9D9C
 ov16_021D9D9C: ; 0x021D9D9C
+	.ifdef CFRU
+	ldr r3, _Cfru_DexFind
+	bx r3
+	.align 2, 0
+_Cfru_DexFind: .word Cfru_DexFind
+	.else
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
 	add r4, r1, #0
@@ -5429,6 +5456,7 @@ _021D9DBA:
 	add r0, r2, #0
 	pop {r3, r4, r5, pc}
 	.align 2, 0
+	.endif
 	thumb_func_end ov16_021D9D9C
 
 	thumb_func_start ov16_021D9DC0
@@ -5455,6 +5483,12 @@ _021D9DE2:
 
 	thumb_func_start ov16_021D9DE8
 ov16_021D9DE8: ; 0x021D9DE8
+	.ifdef CFRU
+	ldr r3, _Cfru_DexSelectedSpecies
+	bx r3
+	.align 2, 0
+_Cfru_DexSelectedSpecies: .word Cfru_DexSelectedSpecies
+	.else
 	ldr r1, _021D9DF4 ; =0x00000F6C
 	ldr r1, [r0, r1]
 	lsl r1, r1, #3
@@ -5463,10 +5497,17 @@ ov16_021D9DE8: ; 0x021D9DE8
 	bx lr
 	.align 2, 0
 _021D9DF4: .word 0x00000F6C
+	.endif
 	thumb_func_end ov16_021D9DE8
 
 	thumb_func_start ov16_021D9DF8
 ov16_021D9DF8: ; 0x021D9DF8
+	.ifdef CFRU
+	ldr r3, _Cfru_DexSelectedStatus
+	bx r3
+	.align 2, 0
+_Cfru_DexSelectedStatus: .word Cfru_DexSelectedStatus
+	.else
 	ldr r1, _021D9E04 ; =0x00000F6C
 	ldr r1, [r0, r1]
 	lsl r1, r1, #3
@@ -5475,10 +5516,17 @@ ov16_021D9DF8: ; 0x021D9DF8
 	bx lr
 	.align 2, 0
 _021D9E04: .word 0x00000F6C
+	.endif
 	thumb_func_end ov16_021D9DF8
 
 	thumb_func_start ov16_021D9E08
 ov16_021D9E08: ; 0x021D9E08
+	.ifdef CFRU
+	ldr r3, _Cfru_DexRow
+	bx r3
+	.align 2, 0
+_Cfru_DexRow: .word Cfru_DexRow
+	.else
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
 	add r4, r1, #0
@@ -5493,6 +5541,7 @@ _021D9E1E:
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 	.align 2, 0
+	.endif
 	thumb_func_end ov16_021D9E08
 
 	thumb_func_start ov16_021D9E24
@@ -5524,10 +5573,16 @@ ov16_021D9E3C: ; 0x021D9E3C
 	add r0, r5, #0
 	str r4, [r5, r1]
 	ldr r1, [r5, r1]
+	.ifdef CFRU
+	bl Cfru_DexDisplayIndex
+	add r1, r0, #0
+	add r0, r5, #0
+	.else
 	lsl r1, r1, #2
 	add r2, r5, r1
 	ldr r1, _021D9E6C ; =0x00000F74
 	ldr r1, [r2, r1]
+	.endif
 	bl ov16_021D9D28
 	mov r0, #1
 	pop {r3, r4, r5, pc}
@@ -5553,10 +5608,16 @@ ov16_021D9E70: ; 0x021D9E70
 	str r0, [r5, r1]
 	ldr r1, [r5, r1]
 	add r0, r5, #0
+	.ifdef CFRU
+	bl Cfru_DexDisplayIndex
+	add r1, r0, #0
+	add r0, r5, #0
+	.else
 	lsl r1, r1, #2
 	add r2, r5, r1
 	ldr r1, _021D9EA4 ; =0x00000F74
 	ldr r1, [r2, r1]
+	.endif
 	bl ov16_021D9D28
 	mov r0, #1
 	pop {r3, r4, r5, pc}
@@ -5606,6 +5667,12 @@ _021D9ED8: .word 0x0000172C
 
 	thumb_func_start ov16_021D9EDC
 ov16_021D9EDC: ; 0x021D9EDC
+	.ifdef CFRU
+	ldr r3, _Cfru_DexDisplayIndex
+	bx r3
+	.align 2, 0
+_Cfru_DexDisplayIndex: .word Cfru_DexDisplayIndex
+	.else
 	lsl r1, r1, #2
 	add r1, r0, r1
 	ldr r0, _021D9EE8 ; =0x00000F74
@@ -5613,6 +5680,7 @@ ov16_021D9EDC: ; 0x021D9EDC
 	bx lr
 	nop
 _021D9EE8: .word 0x00000F74
+	.endif
 	thumb_func_end ov16_021D9EDC
 
 	thumb_func_start ov16_021D9EEC
@@ -5862,6 +5930,11 @@ _021DA07C:
 
 	thumb_func_start ov16_021DA080
 ov16_021DA080: ; 0x021DA080
+	.ifdef CFRU
+	push {r4, lr}
+	bl Cfru_DexFillRows
+	pop {r4, pc}
+	.else
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
 	ldr r0, _021DA0D4 ; =0x00000F6C
@@ -5909,10 +5982,17 @@ _021DA0D2:
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _021DA0D4: .word 0x00000F6C
+	.endif
 	thumb_func_end ov16_021DA080
 
 	thumb_func_start ov16_021DA0D8
 ov16_021DA0D8: ; 0x021DA0D8
+	.ifdef CFRU
+	ldr r3, _Cfru_DexDisplayOrder
+	bx r3
+	.align 2, 0
+_Cfru_DexDisplayOrder: .word Cfru_DexDisplayOrder
+	.else
 	push {r3, r4, r5, r6, r7, lr}
 	add r6, r1, #0
 	mov r4, #0
@@ -5971,10 +6051,17 @@ _021DA13A:
 _021DA13C: .word 0x00001728
 _021DA140: .word 0x00000F6C
 _021DA144: .word 0x000001EE
+	.endif
 	thumb_func_end ov16_021DA0D8
 
 	thumb_func_start ov16_021DA148
 ov16_021DA148: ; 0x021DA148
+	.ifdef CFRU
+	ldr r3, _Cfru_DexFilteredOrder
+	bx r3
+	.align 2, 0
+_Cfru_DexFilteredOrder: .word Cfru_DexFilteredOrder
+	.else
 	push {r3, r4, r5, r6}
 	ldr r2, _021DA17C ; =0x00001728
 	mov r1, #0
@@ -6006,6 +6093,7 @@ _021DA178:
 	.align 2, 0
 _021DA17C: .word 0x00001728
 _021DA180: .word 0x00000F6C
+	.endif
 	thumb_func_end ov16_021DA148
 
 	thumb_func_start ov16_021DA184
@@ -6015,7 +6103,11 @@ ov16_021DA184: ; 0x021DA184
 	add r5, r1, #0
 	add r6, r0, #0
 	add r4, r2, #0
+	.ifdef CFRU
+	cmp r5, #0x30
+	.else
 	cmp r5, #0x2f
+	.endif
 	blt _021DA196
 	bl GF_AssertFail
 _021DA196:
@@ -6256,6 +6348,16 @@ ov16_021DA348: ; 0x021DA348
 	add r6, r2, #0
 	str r3, [sp, #0x10]
 	ldr r0, [sp, #0x34]
+	.ifdef CFRU
+	cmp r5, #18
+	bne _CfruDexStockTypeFilter
+	mov r1, #47 ; Fairy membership is zukan_data member 58.
+	add r2, sp, #0x14
+	bl ov16_021DA184
+	add r4, r0, #0
+	b _021DA45E
+_CfruDexStockTypeFilter:
+	.endif
 	cmp r5, #0x11
 	bhi _021DA45A
 	add r1, r5, r5
@@ -6577,6 +6679,12 @@ _021DA5B0:
 
 	thumb_func_start ov16_021DA5C4
 ov16_021DA5C4: ; 0x021DA5C4
+	.ifdef CFRU
+	ldr r3, _Cfru_DexTotals
+	bx r3
+	.align 2, 0
+_Cfru_DexTotals: .word Cfru_DexTotals
+	.else
 	push {r3, r4, r5, r6}
 	mov r3, #0
 	str r3, [r1]
@@ -6608,6 +6716,7 @@ _021DA5F4:
 	bx lr
 	.align 2, 0
 _021DA5F8: .word 0x00000F6C
+	.endif
 	thumb_func_end ov16_021DA5C4
 
 	thumb_func_start ov16_021DA5FC
@@ -9769,6 +9878,17 @@ ov16_021DBC48: ; 0x021DBC48
 	blt _021DBC6C
 	bl GF_AssertFail
 _021DBC6C:
+	.ifdef CFRU
+	bl Cfru_DexStatsMode
+	cmp r0, #0
+	beq _CfruDexFlavor
+	add r0, r5, #0
+	add r1, r6, #0
+	bl Cfru_DexBaseStats
+	add sp, #0x10
+	pop {r4, r5, r6, pc}
+_CfruDexFlavor:
+	.endif
 	add r0, r5, r4
 	str r0, [sp, #4]
 	.ifdef DIAMOND
@@ -9939,6 +10059,16 @@ _021DBD7C:
 _021DBD80:
 	ldr r5, _021DBDBC ; =0x0000116B
 _021DBD82:
+	.ifdef CFRU
+	; Later species are found through the Radar. Use the empty area entry.
+	mov r2, #251
+	lsl r2, r2, #1
+	cmp r1, r2
+	blo _CfruDexArea
+	mov r1, #1
+	mov r5, #4
+_CfruDexArea:
+	.endif
 	mov r2, #0
 	str r2, [sp]
 	add r0, sp, #8
@@ -11124,7 +11254,11 @@ _021DC614:
 	pop {r4, r5, r6, pc}
 	.align 2, 0
 _021DC618: .word 0x000005DD
+	.ifdef CFRU
+_021DC61C: .word 0xFFFF
+	.else
 _021DC61C: .word 0x000001EE
+	.endif
 	thumb_func_end ov16_021DC598
 
 	thumb_func_start ov16_021DC620
@@ -12107,7 +12241,11 @@ _021DCE24:
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
 	nop
+	.ifdef CFRU
+_021DCE40: .word 0xFFFF
+	.else
 _021DCE40: .word 0x000001EE
+	.endif
 	thumb_func_end ov16_021DCD68
 
 	thumb_func_start ov16_021DCE44
@@ -12164,7 +12302,11 @@ _021DCEB4:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
+	.ifdef CFRU
+_021DCEB8: .word 0xFFFF
+	.else
 _021DCEB8: .word 0x000001EE
+	.endif
 	thumb_func_end ov16_021DCE44
 
 	thumb_func_start ov16_021DCEBC
@@ -12475,7 +12617,11 @@ _021DD102:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
+	.ifdef CFRU
+_021DD10C: .word 0xFFFF
+	.else
 _021DD10C: .word 0x000001EE
+	.endif
 	thumb_func_end ov16_021DD060
 
 	thumb_func_start ov16_021DD110
@@ -12729,7 +12875,11 @@ _021DD2EC:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
+	.ifdef CFRU
+_021DD2F0: .word 0xFFFF
+	.else
 _021DD2F0: .word 0x000001EE
+	.endif
 	thumb_func_end ov16_021DD244
 
 	thumb_func_start ov16_021DD2F4
@@ -16046,7 +16196,11 @@ ov16_021DEBF8: ; 0x021DEBF8
 	add r5, r1, #0
 	add r6, r2, #0
 	ldr r4, [r0]
+	.ifdef CFRU
+	cmp r5, #0x13
+	.else
 	cmp r5, #0x12
+	.endif
 	blt _021DEC08
 	bl GF_AssertFail
 _021DEC08:
@@ -17530,6 +17684,13 @@ ov16_021DF6D8: ; 0x021DF6D8
 	mov r2, #0x58
 	lsr r3, r3, #0x10
 	bl FillWindowPixelRect
+	.ifdef CFRU
+	cmp r6, #18
+	bne _CfruDexStockTypeName
+	mov r4, #117
+	b _021DF774
+_CfruDexStockTypeName:
+	.endif
 	cmp r6, #0x11
 	bhi _021DF774
 	add r0, r6, r6
@@ -18875,7 +19036,11 @@ _021E00EA:
 	bl ov16_021E0558
 	pop {r3, pc}
 _021E00F6:
+	.ifdef CFRU
+	bl ov16_021E0558
+	.else
 	bl ov16_021E06F8
+	.endif
 	pop {r3, pc}
 _021E00FC:
 	bl ov16_021E08A0
@@ -19845,7 +20010,11 @@ _021E07BC:
 	add r1, r1, #1
 	str r0, [r2, #0x44]
 	add r2, r2, #4
+	.ifdef CFRU
+	cmp r1, #0xb
+	.else
 	cmp r1, #0xa
+	.endif
 	blt _021E07BC
 	ldr r0, [r5, #8]
 	bl sub_02022144
@@ -19895,6 +20064,17 @@ _021E081A:
 
 	thumb_func_start ov16_021E081C
 ov16_021E081C: ; 0x021E081C
+	.ifdef CFRU
+	cmp r1, #18
+	bne _CfruDexStockTypeHighlight
+	ldr r1, [r0, #0x64]
+	cmp r1, #2
+	beq _021E089C
+	mov r1, #1
+	str r1, [r0, #0x64]
+	bx lr
+_CfruDexStockTypeHighlight:
+	.endif
 	sub r1, #0xa
 	cmp r1, #7
 	bhi _021E089C
@@ -22278,7 +22458,11 @@ _021E18BA:
 	bl ov16_021E1110
 	pop {r3, pc}
 _021E18C4:
+	.ifdef CFRU
+	bl ov16_021E1110
+	.else
 	bl ov16_021E13E0
+	.endif
 	pop {r3, pc}
 _021E18CA:
 	bl ov16_021E1634
@@ -22337,7 +22521,11 @@ _021E191A:
 	bl ov16_021E0FDC
 	pop {r3, pc}
 _021E1924:
+	.ifdef CFRU
+	bl ov16_021E0FDC
+	.else
 	bl ov16_021E127C
+	.endif
 	pop {r3, pc}
 _021E192A:
 	bl ov16_021E1534
@@ -22889,7 +23077,11 @@ _021E1D4A:
 	bl ov16_021E1F2C
 	pop {r3, pc}
 _021E1D54:
+	.ifdef CFRU
+	bl ov16_021E1F2C
+	.else
 	bl ov16_021E1FC0
+	.endif
 	pop {r3, pc}
 _021E1D5A:
 	bl ov16_021E207C
@@ -23228,7 +23420,18 @@ _021E1F5E:
 	bl sub_0201FF84
 	ldr r1, [sp]
 	str r0, [r1, #0x58]
+	.ifdef CFRU
+	mov r2, #0x42
+	lsl r2, r2, #2
+	ldr r2, [r1, r2]
 	mov r1, #5
+	cmp r2, #0
+	beq _CfruDexSetPageArrow
+	mov r1, #4
+_CfruDexSetPageArrow:
+	.else
+	mov r1, #5
+	.endif
 	bl sub_02020130
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
@@ -24307,6 +24510,15 @@ _021E27C8:
 	mov r2, #2
 	bl ov16_021DB388
 	add r7, r0, #0
+	.ifdef CFRU
+	cmp r5, #8
+	bne _CfruDexStockTypeLabel
+	mov r4, #117
+	b _021E2818
+_CfruDexStockTypeLabel:
+	cmp r5, #9
+	beq _021E2816
+	.endif
 	cmp r5, #8
 	bhi _021E2818
 	add r0, r5, r5
@@ -24379,7 +24591,11 @@ _021E2818:
 	bl ov16_021DB3BC
 	add r5, r5, #1
 	add r6, r6, #4
+	.ifdef CFRU
+	cmp r5, #10
+	.else
 	cmp r5, #9
+	.endif
 	blt _021E27C8
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
@@ -24773,6 +24989,17 @@ ov16_021E2B08: ; 0x021E2B08
 	ldr r0, [r0]
 	add r6, r1, #0
 	mov r4, #0x64
+	.ifdef CFRU
+	cmp r0, #8
+	bne _CfruDexOtherTypeButton
+	mov r4, #18
+	b _021E2B66
+_CfruDexOtherTypeButton:
+	cmp r0, #9
+	beq _021E2B58 ; Clear a filter like the first page.
+	cmp r0, #10
+	beq _021E2B5C ; Previous page.
+	.endif
 	cmp r0, #9
 	bhi _021E2B66
 	add r0, r0, r0
@@ -25158,7 +25385,11 @@ ov16_021E2DBC: ; 0x021E2DBC
 	bl ov16_021E2E14
 	pop {r3, pc}
 _021E2DCC:
+	.ifdef CFRU
+	bl ov16_021E2E14
+	.else
 	bl ov16_021E2E44
+	.endif
 	pop {r3, pc}
 _021E2DD2:
 	bl ov16_021E2DD8
@@ -30492,6 +30723,13 @@ _021E5638: .word 0x00000FF9
 
 	thumb_func_start ov16_021E563C
 ov16_021E563C: ; 0x021E563C
+	.ifdef CFRU
+	cmp r0, #23
+	bne _CfruDexStockTypeIcon
+	mov r0, #18
+	bx lr
+_CfruDexStockTypeIcon:
+	.endif
 	cmp r0, #0x11
 	bhi _021E56B2
 	add r1, r0, r0
@@ -52847,6 +53085,12 @@ _021EFD6E:
 	orr r0, r2
 	str r0, [r5, r1]
 _021EFD84:
+    .ifdef CFRU
+    ldr r0, [sp, #4]
+    add r1, r5, #0
+    ldr r2, [sp, #8]
+    bl Cfru_AIScoreMoves
+    .endif
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -59216,6 +59460,18 @@ _021F2E44:
 	ldr r1, _021F2EE4 ; =0x000003E1
 	ldr r0, [sp, #0x20]
 	ldrb r0, [r0, r1]
+	.ifdef CFRU
+	; A power of one identifies a variable-power attack in the new move bank.
+	; Status moves with zero power are still excluded from damage ranking.
+	cmp r0, #1
+	bne _CfruAIOrdinaryPower
+	mov r0, ip
+	lsr r0, r0, #8
+	cmp r0, #3
+	bhs _021F2E6A
+	b _021F2EA0
+_CfruAIOrdinaryPower:
+	.endif
 	cmp r0, #1
 	bls _021F2EA0
 _021F2E6A:
@@ -59542,6 +59798,9 @@ _021F304C:
 	ldr r1, [sp, #0x38]
 	orr r1, r4
 	str r1, [sp, #0x24]
+	.ifdef CFRU
+	mov r4, #60 ; Hidden Power damage estimate
+	.else
 	mov r1, #2
 	ldr r4, [sp, #0x34]
 	and r3, r1
@@ -59571,11 +59830,14 @@ _021F304C:
 	mov r1, #0x3f
 	bl _s32_div_f
 	add r4, r0, #0
+	.endif
 	ldr r1, [sp, #0x24]
 	mov r0, #0xf
 	mul r0, r1
 	mov r1, #0x3f
+	.ifndef CFRU
 	add r4, #0x1e
+	.endif
 	bl _s32_div_f
 	add r7, r0, #1
 	cmp r7, #9
@@ -59742,6 +60004,18 @@ _021F320C:
 _021F3210:
 	mov r4, #0
 	add r7, r4, #0
+	.ifdef CFRU
+	ldr r0, _CfruAIFinalGambit
+	cmp r5, r0
+	bne _021F3214
+	ldr r0, [sp, #0x64]
+	mov r1, #0xc0
+	mul r0, r1
+	add r0, r6, r0
+	ldr r1, _CfruAIHp
+	ldr r0, [r0, r1]
+	str r0, [sp, #0x20]
+	.endif
 _021F3214:
 	ldr r0, [sp, #0x20]
 	cmp r0, #0
@@ -59834,6 +60108,10 @@ _021F32CC: .word ov16_021FF7C6
 _021F32D0: .word 0x0000213C
 _021F32D4: .word 0xFFFFF7FF
 _021F32D8: .word 0x00140808
+	.ifdef CFRU
+_CfruAIFinalGambit: .word 833 ; MOVE_FINAL_GAMBIT
+_CfruAIHp: .word 0x00002D8C
+	.endif
 	thumb_func_end ov16_021F2EE8
 
 	thumb_func_start ov16_021F32DC
@@ -61995,6 +62273,14 @@ ov16_021F438C: ; 0x021F438C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	add r6, r2, #0
+    .ifdef CFRU
+    str r0, [sp, #4]
+    str r1, [sp, #8]
+    bl Cfru_SwitchBlocked
+    cmp r0, #0
+    beq _021F4412
+    b _021F440C
+    .else
 	mov r2, #0xc0
 	add r3, r6, #0
 	mul r3, r2
@@ -62051,6 +62337,7 @@ ov16_021F438C: ; 0x021F438C
 	bl ov11_02243420
 	cmp r0, #8
 	bne _021F4412
+    .endif
 _021F440C:
 	add sp, #0x18
 	mov r0, #0
@@ -62154,6 +62441,19 @@ _021F44C2:
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _021F44DA:
+    .ifdef CFRU
+    ldr r0, [sp, #4]
+    ldr r1, [sp, #8]
+    add r2, r6, #0
+    mov r3, #1
+    bl Cfru_ChooseSwitch
+    cmp r0, #6
+    bhs .LstockVoluntarySwitch
+    add sp, #0x18
+    mov r0, #1
+    pop {r3, r4, r5, r6, r7, pc}
+.LstockVoluntarySwitch:
+    .endif
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #8]
 	add r2, r6, #0
@@ -62379,6 +62679,20 @@ _021F4694: .word 0x0000219C
 
 	thumb_func_start ov16_021F4698
 ov16_021F4698: ; 0x021F4698
+    .ifdef CFRU
+    push {r0, r1, r2, lr}
+    add r2, r1, #0
+    ldr r1, [r0, #0x30]
+    mov r3, #0
+    bl Cfru_ChooseSwitch
+    cmp r0, #6
+    bhs .LstockReplacement
+    add sp, #12
+    pop {pc}
+.LstockReplacement:
+    pop {r0-r3}
+    mov lr, r3
+    .endif
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x94
 	add r7, r0, #0

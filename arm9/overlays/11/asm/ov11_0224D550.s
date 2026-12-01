@@ -6663,6 +6663,9 @@ _02250AE0:
 	add r1, #0x34
 	ldrb r1, [r1]
 	add r2, sp, #0x34
+	.ifdef CFRU
+	ldrb r3, [r4, #9] ; actual battler, independent of the sprite cache index
+	.endif
 	bl ov11_0225A760
 	ldrb r0, [r4, #0xa]
 	add r0, r0, #1
@@ -10253,6 +10256,11 @@ _022527E6:
 	strb r0, [r4]
 	pop {r3, r4, r5, pc}
 _02252842:
+	.ifdef CFRU
+	ldr r0, [r4]
+	mov r1, #0
+	bl Cfru_RenderTerrain
+	.endif
 	ldr r0, [r4]
 	mov r1, #2
 	bl ov11_02231484
@@ -10262,7 +10270,12 @@ _02252842:
 	cmp r0, #0
 	beq _0225285A
 	ldr r0, [r4]
+	.ifdef CFRU
+	add r1, r4, #0
+	bl Cfru_HideAnimationBars
+	.else
 	bl ov11_02231410
+	.endif
 _0225285A:
 	add r0, r4, #0
 	add r0, #0x6c
@@ -10290,6 +10303,11 @@ _02252870:
 	strb r0, [r4]
 	pop {r3, r4, r5, pc}
 _02252890:
+	.ifdef CFRU
+	ldr r0, [r4]
+	mov r1, #1
+	bl Cfru_RenderTerrain
+	.endif
 	ldr r0, [r4]
 	mov r1, #0
 	bl ov11_02231484
@@ -10299,7 +10317,12 @@ _02252890:
 	cmp r0, #0
 	beq _022528A8
 	ldr r0, [r4]
+	.ifdef CFRU
+	add r1, r4, #0
+	bl Cfru_RestoreAnimationBars
+	.else
 	bl ov11_022313E0
+	.endif
 _022528A8:
 	add r0, r4, #0
 	add r0, #0x6c
@@ -10398,6 +10421,12 @@ _02252918:
 	strb r0, [r4]
 	pop {r3, r4, r5, pc}
 _02252974:
+	.ifdef CFRU
+	ldr r0, [r4]
+	add r1, r4, #0
+	bl Cfru_RestoreAnimationBars
+	add r1, r4, #0
+	.endif
 	add r2, r4, #0
 	add r1, #0x69
 	add r2, #0x68
@@ -13659,12 +13688,34 @@ ov11_02254308: ; 0x02254308
 	add r0, r7, #0
 	add r1, r6, #0
 	mov r2, #0x1b
+	.ifdef CFRU
+	cmp r5, #8
+	blo _CfruBaseThrow0
+	add r3, #255
+	add r3, #17
+	b _CfruThrowResource0
+_CfruBaseThrow0:
+	.endif
 	add r3, #0xc3
+	.ifdef CFRU
+_CfruThrowResource0:
+	.endif
 	bl sub_0200C00C
 	mov r0, #0x1b
 	str r0, [sp]
 	add r0, r5, #0
+	.ifdef CFRU
+	cmp r5, #8
+	blo _CfruBaseThrow1
+	add r0, #255
+	add r0, #19
+	b _CfruThrowResource1
+_CfruBaseThrow1:
+	.endif
 	add r0, #0x2f
+	.ifdef CFRU
+_CfruThrowResource1:
+	.endif
 	str r0, [sp, #4]
 	mov r0, #0
 	str r0, [sp, #8]
@@ -13688,12 +13739,32 @@ ov11_02254308: ; 0x02254308
 	add r0, r7, #0
 	add r1, r6, #0
 	mov r2, #0x1b
+	.ifdef CFRU
+	cmp r5, #8
+	blo _CfruBaseThrow2
+	mov r3, #0xcb
+	b _CfruThrowResource2
+_CfruBaseThrow2:
+	.endif
 	add r3, #0xcb
+	.ifdef CFRU
+_CfruThrowResource2:
+	.endif
 	bl sub_0200C124
 	mov r0, #1
 	str r0, [sp]
 	ldr r0, _022543F4 ; =0x00004E27
+	.ifdef CFRU
+	cmp r5, #8
+	blo _CfruBaseThrow3
+	mov r5, #0xd3
+	b _CfruThrowResource3
+_CfruBaseThrow3:
+	.endif
 	add r5, #0xd3
+	.ifdef CFRU
+_CfruThrowResource3:
+	.endif
 	add r0, r4, r0
 	str r0, [sp, #4]
 	add r0, r7, #0
@@ -13966,6 +14037,10 @@ ov11_022545B4: ; 0x022545B4
 	bne _022545F2
 	add r0, sp, #0
 	ldrh r6, [r0, #0x10]
+	.ifdef CFRU
+	bl Cfru_HideMoveHpBars
+	b _022545D6
+	.endif
 	mov r1, #9
 	add r0, r6, #0
 	bl GetWazaAttr

@@ -790,4 +790,23 @@ BOOL ScrCmd_Unk0240(struct ScriptContext *ctx);
 BOOL ScrCmd_Unk0241(struct ScriptContext *ctx);
 BOOL ScrCmd_Unk0242(struct ScriptContext *ctx);
 
+#ifdef CFRU
+unsigned Cfru_MarshCounter(u16 *counter, unsigned steps, unsigned operation, unsigned amount);
+BOOL ScrCmd_CfruBattleMusic(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruWildPreset(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruMarshCounter(struct ScriptContext *ctx);
+void Cfru_RememberRepel(u8 steps);
+BOOL ScrCmd_CfruFieldOptions(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruFusion(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruRaid(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruRaidResult(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruRegionalForm(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruBoxSelection(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruMoveItem(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruTotem(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruBattleShop(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruRadarTarget(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruReuseRepel(struct ScriptContext *ctx);
+#endif
+
 #endif // POKEDIAMOND_SCRCMD_H

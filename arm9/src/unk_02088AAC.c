@@ -104,9 +104,14 @@ u32 sub_02088BA8(struct UnkStruct_02088AAC *r0) {
     r0->ovly_param = NULL;
     r0->item = sub_0206E37C(bag_view);
 
+#ifdef CFRU
+    u32 result = sub_0206E384(bag_view);
     Heap_Free(bag_view);
-
+    switch (result) {
+#else
+    Heap_Free(bag_view);
     switch (sub_0206E384(bag_view)) {
+#endif
     case 1:
         return 2;
     case 5:
@@ -140,7 +145,11 @@ u32 sub_02088C3C(struct UnkStruct_02088AAC *r0) {
 
     u8 berry_count = 0;
     for (u8 berry_id = 0; berry_id < (u8)NUM_BERRIES; berry_id++) {
+#ifdef CFRU
+        u16 item_id = BerryToItemId(berry_id);
+#else
         u8 item_id = (u8)BerryToItemId(berry_id);
+#endif
         if (Bag_HasItem(bag, item_id, 1, r0->heapID) == TRUE) {
             sub_020851DC(r0->ovly_param, item_id, 0);
 

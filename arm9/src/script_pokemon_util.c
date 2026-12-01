@@ -2,6 +2,7 @@
 
 #include "global.h"
 
+#include "constants/abilities.h"
 #include "constants/items.h"
 #include "constants/script_pokemon_util.h"
 
@@ -30,7 +31,16 @@ BOOL GiveMon(enum HeapID heapID, struct SaveData *save, u16 species, u8 level, u
     struct Party *party = SaveArray_Party_Get(save);
     struct Pokemon *mon = AllocMonZeroed(heapID);
     ZeroMonData(mon);
-    CreateMon(mon, species, level, 32, 0, 0, OT_ID_PLAYER_ID, 0);
+#ifdef CFRU
+    struct Pokemon *lead = Party_GetCount(party) ? Party_GetMonByIndex(party, 0) : NULL;
+    if (lead && !GetMonData(lead, MON_DATA_IS_EGG, NULL)
+        && GetMonData(lead, MON_DATA_ABILITY, NULL) == ABILITY_SYNCHRONIZE) {
+        CreateMonWithNature(mon, species, level, 32, GetMonNature(lead));
+    } else
+#endif
+    {
+        CreateMon(mon, species, level, 32, 0, 0, OT_ID_PLAYER_ID, 0);
+    }
     sub_0206A014(mon, data, ITEM_POKE_BALL, mapSec, encounterType, heapID);
     ptr = item;
     SetMonData(mon, MON_DATA_HELD_ITEM, &ptr);

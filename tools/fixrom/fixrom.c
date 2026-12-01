@@ -116,11 +116,16 @@ int main(int argc, char ** argv)
     char game_code[4] = "NTRJ";
     int override_crc = 0;
     int override_code = 0;
+    int set_capacity = 0;
     FILE * rom = NULL;
 
     // Parse arguments
     for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--secure-crc") == 0)
+        if (strcmp(argv[i], "--device-capacity") == 0)
+        {
+            set_capacity = 1;
+        }
+        else if (strcmp(argv[i], "--secure-crc") == 0)
         {
             // Enforce zero or one
             if (override_crc)
@@ -190,6 +195,21 @@ int main(int argc, char ** argv)
     if (override_code)
     {
         SafeCopyToHeader(HEADER_CODE_OFFSET, game_code, sizeof(game_code));
+    }
+
+    if (set_capacity)
+    {
+        if (fseek(rom, 0, SEEK_END) != 0) fatal_error("cannot measure cartridge image");
+        long bytes = ftell(rom);
+        long size = 128 * 1024;
+        unsigned capacity = 0;
+        while (size < bytes && capacity < 14)
+        {
+            size *= 2;
+            ++capacity;
+        }
+        if (size != bytes) fatal_error("cartridge image size is not a supported power of two");
+        RomHeader[0x14] = (uint8_t)capacity;
     }
 
     // Recompute CRC of header not including the crc offset

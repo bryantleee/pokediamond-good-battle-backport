@@ -182,3 +182,52 @@ s64 GF_RTC_TimeDelta(s64 first, s64 last) {
         return last + (MAX_SECONDS - first);
     }
 }
+
+#ifdef CFRU
+#include "field_system.h"
+#include "map_header.h"
+
+typedef struct {
+    u32 time;
+    u16 active;
+    u16 lights[4];
+    s16 directions[4][3];
+    u16 materials[4];
+    u16 padding;
+} MapLightFrame;
+typedef struct {
+    u32 count;
+    MapLightFrame *frames;
+} MapLightList;
+
+extern void ov05_021DB5D4(MapLightList *list);
+void Cfru_SeasonalMapLighting(MapLightList *list, FieldSystem *field);
+typedef char CheckMapLightFrameSize[sizeof(MapLightFrame) == 0x30 ? 1 : -1];
+
+static u16 SeasonalColor(u16 color, int season) {
+    /* Scale the existing dawn/day/night lighting without changing its schedule. */
+    static const u8 channels[4][3] = {{30, 33, 30}, {34, 33, 29}, {35, 30, 26}, {29, 31, 36}};
+    u16 out = 0;
+    for (int i = 0; i < 3; ++i) {
+        u32 value = (((color >> (5 * i)) & 31) * channels[season][i] + 16) / 32;
+        out |= (u16)((value > 31 ? 31 : value) << (5 * i));
+    }
+    return out;
+}
+
+void Cfru_SeasonalMapLighting(MapLightList *list, FieldSystem *field) {
+    if (!MapHeader_IsOutdoor(field->location->mapId)) return;
+    RTCDate date;
+    GF_RTC_CopyDate(&date);
+    if (date.month < 1 || date.month > 12) return;
+    int season = ((int)date.month - 1) % 4;
+    for (u32 i = 0; i < list->count; ++i) {
+        MapLightFrame *frame = &list->frames[i];
+        for (int j = 0; j < 4; ++j) {
+            if (frame->active & (1 << j)) frame->lights[j] = SeasonalColor(frame->lights[j], season);
+            frame->materials[j] = SeasonalColor(frame->materials[j], season);
+        }
+    }
+    ov05_021DB5D4(list);
+}
+#endif

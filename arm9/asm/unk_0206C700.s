@@ -1132,7 +1132,12 @@ _0206D06E:
 	ldr r0, [r4, #0x28]
 	add r1, #0x68
 	add r2, sp, #0xc
+	.ifdef CFRU
+	mov r3, #1 ; offer level-zero moves after evolution
+	bl Cfru_LearnNextMove
+	.else
 	bl sub_02069818
+	.endif
 	cmp r0, #0x0
 	beq _0206D08E
 	ldr r1, _0206D1DC ; =0x0000FFFE

@@ -463,6 +463,14 @@ sub_02072844: ; 0x02072844
 	ble _020728D8
 _02072890:
 	ldrb r0, [r7, r4]
+	.ifdef CFRU
+	cmp r0, #31
+	bne _CfruOriginalPartyOption
+	add r0, r5, #0
+	bl Cfru_AddMoveItemChoice
+	b _020728CC
+_CfruOriginalPartyOption:
+	.endif
 	cmp r0, #0xf
 	blo _020728B4
 	bl sub_02073DA8

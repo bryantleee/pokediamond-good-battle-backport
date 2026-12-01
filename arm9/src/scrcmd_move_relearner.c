@@ -72,7 +72,9 @@ void sub_02045E74(struct ScriptContext *ctx, u8 a1, struct Pokemon *pokemon, u16
     sub_02038864(ctx->fieldSystem, moveRelearner);
 
     SetupNativeScript(ctx, sub_0203BC04);
+#ifndef CFRU
     Heap_Free(eligibleMoves);
+#endif
 }
 
 BOOL ScrCmd_Unk0220(struct ScriptContext *ctx) // 0220

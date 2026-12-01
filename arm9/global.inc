@@ -4792,6 +4792,151 @@
 .extern sub_02069698
 .extern sub_02069708
 .extern MonSetMoveInSlot
+.ifdef CFRU
+.extern Cfru_LearnNextMove
+.extern Cfru_PartyHasExpShare
+.extern Cfru_TryDisableMove
+.extern Cfru_MoveType
+.extern Cfru_ActiveMoveType
+.extern Cfru_AbilityImmunity
+.extern Cfru_SafetyGoggles
+.extern Cfru_HeldProperty
+.extern Cfru_DefensiveStat
+.extern Cfru_HeldItemAfterHit
+.extern Cfru_ContactAbility
+.extern Cfru_VestBlocks
+.extern Cfru_ParentalBond
+.extern Cfru_ReverseStat
+.extern Cfru_HitAbility
+.extern Cfru_MemoryType
+.extern Cfru_MenuMatchup
+.extern Cfru_SheerForce
+.extern Cfru_RawBattleAbility
+.extern Cfru_WriteScriptMonData
+.extern Cfru_TraceTarget
+.extern Cfru_TransformAbility
+.extern Cfru_FlingPower
+.extern Cfru_StormDrainScan
+.extern Cfru_StormDrainAbility
+.extern Cfru_PortalOffenses
+.extern Cfru_FlingSecondary
+.extern Cfru_QuickDraw
+.extern Cfru_MovePriority
+.extern Cfru_TryMagicBounce
+.extern Cfru_AbilityMessage
+.extern Cfru_EffectiveAbility
+.extern Cfru_ChangeMoveUserType
+.extern Cfru_QueueAbilityPopup
+.extern Cfru_BattleAbilityName
+.extern Cfru_PoisonTouch
+.extern Cfru_UpdateGas
+.extern Cfru_RunMugshot
+.extern Cfru_MugshotEffect
+.extern Cfru_MugshotPalette
+.extern Cfru_BypassesSubstitute
+.extern Cfru_BypassesBarrier
+.extern Cfru_AbilityScreens
+	.extern Cfru_QueueScriptAbility
+.extern Cfru_ReadSlideMessage
+.extern Cfru_UpdateAbilityPopup
+.extern Cfru_EndTurnAbility
+.extern Cfru_BerryEffectItem
+.extern Cfru_DamageNotice
+.extern Cfru_DamageScript
+.extern Cfru_SwitchTerrain
+.extern Cfru_ComparedMonField
+.extern Cfru_CheckHealthThreshold
+.extern Cfru_FirstFailedBall
+.extern Cfru_Merciless
+.extern Cfru_WonderSkin
+.extern Cfru_VictoryStar
+.extern Cfru_BattleWeight
+.extern Cfru_AbilityMovePower
+.extern Cfru_AbilityDamage
+.extern Cfru_DexListsInit
+.extern Cfru_DexListsFree
+.extern Cfru_DexFind
+.extern Cfru_DexSelectedSpecies
+.extern Cfru_DexSelectedStatus
+.extern Cfru_DexRow
+.extern Cfru_DexDisplayIndex
+.extern Cfru_DexFillRows
+.extern Cfru_DexDisplayOrder
+.extern Cfru_DexFilteredOrder
+.extern Cfru_DexTotals
+.extern Cfru_TrySturdy
+.extern Cfru_TryCursedBody
+.extern Cfru_OnSwitchOut
+.extern Cfru_RadarAbility
+.extern Cfru_InheritAbility
+.extern Cfru_MoveAnimationMember
+.extern Cfru_CamouflageExtra
+.extern Cfru_TerrainMoveRule
+.extern Cfru_HideMoveHpBars
+.extern Cfru_RenderTerrain
+.extern Cfru_FitMoveButton
+.extern Cfru_FormatMoveMessage
+.extern Cfru_HideAnimationBars
+.extern Cfru_RestoreAnimationBars
+.extern Cfru_FinishInstruct
+.extern Cfru_BansMetronome
+.extern Cfru_BansCalledMove
+.extern Cfru_UnusableMoveMask
+.extern Cfru_MoveThaws
+.extern Cfru_IsHealingMove
+.extern Cfru_BannedByGravity
+.extern Cfru_RandomMove
+.extern Cfru_MoveScriptCommand
+.extern Cfru_RecordStatIncrease
+.extern Cfru_AdaptiveCategory
+.extern Cfru_ShieldRule
+.extern Cfru_IsProtection
+.extern Cfru_RecordMoveResult
+.extern Cfru_RecordStatDrop
+.extern Cfru_IgnoreEvasion
+.extern Cfru_ActiveScreens
+.extern Cfru_HeldMatchup
+.extern Cfru_PreviewHeldMatchup
+.extern Cfru_WeatherCommand
+.extern Cfru_ScriptUmbrella
+.extern Cfru_SolarPenalty
+.extern Cfru_SunnyFlowerGift
+.extern Cfru_LocalWeather
+.extern Cfru_BindingLoss
+.extern Cfru_MoveMatchup
+.extern Cfru_WonderRoomDefense
+.extern Cfru_ApplyLaserFocus
+.extern Cfru_IgnoreTargetAbility
+.extern Cfru_MagicRoomActive
+.extern Cfru_BlocksSound
+.extern Cfru_MovePriority
+.extern Cfru_TerrainMovePower
+.extern Cfru_ResidualMoveScript
+.extern Cfru_SmackDownActive
+.extern Cfru_FirstDart
+.extern Cfru_SecondDart
+.extern Cfru_KnockOffPower
+.extern Cfru_ChooseSwitch
+.extern Cfru_AIScoreMoves
+.extern Cfru_RecordBerry
+.extern Cfru_IgnoreAccuracy
+.extern Cfru_CanHitAirborne
+.extern Cfru_PledgeSpeed
+.extern Cfru_Rainbow
+.extern Cfru_TargetRange
+.extern Cfru_AllowRedirect
+.extern Cfru_ExtraType
+.extern Cfru_UsesTypeRow
+.extern Cfru_MoveImmune
+.extern Cfru_SwitchBlocked
+.extern Cfru_CannotSwitch
+.extern Cfru_GrassyRecovery
+.extern Cfru_TickTerrain
+.extern Cfru_PsychicTerrainBlocks
+.extern Cfru_VariableMovePower
+.extern Cfru_AlternateDamageStats
+.extern gCfruBattleContextSize
+.endif
 .extern sub_02069818
 .extern sub_020698E0
 .extern sub_020698E8
@@ -9358,3 +9503,77 @@
 .extern wcschr
 .extern wcscpy
 .extern wmemchr
+
+
+	.ifdef CFRU
+	.equ PC_BOX_COUNT, 25
+	.else
+	.equ PC_BOX_COUNT, 18
+	.endif
+
+	.ifdef CFRU
+	.extern Cfru_WildShinyCharm
+	.extern Cfru_InheritIVs
+	.extern Cfru_OvalCharmScore
+	.extern Cfru_WildEncounterLevel
+	.extern Cfru_RememberRepel
+	.extern ScrCmd_CfruFacilityBattle
+	.extern ScrCmd_CfruFacilityResult
+	.extern ScrCmd_CfruFusion
+	.extern ScrCmd_CfruRaid
+	.extern ScrCmd_CfruBattleShop
+	.extern ScrCmd_CfruRadarTarget
+	.extern Cfru_RadarSearchSpecies
+	.extern ScrCmd_CfruReuseRepel
+	.endif
+.ifdef CFRU
+.extern Cfru_TryDevolve
+.extern Cfru_ShowDevolution
+.extern Cfru_LoadBattleMon
+.extern Cfru_MegaSelection
+.extern Cfru_CalcExecutionOrder
+.endif
+
+.ifdef CFRU
+.extern ScrCmd_CfruFieldOptions
+.extern Cfru_BattlePartnerTrainer
+.extern Cfru_UpdateTravelPartner
+.extern Cfru_AddMoveItemChoice
+.extern Cfru_ConfirmPartySwitch
+.extern Cfru_CancelPartySwitch
+.extern Cfru_NextSummaryMon
+.extern Cfru_OpenTools
+.extern Cfru_SeasonalMapLighting
+.extern Cfru_EverstoneParent
+.extern Cfru_EggPersonality
+.extern Cfru_InheritMovesAndBall
+.extern Cfru_PickUpItem
+.endif
+
+.ifdef CFRU
+.extern Cfru_DexBaseStats
+.extern Cfru_DexStatsMode
+.endif
+
+.ifdef CFRU
+.extern Cfru_GameCornerWallet
+.extern Cfru_GameCornerStart
+.extern Cfru_GameCornerSettle
+.endif
+
+.ifdef CFRU
+.extern Cfru_BallGraphic
+.extern Cfru_BallCatchRate
+.endif
+
+.ifdef CFRU
+.extern Cfru_RaidCatchBlocked
+.endif
+
+.ifdef CFRU
+.extern Cfru_SelectStorageCursor
+.endif
+
+.ifdef CFRU
+.extern Cfru_IsBoundFusion
+.endif

@@ -10,6 +10,9 @@
 
 #include "filesystem.h"
 #include "msgdata.h"
+#ifdef CFRU
+#include "itemtool.h"
+#endif
 
 NARC *OpenNutsDataNarc(enum HeapID heapID) {
     return NARC_New(NARC_ITEMTOOL_ITEMDATA_NUTS_DATA, heapID);
@@ -28,7 +31,11 @@ struct NutData *LoadNutDataSingle(s32 berry_idx, enum HeapID heapID) {
 }
 
 struct NutData *LoadNutDataSingleByItemId(s32 item_id, enum HeapID heapID) {
+#ifdef CFRU
+    return LoadNutDataSingle(ItemToBerryId((u16)item_id), heapID);
+#else
     return LoadNutDataSingle(item_id - FIRST_BERRY_IDX, heapID);
+#endif
 }
 
 u32 GetNutAttr(struct NutData *nut, u32 attr) {

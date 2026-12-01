@@ -7,8 +7,22 @@
 #include "heap.h"
 #include "itemtool.h"
 #include "move_data.h"
+#ifdef CFRU
+#include "cfru_gimmick.h"
+#include "cfru_regional.h"
+#endif
 #include "party.h"
 #include "pokemon.h"
+
+#ifdef CFRU
+static BOOL UseNectar(Pokemon *mon, u16 item, BOOL apply) {
+    int form = item - ITEM_RED_NECTAR;
+    if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_ORICORIO ||
+        GetMonData(mon, MON_DATA_FORM, NULL) == form) return FALSE;
+    if (apply) Cfru_SetPartyForm(mon, SPECIES_ORICORIO, form);
+    return TRUE;
+}
+#endif
 
 BOOL CanUseItemOnPokemon(struct Pokemon *pokemon, u16 itemId, s32 moveId, enum HeapID heapID) {
     s32 atkEv;
@@ -21,6 +35,13 @@ BOOL CanUseItemOnPokemon(struct Pokemon *pokemon, u16 itemId, s32 moveId, enum H
     struct ItemData *itemData;
     u32 status;
 
+#ifdef CFRU
+    if (itemId >= ITEM_RED_NECTAR && itemId <= ITEM_PURPLE_NECTAR)
+        return UseNectar(pokemon, itemId, FALSE);
+    if (itemId == ITEM_MAX_POWDER) return Cfru_UseMaxPowder(pokemon,FALSE);
+    if (itemId == ITEM_ABILITY_CAPSULE || itemId == ITEM_DREAM_MIST)
+        return Cfru_UseAbilityMedicine(pokemon, itemId, FALSE);
+#endif
     itemData = LoadItemDataOrGfx(itemId, ITEMDATA_DATA, heapID);
 
     if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_PARTY_USE) != 1) {
@@ -220,6 +241,13 @@ BOOL UseItemOnPokemon(struct Pokemon *pokemon, u16 itemId, s32 moveIdx, u16 loca
     BOOL hadEffect;
     BOOL effectFound;
 
+#ifdef CFRU
+    if (itemId >= ITEM_RED_NECTAR && itemId <= ITEM_PURPLE_NECTAR)
+        return UseNectar(pokemon, itemId, TRUE);
+    if (itemId == ITEM_MAX_POWDER) return Cfru_UseMaxPowder(pokemon,TRUE);
+    if (itemId == ITEM_ABILITY_CAPSULE || itemId == ITEM_DREAM_MIST)
+        return Cfru_UseAbilityMedicine(pokemon, itemId, TRUE);
+#endif
     struct ItemData *itemData = LoadItemDataOrGfx(itemId, ITEMDATA_DATA, heapID);
     if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_PARTY_USE) != 1) {
         Heap_Free(itemData);

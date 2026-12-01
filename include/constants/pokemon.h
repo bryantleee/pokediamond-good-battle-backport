@@ -4,9 +4,18 @@
 // Value and data limits
 #define MAX_LEVEL         100
 #define MAX_MON_MOVES     4
+#ifdef CFRU
+#define MAX_EV            252
+#else
 #define MAX_EV            100
+#endif
 #define MAX_EV_SUM        510
+#ifdef CFRU
+// 50 moves and an end marker. Each enhanced entry is already word-aligned.
+#define MAX_LEARNED_MOVES 51
+#else
 #define MAX_LEARNED_MOVES 22
+#endif
 
 // Pokemon types
 #define TYPE_NONE           255
@@ -28,7 +37,13 @@
 #define TYPE_ICE            15
 #define TYPE_DRAGON         16
 #define TYPE_DARK           17
+#ifdef CFRU
+// Diamond uses IDs 18 through 22 for Contest icons.
+#define TYPE_FAIRY          23
+#define NUMBER_OF_MON_TYPES 24
+#else
 #define NUMBER_OF_MON_TYPES 18
+#endif
 
 // Contest types
 #define COOL   0
@@ -111,7 +126,12 @@
 #define NUM_BATTLE_STATS NUM_STATS + 2 // includes Accuracy and Evasion
 
 // Shiny odds
-#define SHINY_ODDS 8 // Actual probability is SHINY_ODDS/65536
+#ifdef CFRU
+#define SHINY_XOR_BITS 4
+#else
+#define SHINY_XOR_BITS 3
+#endif
+#define SHINY_ODDS (1u << SHINY_XOR_BITS) // Actual probability is SHINY_ODDS/65536
 
 #define MON_DATA_PERSONALITY                0
 #define MON_DATA_IS_PARTY_DECRYPTED         1
@@ -478,6 +498,12 @@ typedef enum EvoMethod {
     EVO_CORONET,
     EVO_ETERNA,
     EVO_ROUTE217,
+#ifdef CFRU
+    EVO_LEVEL_DAY,
+    EVO_LEVEL_NIGHT,
+    EVO_TYPE_IN_PARTY,
+    EVO_RAINY_FOGGY_OW,
+#endif
 } EvoMethod;
 
 enum GrowthRate {

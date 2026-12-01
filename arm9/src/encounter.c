@@ -1,4 +1,15 @@
 #include "encounter.h"
+#ifdef CFRU
+#include "cfru_facility.h"
+#include "cfru_gimmick.h"
+#include "constants/moves.h"
+#include "itemtool.h"
+#include "math_util.h"
+#include "pokemon_storage_system.h"
+#include "player_avatar.h"
+#include "scrcmd.h"
+#include "script_pokemon_util.h"
+#endif
 
 #include "global.h"
 
@@ -83,6 +94,53 @@ static BOOL sub_02047220(TaskManager *taskManager);
 static void sub_020472F4(FieldSystem *fieldSystem, BattleSetup *setup);
 static void sub_020473CC(FieldSystem *fieldSystem, BattleSetup *setup);
 
+#ifdef CFRU
+static struct WildPreset {
+    u16 item, moves[MAX_MON_MOVES];
+    u8 flags;
+} sWildPreset[2];
+static unsigned sPendingWild;
+
+static u16 WildOperand(ScriptContext *ctx) {
+    u16 value = ScriptReadHalfword(ctx);
+    return value == 0xffff ? value : FieldSystem_VarGet(ctx->fieldSystem, value);
+}
+
+BOOL ScrCmd_CfruWildPreset(ScriptContext *ctx) {
+    unsigned slot = WildOperand(ctx);
+    struct WildPreset data;
+    data.item = WildOperand(ctx);
+    data.flags = (u8)WildOperand(ctx);
+    for (int i = 0; i < MAX_MON_MOVES; ++i) data.moves[i] = WildOperand(ctx);
+    if (slot < NELEMS(sWildPreset)) {
+        sWildPreset[slot] = data;
+        sPendingWild |= 1u << slot;
+    } else if (slot == 0xffff) sPendingWild = 0;
+    return FALSE;
+}
+
+static void ApplyWildPresets(BattleSetup *setup) {
+    if (!sPendingWild || (setup->flags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_TUTORIAL |
+            BATTLE_TYPE_PAL_PARK)) || !setup->party[BATTLER_ENEMY]) return;
+    Party *party = setup->party[BATTLER_ENEMY];
+    for (int slot = 0; slot < (int)NELEMS(sWildPreset) && slot < Party_GetCount(party); ++slot) {
+        if (!(sPendingWild & (1u << slot))) continue;
+        const struct WildPreset *data = &sWildPreset[slot];
+        Pokemon *mon = Party_GetMonByIndex(party, slot);
+        if (!data->item || GetItemIndexMapping(data->item, 0)) SetMonData(mon, MON_DATA_HELD_ITEM, &data->item);
+        if (data->flags & 1) Cfru_SetHiddenAbility(&mon->box);
+        if (data->flags & 2) mon->box.gigantamax = Cfru_GmaxForm(GetMonData(mon, MON_DATA_SPECIES, NULL),
+            GetMonData(mon, MON_DATA_FORM, NULL), FALSE) != NULL;
+        for (int i = 0; i < MAX_MON_MOVES; ++i) {
+            u16 move = data->moves[i];
+            if (move <= NUM_MOVES || (move >= CFRU_FIRST_MOVE && move <= CFRU_LAST_MOVE))
+                MonSetMoveInSlot(mon, move, (u8)i);
+        }
+    }
+    sPendingWild = 0;
+}
+#endif
+
 static BOOL Task_StartBattle(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     BattleSetup *battleSetup = TaskManager_GetEnvironment(taskManager);
@@ -90,6 +148,9 @@ static BOOL Task_StartBattle(TaskManager *taskManager) {
 
     switch (*state) {
     case 0:
+#ifdef CFRU
+        ApplyWildPresets(battleSetup);
+#endif
         sub_0203780C(fieldSystem, battleSetup);
         (*state)++;
         break;
@@ -157,8 +218,20 @@ static BOOL Task_StartEncounter(TaskManager *taskManager) { // todo: better name
         (*state)++;
         break;
     case 3:
+#ifdef CFRU
+        if (Cfru_FacilityMode() != FACILITY_NONE) {
+            Encounter_GetResult(encounter);
+            CallTask_RestoreOverworld(taskManager);
+            ++*state;
+            break;
+        }
+#endif
         sub_020465E4(encounter->setup, fieldSystem);
-        if (encounter->setup->flags == BATTLE_TYPE_NONE || encounter->setup->flags == BATTLE_TYPE_8 || encounter->setup->flags == (BATTLE_TYPE_DOUBLES | BATTLE_TYPE_MULTI | BATTLE_TYPE_6)) {
+        if (encounter->setup->flags == BATTLE_TYPE_NONE ||
+#ifdef CFRU
+            encounter->setup->flags == BATTLE_TYPE_DOUBLES ||
+#endif
+            encounter->setup->flags == BATTLE_TYPE_8 || encounter->setup->flags == (BATTLE_TYPE_DOUBLES | BATTLE_TYPE_MULTI | BATTLE_TYPE_6)) {
             sub_02061080(fieldSystem, encounter->setup->unk134, encounter->setup->winFlag);
         }
 
@@ -167,7 +240,12 @@ static BOOL Task_StartEncounter(TaskManager *taskManager) { // todo: better name
             return TRUE;
         }
 
-        if (Save_VarsFlags_CheckHaveFollower(Save_VarsFlags_Get(fieldSystem->saveData))) {
+        if (Save_VarsFlags_CheckHaveFollower(Save_VarsFlags_Get(fieldSystem->saveData))
+#ifdef CFRU
+            || ((encounter->setup->flags & BATTLE_TYPE_MULTI) && Cfru_TravelPartner() &&
+                encounter->setup->trainerId[BATTLER_PLAYER2] != 0)
+#endif
+        ) {
             HealParty(SaveArray_Party_Get(fieldSystem->saveData));
         }
 
@@ -331,6 +409,50 @@ static void WildEncounter_Delete(WildEncounter *encounter) {
     Heap_Free(encounter);
 }
 
+#ifdef CFRU
+struct LandEncounters {
+    u32 rate;
+    struct { u32 level, species; } slots[12];
+};
+extern const struct LandEncounters *sub_02034CE0(FieldSystem *fieldSystem);
+extern u8 GetMetatileBehavior(FieldSystem *fieldSystem, s32 x, s32 z);
+extern BOOL sub_02054AFC(u8 tile);
+extern BOOL sub_0205481C(u8 tile);
+
+static void TryWildDouble(FieldSystem *field, BattleSetup *setup) {
+    if (!Cfru_WildDoublesEnabled() || setup->flags != BATTLE_TYPE_NONE ||
+        Party_GetCount(setup->party[BATTLER_ENEMY]) != 1 || sub_0205E128(field->unk90) ||
+        !HasEnoughAlivePokemonForDoubleBattle(setup->party[0])) return;
+    u8 tile = GetMetatileBehavior(field, PlayerAvatar_GetXCoord(field->playerAvatar),
+                                  PlayerAvatar_GetZCoord(field->playerAvatar));
+    if (!sub_02054AFC(tile) || sub_0205481C(tile)) return;
+    const struct LandEncounters *land = sub_02034CE0(field);
+    if (!land->rate || LCRandom() % 100 >= 30) return;
+
+    /* The twelve Diamond walking slots have weights 20/20/10/10/10/10/5/5/4/4/1/1. */
+    static const u8 cumulative[] = {20,40,50,60,70,80,85,90,94,98,99,100};
+    int roll = LCRandom() % 100;
+    unsigned int slot = 0;
+    while (roll >= cumulative[slot]) ++slot;
+    u32 species = land->slots[slot].species;
+    if (!species || species > NATIONAL_DEX_COUNT) return;
+    u8 level = (u8)Cfru_WildEncounterLevel((int)land->slots[slot].level);
+    ov06_0223CD7C(field, (u16)species, level, setup);
+    if (Party_GetCount(setup->party[BATTLER_ENEMY]) == 2) setup->flags |= BATTLE_TYPE_DOUBLES;
+}
+
+void Cfru_StartWildPair(TaskManager *task, u16 boss, u8 bossLevel, u16 ally, u8 allyLevel, u32 *winFlag) {
+    FieldSystem *field = TaskManager_GetFieldSystem(task);
+    sub_0205DD40(field->unk90);
+    BattleSetup *setup = BattleSetup_New(HEAP_ID_FIELD, BATTLE_TYPE_DOUBLES);
+    BattleSetup_InitFromFieldSystem(setup, field);
+    ov06_0223CD7C(field, boss, bossLevel, setup);
+    ov06_0223CD7C(field, ally, allyLevel, setup);
+    GameStats_Inc(Save_GameStats_Get(field->saveData), GAME_STAT_UNK7);
+    CallTask_StartEncounter(task, setup, sub_020475A0(setup), sub_020475B0(setup), winFlag);
+}
+#endif
+
 void sub_020469B8(FieldSystem *fieldSystem, BattleSetup *setup) {
     SaveVarsFlags *flags = Save_VarsFlags_Get(fieldSystem->saveData);
 
@@ -338,6 +460,9 @@ void sub_020469B8(FieldSystem *fieldSystem, BattleSetup *setup) {
         Encounter *encounter = Encounter_New(setup, sub_020475A0(setup), sub_020475B0(setup), NULL);
         FieldSystem_CreateTask(fieldSystem, Task_SafariEncounter, encounter);
     } else {
+#ifdef CFRU
+        TryWildDouble(fieldSystem, setup);
+#endif
         WildEncounter *encounter = WildEncounter_New(setup, sub_020475A0(setup), sub_020475B0(setup), NULL);
         FieldSystem_CreateTask(fieldSystem, Task_WildEncounter, encounter);
     }
@@ -350,6 +475,9 @@ void sub_02046A20(FieldSystem *fieldSystem, TaskManager *taskManager, BattleSetu
         Encounter *encounter = Encounter_New(setup, sub_020475A0(setup), sub_020475B0(setup), NULL);
         TaskManager_Jump(taskManager, Task_SafariEncounter, encounter);
     } else {
+#ifdef CFRU
+        TryWildDouble(fieldSystem, setup);
+#endif
         WildEncounter *encounter = WildEncounter_New(setup, sub_020475A0(setup), sub_020475B0(setup), NULL);
         TaskManager_Jump(taskManager, Task_WildEncounter, encounter);
     }
@@ -385,7 +513,12 @@ static BOOL Task_WildEncounter(TaskManager *taskManager) {
             return FALSE;
         }
 
-        if (Save_VarsFlags_CheckHaveFollower(Save_VarsFlags_Get(fieldSystem->saveData))) {
+        if (Save_VarsFlags_CheckHaveFollower(Save_VarsFlags_Get(fieldSystem->saveData))
+#ifdef CFRU
+            || ((encounter->setup->flags & BATTLE_TYPE_MULTI) && Cfru_TravelPartner() &&
+                encounter->setup->trainerId[BATTLER_PLAYER2] != 0)
+#endif
+        ) {
             HealParty(SaveArray_Party_Get(fieldSystem->saveData));
         }
 
@@ -519,6 +652,9 @@ void SetupAndStartWildBattle(TaskManager *taskManager, u16 species, u8 level, u3
     setup = BattleSetup_New(HEAP_ID_FIELD, BATTLE_TYPE_NONE);
     BattleSetup_InitFromFieldSystem(setup, fieldSystem);
     ov06_0223CD7C(fieldSystem, species, level, setup);
+#ifdef CFRU
+    if (Party_GetCount(setup->party[1])) Cfru_ConfigureRaidPokemon(Party_GetMonByIndex(setup->party[1], 0));
+#endif
 
     if (canFlee) {
         setup->unk18C |= 8;
@@ -660,6 +796,9 @@ void SetupAndStartTrainerBattle(TaskManager *taskManager, u32 opponentTrainer1, 
     } else {
         battleType = BATTLE_TYPE_TRAINER;
     }
+#ifdef CFRU
+    if (Cfru_FacilityMode() != FACILITY_NONE) battleType |= BATTLE_TYPE_TOWER;
+#endif
     sub_0205DD40(fieldSystem->unk90);
 
     setup = BattleSetup_New(HEAP_ID_FIELD, battleType);
@@ -670,6 +809,9 @@ void SetupAndStartTrainerBattle(TaskManager *taskManager, u32 opponentTrainer1, 
     setup->trainerId[BATTLER_PLAYER2] = followerTrainerNum;
 
     EnemyTrainerSet_Init(setup, fieldSystem->saveData, heapID);
+#ifdef CFRU
+    if (Cfru_FacilityMode() != FACILITY_NONE) Cfru_PrepareFacilityTeams(setup);
+#endif
 
     GameStats_Inc(Save_GameStats_Get(fieldSystem->saveData), GAME_STAT_UNK8);
 
@@ -748,6 +890,22 @@ void sub_020472B0(FieldSystem *fieldSystem, Party *party, s32 battleType) {
     FieldSystem_CreateTask(fieldSystem, sub_02047220, encounter);
 }
 
+#ifdef CFRU
+/* In a regular wild double, both enemies live in party 1. The capture
+ * command can only select the survivor after its partner has fainted. */
+static Pokemon *CaughtOpponent(BattleSetup *setup, unsigned int defaultParty) {
+    if (setup->flags == BATTLE_TYPE_DOUBLES) {
+        Party *opponents = setup->party[BATTLER_ENEMY];
+        for (int i = 0; i < Party_GetCount(opponents); ++i) {
+            Pokemon *mon = Party_GetMonByIndex(opponents, i);
+            if (GetMonData(mon, MON_DATA_HP, NULL)) return mon;
+        }
+        defaultParty = BATTLER_ENEMY;
+    }
+    return Party_GetMonByIndex(setup->party[defaultParty], 0);
+}
+#endif
+
 static void sub_020472F4(FieldSystem *fieldSystem, BattleSetup *setup) {
     Pokemon *mon;
     u32 battleType = setup->flags;
@@ -757,11 +915,19 @@ static void sub_020472F4(FieldSystem *fieldSystem, BattleSetup *setup) {
         return;
     }
 
-    if (battleType == BATTLE_TYPE_NONE || battleType == BATTLE_TYPE_8 || battleType == (BATTLE_TYPE_DOUBLES | BATTLE_TYPE_MULTI | BATTLE_TYPE_6)) {
+    if (battleType == BATTLE_TYPE_NONE ||
+#ifdef CFRU
+        battleType == BATTLE_TYPE_DOUBLES ||
+#endif
+        battleType == BATTLE_TYPE_8 || battleType == (BATTLE_TYPE_DOUBLES | BATTLE_TYPE_MULTI | BATTLE_TYPE_6)) {
         if (winFlag == BATTLE_OUTCOME_WIN) {
             GameStats_AddSpecial(Save_GameStats_Get(fieldSystem->saveData), GAME_STAT_UNK8);
         } else if (winFlag == BATTLE_OUTCOME_MON_CAUGHT) {
+#ifdef CFRU
+            mon = CaughtOpponent(setup, BATTLER_ENEMY);
+#else
             mon = Party_GetMonByIndex(setup->party[BATTLER_ENEMY], 0);
+#endif
             if (Pokedex_ConvertToCurrentDexNo(FALSE, GetMonData(mon, MON_DATA_SPECIES, NULL)) != 0) {
                 GameStats_AddSpecial(Save_GameStats_Get(fieldSystem->saveData), GAME_STAT_UNK9);
             } else {
@@ -790,7 +956,11 @@ static void sub_020473CC(FieldSystem *fieldSystem, BattleSetup *setup) {
     if (battleType & BATTLE_TYPE_LINK || battleType & BATTLE_TYPE_TOWER || battleType & BATTLE_TYPE_PAL_PARK) {
         return;
     }
-    if (battleType == BATTLE_TYPE_NONE || battleType == BATTLE_TYPE_8 || battleType == (BATTLE_TYPE_DOUBLES | BATTLE_TYPE_MULTI | BATTLE_TYPE_6) || battleType == BATTLE_TYPE_SAFARI) {
+    if (battleType == BATTLE_TYPE_NONE ||
+#ifdef CFRU
+        battleType == BATTLE_TYPE_DOUBLES ||
+#endif
+        battleType == BATTLE_TYPE_8 || battleType == (BATTLE_TYPE_DOUBLES | BATTLE_TYPE_MULTI | BATTLE_TYPE_6) || battleType == BATTLE_TYPE_SAFARI) {
         if (winFlag == BATTLE_OUTCOME_WIN) {
             fieldSystem->unk76++;
             if (fieldSystem->unk76 < 5) {
@@ -799,7 +969,11 @@ static void sub_020473CC(FieldSystem *fieldSystem, BattleSetup *setup) {
             mon = Party_GetMonByIndex(setup->party[BATTLER_ENEMY], 0);
             sub_02028AD4(fieldSystem->unk98, sub_0202920C(Save_PlayerData_GetIGTAddr(fieldSystem->saveData), GetMonData(mon, MON_DATA_SPECIES, NULL), GetMonData(mon, MON_DATA_GENDER, NULL), setup->unk160, HEAP_ID_FIELD), 2);
         } else if (winFlag == BATTLE_OUTCOME_MON_CAUGHT) {
+#ifdef CFRU
+            mon = CaughtOpponent(setup, setup->unk170);
+#else
             mon = Party_GetMonByIndex(setup->party[setup->unk170], 0);
+#endif
             sub_02028AD4(fieldSystem->unk98, sub_0202918C(Save_PlayerData_GetIGTAddr(fieldSystem->saveData), GetMonData(mon, MON_DATA_SPECIES, NULL), GetMonData(mon, MON_DATA_GENDER, NULL), setup->unk160, HEAP_ID_FIELD), 2);
         }
     } else if ((battleType & BATTLE_TYPE_TRAINER) || (battleType & BATTLE_TYPE_INGAME_PARTNER)) {

@@ -18,6 +18,9 @@ typedef struct Bag {
     u32 registeredItem;
 } Bag;
 
+#ifdef CFRU
+void Cfru_MigrateMachinePocket(Bag *bag);
+#endif
 u32 Save_Bag_sizeof(void);
 Bag *Save_Bag_New(enum HeapID heapID);
 void Save_Bag_Init(Bag *bag);

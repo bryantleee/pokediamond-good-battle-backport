@@ -586,6 +586,11 @@ _0221228E:
 	str r0, [sp]
 _02212296:
 	ldr r0, [sp]
+	.ifdef CFRU
+	bl Cfru_MoveAnimationMember
+	str r0, [sp]
+	b _022122A6
+	.endif
 	cmp r0, #0
 	beq _022122A2
 	ldr r1, _02212370 ; =0x000001D3
@@ -50082,6 +50087,15 @@ ov08_0222A9E4: ; 0x0222A9E4
 	.word ov08_0222A8C0, ov08_0222A8A0, ov08_0222A880, ov08_0222A860
 	.word ov08_0222A840, ov08_0222A820, ov08_0222A800, ov08_0222A7E0
 	.word ov08_0222A7C0, ov08_0222A7A0
+
+	.ifdef CFRU
+	; Contest types occupy slots 18-22 in the shared icon numbering.
+	.word ov08_0222A780, ov08_0222A780, ov08_0222A780, ov08_0222A780, ov08_0222A780
+	.word Cfru_FairyButtonPalette
+Cfru_FairyButtonPalette:
+	.short 0x75CD, 0x7FFF, 0x73DF, 0x6F5F, 0x62DD, 0x567A, 0x49F5, 0x3590
+	.short 0x292B, 0x775F, 0x2108, 0x0000, 0x318C, 0x56B5, 0x53BB, 0x390A
+	.endif
 
 	.global ov08_0222AA2C
 ov08_0222AA2C: ; 0x0222AA2C

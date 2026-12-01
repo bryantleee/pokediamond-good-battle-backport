@@ -1,4 +1,7 @@
 #include "pokedex.h"
+#ifdef CFRU
+#include "pokemon_storage_system.h"
+#endif
 
 #include "global.h"
 
@@ -261,6 +264,11 @@ void Pokedex_SetMeisterFlagBySpeciesAndLanguage(struct Pokedex *pokedex, u32 spe
 }
 
 s32 sub_020242C8(struct Pokedex *pokedex, u16 species, s32 r4) {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        return r4 == 0 ? (GetMonBaseStat(species, BASE_GENDER_RATIO) == MON_RATIO_UNKNOWN ? 2 : 0) : -1;
+    }
+#endif
     u8 r0;
     u8 r1;
     if (GetMonBaseStat(species, BASE_GENDER_RATIO) == MON_RATIO_UNKNOWN) {
@@ -336,6 +344,11 @@ u16 Pokedex_CountNationalDexOwned(struct Pokedex *pokedex) {
             count++;
         }
     }
+#ifdef CFRU
+    for (i = SPECIES_VICTINI; i <= CFRU_LAST_BASE_SPECIES; i++) {
+        count += Cfru_DexFlag((u16)i, TRUE, FALSE);
+    }
+#endif
     return (u16)count;
 }
 
@@ -348,6 +361,11 @@ u16 Pokedex_CountNationalDexSeen(struct Pokedex *pokedex) {
             count++;
         }
     }
+#ifdef CFRU
+    for (i = SPECIES_VICTINI; i <= CFRU_LAST_BASE_SPECIES; i++) {
+        count += Cfru_DexFlag((u16)i, FALSE, FALSE);
+    }
+#endif
     return (u16)count;
 }
 
@@ -423,6 +441,11 @@ static inline BOOL DexSpeciesIsInvalid(u16 species) {
 
 BOOL Pokedex_CheckMonCaughtFlag(struct Pokedex *pokedex, u16 species) {
     GF_ASSERT(pokedex->magic == 0xBEEFCAFE);
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        return Cfru_DexFlag(species, TRUE, FALSE);
+    }
+#endif
     if (DexSpeciesIsInvalid(species)) {
         return FALSE;
     }
@@ -434,6 +457,11 @@ BOOL Pokedex_CheckMonCaughtFlag(struct Pokedex *pokedex, u16 species) {
 
 BOOL Pokedex_CheckMonSeenFlag(struct Pokedex *pokedex, u16 species) {
     GF_ASSERT(pokedex->magic == 0xBEEFCAFE);
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        return Cfru_DexFlag(species, FALSE, FALSE);
+    }
+#endif
     if (DexSpeciesIsInvalid(species)) {
         return FALSE;
     }
@@ -452,6 +480,11 @@ u32 Pokedex_GetSeenSpindaPersonality(struct Pokedex *pokedex, u32 a1) {
 }
 
 s32 sub_02024674(struct Pokedex *pokedex, u16 species, s32 r6) {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        return r6 == 0 ? (GetMonBaseStat(species, BASE_GENDER_RATIO) == MON_RATIO_UNKNOWN ? 2 : 0) : -1;
+    }
+#endif
     GF_ASSERT(pokedex->magic == 0xBEEFCAFE);
     if (DexSpeciesIsInvalid(species)) {
         return -1;
@@ -576,6 +609,12 @@ void Pokedex_SetMonSeenFlag(struct Pokedex *pokedex, struct Pokemon *pokemon) {
     u32 personality = GetMonData(pokemon, MON_DATA_PERSONALITY, NULL);
     u32 gender = GetMonGender(pokemon);
     GF_ASSERT(pokedex->magic == 0xBEEFCAFE);
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        Cfru_DexFlag(species, FALSE, TRUE);
+        return;
+    }
+#endif
     if (DexSpeciesIsInvalid(species)) {
         return;
     }
@@ -605,6 +644,13 @@ void Pokedex_SetMonCaughtFlag(struct Pokedex *pokedex, struct Pokemon *pokemon) 
     personality = GetMonData(pokemon, MON_DATA_PERSONALITY, NULL);
     gender = GetMonGender(pokemon);
     GF_ASSERT(pokedex->magic == 0xBEEFCAFE);
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        Cfru_DexFlag(species, FALSE, TRUE);
+        Cfru_DexFlag(species, TRUE, TRUE);
+        return;
+    }
+#endif
     if (DexSpeciesIsInvalid(species)) {
         return;
     }
@@ -713,3 +759,39 @@ s32 Pokedex_GetSeenMonForm(struct Pokedex *pokedex, s32 species, u32 form) {
     }
     return 0;
 }
+
+#ifdef CFRU
+#include "constants/charcode.h"
+#include "string16.h"
+
+String *Cfru_DexBaseStats(u16 species, enum HeapID heap);
+String *Cfru_DexBaseStats(u16 species, enum HeapID heap) {
+    static const u16 labels[][5] = {
+        {CHAR_H, CHAR_P, EOS}, {CHAR_A, CHAR_t, CHAR_k, EOS},
+        {CHAR_D, CHAR_e, CHAR_f, EOS}, {CHAR_S, CHAR_p, CHAR_d, EOS},
+        {CHAR_S, CHAR_p, CHAR_A, EOS}, {CHAR_S, CHAR_p, CHAR_D, EOS}
+    };
+    /* Pair HP/Atk, Def/SpA, SpD/Speed within the entry's three text rows. */
+    static const u8 order[] = {0, 1, 2, 4, 5, 3};
+    String *text = String_New(80, heap);
+    if (!text) return NULL;
+    struct BaseStats *stats = AllocAndLoadMonPersonal(species, heap);
+    u8 values[] = {stats->hp, stats->atk, stats->def, stats->speed, stats->spatk, stats->spdef};
+    for (int i = 0; i < 6; ++i) {
+        int id = order[i];
+        for (int j = 0; labels[id][j] != EOS; ++j) StrAddChar(text, labels[id][j]);
+        StrAddChar(text, CHAR_SPACE);
+        int value = values[id];
+        if (value >= 100) StrAddChar(text, (u16)(CHAR_0 + value / 100));
+        if (value >= 10) StrAddChar(text, (u16)(CHAR_0 + (value / 10) % 10));
+        StrAddChar(text, (u16)(CHAR_0 + value % 10));
+        if (i % 2 == 0) {
+            StrAddChar(text, CHAR_SPACE);
+            StrAddChar(text, CHAR_SPACE);
+            StrAddChar(text, CHAR_SPACE);
+        } else if (i != 5) StrAddChar(text, CHAR_LF);
+    }
+    Heap_Free(stats);
+    return text;
+}
+#endif

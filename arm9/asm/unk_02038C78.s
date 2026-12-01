@@ -1,5 +1,16 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern ScrCmd_CfruRaidResult
+	.extern ScrCmd_CfruTotem
+	.extern ScrCmd_CfruMoveItem
+	.extern ScrCmd_CfruBoxSelection
+	.extern ScrCmd_CfruRegionalForm
+	.extern ScrCmd_CfruMugshot
+	.extern ScrCmd_CfruMarshCounter
+	.extern ScrCmd_CfruBattleMusic
+	.extern ScrCmd_CfruWildPreset
+	.endif
 
 	.section .rodata
 
@@ -123,7 +134,11 @@ UNK_020F2DB4: ; 0x020F2DB4
 
 	.global sNumScriptCmds
 sNumScriptCmds: ; 0x020F34DC
+	.ifdef CFRU
+	.word (gScriptCmdTableEnd - gScriptCmdTable) / 4
+	.else
 	.word 721 ; NELEMS(gScriptCmdTable)
+	.endif
 
 	.global UNK_020F34E0
 UNK_020F34E0: ; 0x020F34E0
@@ -870,6 +885,26 @@ gScriptCmdTable: ; 0x020F355C
 	.word ScrCmd_CapitalizeFirstChar
 	.word ScrCmd_Unk02CF
 	.word ScrCmd_Unk02D0
+	.ifdef CFRU
+	.word ScrCmd_CfruReuseRepel
+	.word ScrCmd_CfruBattleShop
+	.word ScrCmd_CfruRadarTarget
+	.word ScrCmd_CfruRaid
+	.word ScrCmd_CfruFacilityBattle
+	.word ScrCmd_CfruFacilityResult
+	.word ScrCmd_CfruFusion
+	.word ScrCmd_CfruFieldOptions
+	.word ScrCmd_CfruRaidResult
+	.word ScrCmd_CfruTotem
+	.word ScrCmd_CfruMoveItem
+	.word ScrCmd_CfruBoxSelection
+	.word ScrCmd_CfruRegionalForm
+	.word ScrCmd_CfruMugshot
+	.word ScrCmd_CfruMarshCounter
+	.word ScrCmd_CfruBattleMusic
+	.word ScrCmd_CfruWildPreset
+gScriptCmdTableEnd:
+	.endif
 
 	.text
 
@@ -998,8 +1033,13 @@ _02038D68:
 	str r0, [r4, #0x38]
 	mov r0, #0x1
 	strb r0, [r4, #0x9]
+	.ifdef CFRU
+	mov r0, #12
+	mov r1, #128
+	.else
 	mov r0, #0x8
 	mov r1, #0x40
+	.endif
 	mov r2, #0xb
 	bl MessageFormat_New_Custom
 	str r0, [r4, #0x40]

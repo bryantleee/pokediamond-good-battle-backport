@@ -1,5 +1,8 @@
 	.include "asm/macros.inc"
 	.include "global.inc"
+	.ifdef CFRU
+	.extern Cfru_PresentedMon
+	.endif
 	.section .text
 	.balign 4, 0
 
@@ -3251,6 +3254,15 @@ ov11_02231684: ; 0x02231684
 	add r7, r3, #0
 	bl ov11_0222FF6C
 	add r6, r0, #0
+	.ifdef CFRU
+	cmp r7, #192
+	blo _CfruRetailTrainerMessage
+	add r0, r7, #0
+	ldr r1, [r5, #0x18]
+	bl Cfru_ReadSlideMessage
+	b _CfruPrintTrainerMessage
+_CfruRetailTrainerMessage:
+	.endif
 	ldr r1, [r5, #0x2c]
 	mov r0, #0x80
 	tst r0, r1
@@ -3341,6 +3353,9 @@ _0223174C:
 	add r1, r7, #0
 	mov r3, #5
 	bl GetTrainerMessageByIdPair
+	.ifdef CFRU
+_CfruPrintTrainerMessage:
+	.endif
 	add r0, r6, #0
 	mov r1, #0xff
 	bl FillWindowPixelBuffer
@@ -4477,7 +4492,11 @@ ov11_022320C8: ; 0x022320C8
 	add r5, r0, #0
 	lsr r1, r1, #0x18
 	asr r2, r2, #8
+	.ifdef CFRU
+	bl Cfru_PresentedMon
+	.else
 	bl ov11_02230014
+	.endif
 	add r2, r0, #0
 	ldr r0, [r5, #0x14]
 	add r1, r4, #0

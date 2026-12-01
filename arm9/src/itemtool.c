@@ -89,6 +89,9 @@ static const u16 sBerryIdxs[] = {
     ITEM_CUSTAP_BERRY,
     ITEM_JABOCA_BERRY,
     ITEM_ROWAP_BERRY,
+#ifdef CFRU
+    ITEM_ROSELI_BERRY, ITEM_KEE_BERRY, ITEM_MARANGA_BERRY,
+#endif
 };
 
 static const u16 sTMHMMoves[] = {
@@ -192,6 +195,11 @@ static const u16 sTMHMMoves[] = {
     MOVE_ROCK_SMASH,
     MOVE_WATERFALL,
     MOVE_ROCK_CLIMB,
+#ifdef CFRU
+#define EXTRA_TM(number, id, move, data, gfx, palette) MOVE_##move,
+#include "../../backport/machines.inc"
+#undef EXTRA_TM
+#endif
 };
 
 // TODO: use narc constants
@@ -666,6 +674,21 @@ static const u16 sItemIndexMappings[][4] = {
     { 439, 421, 422, 0   },
     { 440, 598, 599, 285 },
     { 441, 600, 601, 0   },
+#ifdef CFRU
+    /* The items use Diamond pocket and price records, with dedicated Nitro icon pairs. */
+#define CFRU_ITEM_ICON(id) (703 + 2 * ((id) - 465))
+#define MEGA_ITEM(symbol, id, name, species) \
+    { (id == 465 ? 416 : 92), CFRU_ITEM_ICON(id), CFRU_ITEM_ICON(id) + 1, 0 },
+#include "../../backport/mega/items.inc"
+#undef MEGA_ITEM
+#define BATTLE_ITEM(symbol, id, name, templateId, description) { templateId, CFRU_ITEM_ICON(id), CFRU_ITEM_ICON(id) + 1, 0 },
+#include "../../backport/battle_items.inc"
+#undef BATTLE_ITEM
+#undef CFRU_ITEM_ICON
+#define EXTRA_TM(number, id, move, data, gfx, palette) { data, gfx, palette, 0 },
+#include "../../backport/machines.inc"
+#undef EXTRA_TM
+#endif
 };
 
 void MoveItemSlotInList(struct ItemSlot *itemSlots, u16 from, u16 to) {
@@ -687,6 +710,9 @@ void MoveItemSlotInList(struct ItemSlot *itemSlots, u16 from, u16 to) {
 }
 
 u16 GetItemIndexMapping(u16 a0, u16 a1) {
+#ifdef CFRU
+    if (a0 != 0xffff && a0 >= NELEMS(sItemIndexMappings)) return 0;
+#endif
     switch (a1) {
     case 0:
         if (a0 == 0) {
@@ -771,6 +797,16 @@ void GetItemDescIntoString(struct String *dest, u16 item_id, enum HeapID heapID)
 }
 
 u32 GetItemAttr(u16 item, u32 attr, enum HeapID heapID) {
+#ifdef CFRU
+    if (attr == ITEMATTR_PRICE && item >= ITEM_RELIC_VASE && item <= ITEM_RELIC_CROWN) {
+        // Diamond's Mart pays half of this amount. Large relic prices exceed
+        // the 16-bit item data field, but the buy and sell screens use u32.
+        static const u32 prices[] = {100000, 200000, 400000, 600000};
+        return prices[item - ITEM_RELIC_VASE];
+    }
+    if (item == ITEM_RING_TARGET && attr == ITEMATTR_HOLD_EFFECT) return HOLD_EFFECT_RING_TARGET;
+    if (item == ITEM_PIXIE_PLATE && attr == ITEMATTR_HOLD_EFFECT) return HOLD_EFFECT_ARCEUS_FAIRY;
+#endif
     u32 ret;
     struct ItemData *itemData = (struct ItemData *)LoadItemDataOrGfx(item, 0, heapID);
     ret = GetItemAttr_PreloadedItemData(itemData, attr);
@@ -918,6 +954,9 @@ u32 GetItemAttrSub(struct ItemPartyUseParam *sub, u32 attr) {
 }
 
 u16 TMHMGetMove(u16 a0) {
+#ifdef CFRU
+    if (a0 >= ITEM_TM93 && a0 <= ITEM_TM100) return sTMHMMoves[(ITEM_HM08 - ITEM_TM01 + 1) + a0 - ITEM_TM93];
+#endif
     if (a0 < ITEM_TM01 || a0 > ITEM_HM08) {
         return MOVE_NONE;
     }
@@ -927,8 +966,8 @@ u16 TMHMGetMove(u16 a0) {
 
 BOOL MoveIsHM(u16 a0) {
     u8 i;
-    for (i = 0; i < 8; i++) {
-        if (a0 == sTMHMMoves[i + NUM_TMS]) {
+    for (i = 0; i < NUM_HMS; i++) {
+        if (a0 == sTMHMMoves[i + ITEM_HM01 - ITEM_TM01]) {
             return TRUE;
         }
     }
@@ -937,6 +976,9 @@ BOOL MoveIsHM(u16 a0) {
 }
 
 u8 ItemToTMHMId(u16 a0) {
+#ifdef CFRU
+    if (a0 >= ITEM_TM93 && a0 <= ITEM_TM100) return (u8)((ITEM_HM08 - ITEM_TM01 + 1) + a0 - ITEM_TM93);
+#endif
     if (a0 < ITEM_TM01 || a0 > ITEM_HM08) {
         return 0;
     }
@@ -972,7 +1014,7 @@ u16 MailToItemId(u8 i) {
 
 BOOL ItemIdIsBerry(u16 a0) {
     u32 i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < NELEMS(sBerryIdxs); i++) {
         if (a0 == sBerryIdxs[i]) {
             return TRUE;
         }
@@ -981,6 +1023,11 @@ BOOL ItemIdIsBerry(u16 a0) {
 }
 
 u8 ItemToBerryId(u16 item_id) {
+#ifdef CFRU
+    if (item_id >= ITEM_ROSELI_BERRY && item_id <= ITEM_MARANGA_BERRY)
+        return (u8)(64 + item_id - ITEM_ROSELI_BERRY);
+    if (item_id > LAST_BERRY_IDX) return 0xff;
+#endif
     if (item_id < FIRST_BERRY_IDX) {
         return 0xFF;
     }
@@ -988,7 +1035,7 @@ u8 ItemToBerryId(u16 item_id) {
 }
 
 u16 BerryToItemId(u8 a0) {
-    if (a0 >= NUM_BERRIES) {
+    if (a0 >= NELEMS(sBerryIdxs)) {
         return 0xFFFF;
     }
     return sBerryIdxs[a0];
@@ -999,9 +1046,49 @@ u8 ItemIsBitter(u16 item_id) {
 }
 
 struct ItemData *LoadAllItemData(enum HeapID heapID) {
+#ifdef CFRU
+    NARC *archive = NARC_New(NARC_ITEMTOOL_ITEMDATA_ITEM_DATA, heapID);
+    u32 size = sizeof(struct ItemData) * NARC_GetFileCount(archive);
+    struct ItemData *items = Heap_Alloc(heapID, size);
+    NARC_ReadFromMember(archive, 0, 0, size, items);
+    NARC_Delete(archive);
+    return items;
+#else
     return AllocAndReadFromNarcMemberByIdPair(NARC_ITEMTOOL_ITEMDATA_ITEM_DATA, 0, heapID, 0, sizeof(struct ItemData) * GetItemIndexMapping(ITEM_SECRETPOTION, 0));
+#endif
 }
 
 struct ItemData *GetItemDataPtrFromArray(struct ItemData *a0, u16 item_id) {
     return a0 + item_id;
 }
+
+#ifdef CFRU
+#include "math_util.h"
+#include "pokemon.h"
+#include "cfru_balls.h"
+
+int Cfru_BallGraphic(int item) {
+    static const u8 animations[] = {ITEM_QUICK_BALL, ITEM_ULTRA_BALL, ITEM_DIVE_BALL, ITEM_GREAT_BALL, ITEM_HEAL_BALL, ITEM_NEST_BALL, ITEM_DUSK_BALL, ITEM_POKE_BALL, ITEM_HEAL_BALL, ITEM_NET_BALL};
+    if (item == ITEM_PARK_BALL) return ITEM_ULTRA_BALL;
+    return item >= ITEM_FAST_BALL && item <= ITEM_BEAST_BALL ? animations[item - ITEM_FAST_BALL] : item;
+}
+
+void Cfru_PickUpItem(Pokemon *mon);
+void Cfru_PickUpItem(Pokemon *mon) {
+    static const u16 common[] = {
+        ITEM_POTION, ITEM_ANTIDOTE, ITEM_SUPER_POTION, ITEM_GREAT_BALL, ITEM_REPEL, ITEM_ESCAPE_ROPE,
+        ITEM_FULL_HEAL, ITEM_HYPER_POTION, ITEM_ULTRA_BALL, ITEM_REVIVE, ITEM_RARE_CANDY,
+        ITEM_SUN_STONE, ITEM_MOON_STONE, ITEM_HEART_SCALE, ITEM_FULL_RESTORE, ITEM_MAX_REVIVE, ITEM_PP_UP, ITEM_MAX_ELIXIR
+    };
+    static const u16 rare[] = {ITEM_HYPER_POTION, ITEM_NUGGET, ITEM_KINGS_ROCK, ITEM_FULL_RESTORE,
+        ITEM_ETHER, ITEM_IRON_BALL, ITEM_DESTINY_KNOT, ITEM_ELIXIR, ITEM_DESTINY_KNOT, ITEM_LEFTOVERS, ITEM_DESTINY_KNOT};
+    static const u16 thresholds[] = {19661, 26214, 32768, 39322, 45875, 52429, 58982, 61604, 64225};
+    int level = GetMonData(mon, MON_DATA_LEVEL, NULL);
+    int row = level > 0 && level <= 100 ? (level - 1) / 10 : 0;
+    u16 roll = LCRandom();
+    int i = 0;
+    while (i < NELEMS(thresholds) && roll >= thresholds[i]) ++i;
+    u16 item = i < NELEMS(thresholds) ? common[row+i] : rare[row + (roll >= 64881)];
+    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+}
+#endif

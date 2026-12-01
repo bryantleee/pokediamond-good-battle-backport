@@ -24,7 +24,7 @@ extern u16 FashionCase_CountWallpapers(FashionCase *fashionCase);
 extern SaveFashionData *Save_FashionData_Get(SaveData *save);
 extern u8 SealCase_CountSealOccurrenceAnywhere(SealCase *, u32);
 
-static u16 GetCoinCount(SaveData *saveData);
+static CoinBalance GetCoinCount(SaveData *saveData);
 static u32 GetSealCount(SaveData *saveData);
 static u32 GetNumFashionAccessories(SaveData *saveData);
 static u32 GetNumFashionBackgrounds(SaveData *saveData);
@@ -89,7 +89,7 @@ u8 sub_0206E394(BagView *bagView) {
     return bagView->unk75;
 }
 
-static u16 GetCoinCount(SaveData *saveData) {
+static CoinBalance GetCoinCount(SaveData *saveData) {
     return Coins_GetValue(Save_PlayerData_GetCoinsAddr(saveData));
 }
 
@@ -136,7 +136,7 @@ BOOL TryFormatRegisteredKeyItemUseMessage(SaveData *saveData, String *dest, u32 
         BufferIntegerAsString(messageFormat, 1, GetNumFashionBackgrounds(saveData), 2, PRINTING_MODE_LEFT_ALIGN, TRUE);
     } else if (itemId == ITEM_COIN_CASE) {
         string = NewString_ReadMsgData(msgData, narc_0007_00057); // Your Coins: {STRVAR_1 54, 0}
-        BufferIntegerAsString(messageFormat, 0, GetCoinCount(saveData), 5, PRINTING_MODE_LEFT_ALIGN, TRUE);
+        BufferIntegerAsString(messageFormat, 0, GetCoinCount(saveData), COIN_DIGITS, PRINTING_MODE_LEFT_ALIGN, TRUE);
     } else {
         MessageFormat_Delete(messageFormat);
         DestroyMsgData(msgData);

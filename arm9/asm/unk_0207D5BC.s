@@ -1753,7 +1753,18 @@ sub_0207E200: ; 0x0207E200
 	bl sub_0207D998
 	ldr r2, _0207E490 ; =0x00000282
 	ldr r0, _0207E494 ; =0x0000067C
+	.ifdef CFRU
+	ldrb r1, [r4, r2]
+	sub r2, #0x26
+	ldrh r0, [r4, r2]
+	ldr r2, _CfruSummaryForm
 	ldrb r2, [r4, r2]
+	bl Cfru_AbilityMessage
+	add r2, r0, #0
+	ldr r0, _0207E494
+	.else
+	ldrb r2, [r4, r2]
+	.endif
 	ldr r0, [r4, r0]
 	mov r1, #0x0
 	bl BufferAbilityName
@@ -1786,9 +1797,28 @@ sub_0207E200: ; 0x0207E200
 	ldr r1, _0207E490 ; =0x00000282
 	mov r2, #0x1a
 	lsl r2, r2, #0x6
-	ldrb r1, [r4, r1]
-	ldr r2, [r4, r2]
+	.ifdef CFRU
 	add r5, r0, #0x0
+	ldrb r0, [r4, r1]
+	sub r1, #0x26
+	ldrh r1, [r4, r1]
+	add r3, r0, #0
+	add r0, r1, #0
+	add r1, r3, #0
+	ldr r2, _CfruSummaryForm
+	ldrb r2, [r4, r2]
+	bl Cfru_AbilityMessage
+	add r1, r0, #0
+	add r0, r5, #0
+	mov r2, #0x1a
+	lsl r2, r2, #0x6
+	.else
+	ldrb r1, [r4, r1]
+	.endif
+	ldr r2, [r4, r2]
+	.ifndef CFRU
+	add r5, r0, #0x0
+	.endif
 	bl ReadMsgDataIntoString
 	add r0, r5, #0x0
 	bl DestroyMsgData
@@ -1845,6 +1875,9 @@ sub_0207E200: ; 0x0207E200
 _0207E484: .word 0x00010200
 _0207E488: .word 0x0000027A
 _0207E48C: .word 0x0000027E
+.ifdef CFRU
+_CfruSummaryForm: .word 0x29E
+.endif
 _0207E490: .word 0x00000282
 _0207E494: .word 0x0000067C
 _0207E498: .word 0x00000674

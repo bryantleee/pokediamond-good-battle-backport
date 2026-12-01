@@ -3,6 +3,12 @@
 
 #define VAR_BASE 0x4000
 
+#ifdef CFRU
+#define VAR_LAST_REPEL    0x411D
+#define VAR_SCALE_TRAINER 0x411E
+#define VAR_SCALE_WILD    0x411F
+#endif
+
 #define NUM_VARS 0x120
 
 #endif // POKEDIAMOND_CONSTANTS_VARS_H

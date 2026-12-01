@@ -515,6 +515,10 @@
 #define SPECIES_WORMADAM_SANDY 499
 #define SPECIES_WORMADAM_TRASH 500
 
+#ifdef CFRU
+#include "constants/cfru_species.h"
+#endif
+
 #define NUM_SPECIES SPECIES_WORMADAM_TRASH
 
 #endif // GUARD_CONSTANTS_SPECIES_H

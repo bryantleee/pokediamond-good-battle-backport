@@ -282,6 +282,14 @@ _0205C54C:
 	ldr r0, _0205C590 ; =0x0000FFFF
 	pop {r3, pc}
 _0205C550:
+	.ifdef CFRU
+	.extern Cfru_BerryArtIndex
+	push {r1, r3}
+	sub r0, #1
+	bl Cfru_BerryArtIndex
+	add r0, #1
+	pop {r1, r3}
+	.endif
 	sub r2, r0, #0x1
 	mov r0, #0xc
 	ldr r3, _0205C594 ; =ov05_021F9194

@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1173,
+    "name": "G-Max Vine Lash",
+    "type": "GRASS"
+  },
+  {
+    "id": 1175,
+    "name": "G-Max Wildfire",
+    "type": "FIRE"
+  },
+  {
+    "id": 1177,
+    "name": "G-Max Cannonade",
+    "type": "WATER"
+  },
+  {
+    "id": 1179,
+    "name": "G-Max Befuddle",
+    "type": "BUG"
+  },
+  {
+    "id": 1181,
+    "name": "G-Max Volt Crash",
+    "type": "ELECTRIC"
+  },
+  {
+    "id": 1183,
+    "name": "G-Max Gold Rush",
+    "type": "NORMAL"
+  },
+  {
+    "id": 1185,
+    "name": "G-Max Chi Strike",
+    "type": "FIGHTING"
+  },
+  {
+    "id": 1187,
+    "name": "G-Max Terror",
+    "type": "GHOST"
+  },
+  {
+    "id": 1189,
+    "name": "G-Max Foam Burst",
+    "type": "WATER"
+  },
+  {
+    "id": 1191,
+    "name": "G-Max Resonance",
+    "type": "ICE"
+  },
+  {
+    "id": 1193,
+    "name": "G-Max Cuddle",
+    "type": "NORMAL"
+  },
+  {
+    "id": 1195,
+    "name": "G-Max Replenish",
+    "type": "NORMAL"
+  },
+  {
+    "id": 1197,
+    "name": "G-Max Malodor",
+    "type": "POISON"
+  },
+  {
+    "id": 1199,
+    "name": "G-Max Meltdown",
+    "type": "STEEL"
+  },
+  {
+    "id": 1201,
+    "name": "G-Max Drum Solo",
+    "type": "GRASS"
+  },
+  {
+    "id": 1203,
+    "name": "G-Max Fireball",
+    "type": "FIRE"
+  },
+  {
+    "id": 1205,
+    "name": "G-Max Hydrosnipe",
+    "type": "WATER"
+  },
+  {
+    "id": 1207,
+    "name": "G-Max Wind Rage",
+    "type": "FLYING"
+  },
+  {
+    "id": 1209,
+    "name": "G-Max Gravitas",
+    "type": "PSYCHIC"
+  },
+  {
+    "id": 1211,
+    "name": "G-Max Stonesurge",
+    "type": "WATER"
+  },
+  {
+    "id": 1213,
+    "name": "G-Max Volcalith",
+    "type": "ROCK"
+  },
+  {
+    "id": 1215,
+    "name": "G-Max Tartness",
+    "type": "GRASS"
+  },
+  {
+    "id": 1217,
+    "name": "G-Max Sweetness",
+    "type": "GRASS"
+  },
+  {
+    "id": 1219,
+    "name": "G-Max Sandblast",
+    "type": "GROUND"
+  },
+  {
+    "id": 1221,
+    "name": "G-Max Stun Shock",
+    "type": "ELECTRIC"
+  },
+  {
+    "id": 1223,
+    "name": "G-Max Centiferno",
+    "type": "FIRE"
+  },
+  {
+    "id": 1225,
+    "name": "G-Max Smite",
+    "type": "FAIRY"
+  },
+  {
+    "id": 1227,
+    "name": "G-Max Snooze",
+    "type": "DARK"
+  },
+  {
+    "id": 1229,
+    "name": "G-Max Finale",
+    "type": "FAIRY"
+  },
+  {
+    "id": 1231,
+    "name": "G-Max Steelsurge",
+    "type": "STEEL"
+  },
+  {
+    "id": 1233,
+    "name": "G-Max Depletion",
+    "type": "DRAGON"
+  },
+  {
+    "id": 1235,
+    "name": "G-Max One Blow",
+    "type": "DARK"
+  },
+  {
+    "id": 1237,
+    "name": "G-Max Rapid Flow",
+    "type": "WATER"
+  }
+]
