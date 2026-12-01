@@ -168,6 +168,7 @@ Static arm9
     Object cfru_mugshot.o
     Object cfru_follower_graphics.o
     Object cfru_partner.o
+    Object cfru_creator.o
     Object cfru_summary.o
     Object cfru_party_items.o
     Object scrcmd_3.o
@@ -1275,6 +1276,8 @@ Overlay OVERLAY_71
 Overlay OVERLAY_72
 {
     After arm9
+    Object cfru_creator_editor.o
+    Object cfru_creator_backend.o
 }
 
 Overlay OVERLAY_73

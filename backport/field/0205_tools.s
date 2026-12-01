@@ -30,6 +30,7 @@ message 131
 list choice
 option 132, 0
 option 133, 1
+option 339, 14
 option 134, 2
 option 135, 3
 option 160, 4
@@ -43,6 +44,7 @@ option 255, 12
 option 260, 13
 option 136, 8
 .short 0x47
+if_equal choice, 14, creator
 if_equal choice, 0, dexnav
 if_equal choice, 1, pc
 if_equal choice, 2, shop
@@ -58,6 +60,8 @@ if_equal choice, 12, regional_forms
 if_equal choice, 13, travel_partner
 close:
 .short 0x34, 0x61, 2
+creator:
+.short 0x34, 0x2e3, 0x61, 2
 pc:
 .short 0x34, 0xbc, 6, 1, 0, 0, 0xbd
 .short 0xab

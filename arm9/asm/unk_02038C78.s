@@ -10,6 +10,7 @@
 	.extern ScrCmd_CfruMarshCounter
 	.extern ScrCmd_CfruBattleMusic
 	.extern ScrCmd_CfruWildPreset
+	.extern ScrCmd_CfruCreator
 	.extern ScrCmd_CfruFollowerGreeting
 	.endif
 
@@ -905,6 +906,7 @@ gScriptCmdTable: ; 0x020F355C
 	.word ScrCmd_CfruBattleMusic
 	.word ScrCmd_CfruWildPreset
 	.word ScrCmd_CfruFollowerGreeting
+	.word ScrCmd_CfruCreator
 gScriptCmdTableEnd:
 	.endif
 

@@ -31,6 +31,7 @@ Fling uses the donor’s item powers. To enable the optional Unbound rule that f
 | Feature | How to use it |
 | --- | --- |
 | PokéTools | In the field, hold **L** and press **X**. Field Options lets you swap this with the regular X menu, change your outfit or trainer back sprite, toggle HP bars during move animations, display the six base stats on the Pokédex entry page, and set the last healer as a fixed blackout destination. |
+| Pokémon Creator | Open **PokéTools → Pokémon Creator** to design and add a Pokémon to your party. [Controls and editable fields](creator/README.md) |
 | DexNav | After obtaining the National Pokédex, enter a three-digit National Dex number in PokéTools, then use the Poké Radar in grass. Enter 000 to clear the search. Search levels persist per species. |
 | Pokémon Storage | Open the PC from PokéTools or a Pokémon Center. Cycle through 25 boxes of 30 Pokémon each. |
 | Pokédex type search | Select one or two types, including Fairy on the second page. Results use the Pokémon’s current base species typing. |
