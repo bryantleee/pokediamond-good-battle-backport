@@ -10,6 +10,7 @@
 	.extern ScrCmd_CfruMarshCounter
 	.extern ScrCmd_CfruBattleMusic
 	.extern ScrCmd_CfruWildPreset
+	.extern ScrCmd_CfruFollowerGreeting
 	.endif
 
 	.section .rodata
@@ -903,6 +904,7 @@ gScriptCmdTable: ; 0x020F355C
 	.word ScrCmd_CfruMarshCounter
 	.word ScrCmd_CfruBattleMusic
 	.word ScrCmd_CfruWildPreset
+	.word ScrCmd_CfruFollowerGreeting
 gScriptCmdTableEnd:
 	.endif
 

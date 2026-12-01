@@ -160,6 +160,7 @@ $(BUILD_DIR)/cfru_egg_moves.inc: ../backport/egg_moves.py ../backport/egg_moves.
 
 $(BUILD_DIR)/cfru_egg_moves.inc $(BUILD_DIR)/cfru_tutors.inc: ../backport/species/hisui_moves.py ../backport/species/hisui_moves.json ../backport/species/species.jsonl ../backport/mega/regional.jsonl
 $(BUILD_DIR)/src/pokemon.o: ../backport/hidden_abilities.inc
+$(BUILD_DIR)/src/cfru_follower_graphics.o: ../backport/followers/forms.inc
 $(BUILD_DIR)/src/pokemon.o: MWCFLAGS += -i ../backport
 $(BUILD_DIR)/src/move_relearner.o: $(BUILD_DIR)/cfru_tutors.inc
 $(BUILD_DIR)/src/move_relearner.o: MWCFLAGS += -i $(BUILD_DIR)

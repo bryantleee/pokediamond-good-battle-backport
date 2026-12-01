@@ -32,6 +32,8 @@ unsigned int Cfru_TrainerAppearance(void);
 void Cfru_SetTrainerAppearance(unsigned int appearance);
 unsigned int Cfru_TravelPartner(void);
 void Cfru_SetTravelPartner(unsigned int partner);
+BOOL Cfru_LeadFollowerEnabled(void);
+void Cfru_SetLeadFollowerEnabled(BOOL enabled);
 BOOL Cfru_HideMoveHpBars(void);
 void Cfru_SetHideMoveHpBars(BOOL hide);
 BOOL Cfru_WildDoublesEnabled(void);

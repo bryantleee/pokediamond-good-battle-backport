@@ -661,6 +661,15 @@ _021F240C:
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _021F241C:
+    .ifdef CFRU
+    add r0, r4, #0
+    bl Cfru_FieldFollowerTexture
+    cmp r0, #0
+    beq _CfruStockFieldTexture
+    add r2, r0, #0
+    b _CfruLoadFieldTexture
+_CfruStockFieldTexture:
+    .endif
 	ldr r1, _021F2448 ; =0x0000FFFF
 	add r0, r4, #0
 	add r2, r7, #0
@@ -671,6 +680,9 @@ _021F241C:
 	pop {r3, r4, r5, r6, r7, pc}
 _021F242E:
 	ldr r2, [r2, #4]
+    .ifdef CFRU
+_CfruLoadFieldTexture:
+    .endif
 	add r0, r5, #0
 	add r1, r4, #0
 	add r3, r6, #0
@@ -1979,6 +1991,9 @@ _021F2DBC: .word ov05_021F1E2C
 	thumb_func_start ov05_021F2DC0
 ov05_021F2DC0: ; 0x021F2DC0
 	push {r3, lr}
+    .ifdef CFRU
+    bl Cfru_FieldSpriteTemplate
+    .endif
 	ldr r3, _021F2DE0 ; =ov05_021FAC6C
 	ldr r1, _021F2DE4 ; =0x0000FFFF
 _021F2DC6:
@@ -3027,6 +3042,15 @@ _021F3566:
 	add r1, #0x14
 	str r0, [r5, #0xc]
 	bl sub_0202227C
+    .ifdef CFRU
+    add r0, r6, #0
+    bl Cfru_FieldFollowerTexture
+    cmp r0, #0
+    beq _CfruStockFieldSnapshot
+    add r1, r0, #0
+    b _CfruLoadFieldSnapshot
+_CfruStockFieldSnapshot:
+    .endif
 	ldr r4, _021F36D0 ; =ov05_021FA0AC
 	ldr r0, _021F36C8 ; =0x0000FFFF
 _021F357E:
@@ -3043,8 +3067,14 @@ _021F358C:
 	bne _021F3596
 	bl GF_AssertFail
 _021F3596:
+    .ifdef CFRU
+    ldr r1, [r4, #4]
+_CfruLoadFieldSnapshot:
+    ldr r0, [sp, #0x18]
+    .else
 	ldr r0, [sp, #0x18]
 	ldr r1, [r4, #4]
+    .endif
 	mov r2, #0
 	bl ov05_021F2DB0
 	str r0, [r5, #0x10]

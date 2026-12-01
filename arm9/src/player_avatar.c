@@ -6,6 +6,7 @@
 
 #ifdef CFRU
 #include "pokemon_storage_system.h"
+#include "cfru_partner.h"
 #endif
 #include "map_object.h"
 #include "scrcmd.h"
@@ -209,6 +210,9 @@ void PlayerAvatar_SetState(PlayerAvatar *avatar, s32 state) {
     GF_ASSERT(state < PLAYER_STATE_USE_HM);
     avatar->state = state;
     PlayerAvatar_SetPlayerSaveDataState(avatar, state);
+#ifdef CFRU
+    if (state != PLAYER_STATE_WALKING) Cfru_RecallLeadFollower(avatar);
+#endif
 }
 
 s32 PlayerAvatar_GetState(PlayerAvatar *avatar) {

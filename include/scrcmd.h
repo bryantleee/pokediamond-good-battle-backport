@@ -797,6 +797,7 @@ BOOL ScrCmd_CfruWildPreset(struct ScriptContext *ctx);
 BOOL ScrCmd_CfruMarshCounter(struct ScriptContext *ctx);
 void Cfru_RememberRepel(u8 steps);
 BOOL ScrCmd_CfruFieldOptions(struct ScriptContext *ctx);
+BOOL ScrCmd_CfruFollowerGreeting(struct ScriptContext *ctx);
 BOOL ScrCmd_CfruFusion(struct ScriptContext *ctx);
 BOOL ScrCmd_CfruRaid(struct ScriptContext *ctx);
 BOOL ScrCmd_CfruRaidResult(struct ScriptContext *ctx);

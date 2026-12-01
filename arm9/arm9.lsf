@@ -166,6 +166,7 @@ Static arm9
     Object cfru_mine.o
     Object cfru_field_icon.o
     Object cfru_mugshot.o
+    Object cfru_follower_graphics.o
     Object cfru_partner.o
     Object cfru_summary.o
     Object cfru_party_items.o

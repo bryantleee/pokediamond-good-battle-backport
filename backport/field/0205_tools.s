@@ -320,6 +320,7 @@ option 222, 3
 option 251, 4
 option 270, 5
 option 274, 6
+option 328, 7
 .short 0x47
 if_equal choice, 0, wardrobe
 if_equal choice, 1, menu_keys
@@ -328,6 +329,22 @@ if_equal choice, 3, wild_pairs
 if_equal choice, 4, blackout_spawn
 if_equal choice, 5, animation_bars
 if_equal choice, 6, trainer_sprite
+if_equal choice, 7, follower
+jump close
+follower:
+.short 0x2d8, 9, units
+if_equal units, 0, follower_off
+.short 0x1fb, 199, 329
+jump follower_choice
+follower_off:
+.short 0x1fb, 199, 330
+follower_choice:
+list choice
+option 331, 1
+option 332, 0
+.short 0x47
+if_equal choice, 0xfffe, close
+.short 0x2d8, 8, choice
 jump close
 wardrobe:
 message 194

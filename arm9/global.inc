@@ -9537,6 +9537,8 @@
 .ifdef CFRU
 .extern ScrCmd_CfruFieldOptions
 .extern Cfru_BattlePartnerTrainer
+.extern Cfru_FieldSpriteTemplate
+.extern Cfru_FieldFollowerTexture
 .extern Cfru_UpdateTravelPartner
 .extern Cfru_AddMoveItemChoice
 .extern Cfru_ConfirmPartySwitch

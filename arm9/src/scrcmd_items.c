@@ -103,6 +103,8 @@ BOOL ScrCmd_Unk0082(struct ScriptContext *ctx) // 0082 - todo: DummyHasItem?
 #include "map_object.h"
 #include "pokedex.h"
 #include "pokemon_storage_system.h"
+#include "cfru_partner.h"
+#include "message_format.h"
 #include "cfru_gimmick.h"
 #include "cfru_party_items.h"
 #include "script_pokemon_util.h"
@@ -112,6 +114,7 @@ BOOL ScrCmd_Unk0082(struct ScriptContext *ctx) // 0082 - todo: DummyHasItem?
 #include "unk_02022504.h"
 
 extern void *Save_Roamers_Get(SaveData *save);
+extern void *FieldSysGetAttrAddr(FieldSystem *fieldSystem, int idx);
 extern u8 *sub_0202AB4C(void *roamers);
 
 void Cfru_RememberRepel(u8 steps) {
@@ -203,6 +206,10 @@ extern LocalFieldData *Save_LocalFieldData_Get(SaveData *save);
 
 BOOL ScrCmd_CfruFieldOptions(ScriptContext *ctx) {
     int option = ScriptGetVar(ctx);
+    if (option == 9) {
+        *ScriptGetVarPointer(ctx) = (u16)Cfru_LeadFollowerEnabled();
+        return FALSE;
+    }
     int value = ScriptGetVar(ctx);
     if (option == 0) {
         PlayerAvatar *avatar = ctx->fieldSystem->playerAvatar;
@@ -223,7 +230,32 @@ BOOL ScrCmd_CfruFieldOptions(ScriptContext *ctx) {
         Cfru_SetHideMoveHpBars(value != 0);
     } else if (option == 7) {
         Cfru_SetTrainerAppearance((unsigned int)value);
+    } else if (option == 8) {
+        Cfru_SetLeadFollowerEnabled(value != 0);
     }
+    return FALSE;
+}
+
+BOOL ScrCmd_CfruFollowerGreeting(ScriptContext *ctx) {
+    u16 *species = ScriptGetVarPointer(ctx);
+    u16 *message = ScriptGetVarPointer(ctx);
+    FieldSystem *field = ctx->fieldSystem;
+    Pokemon *mon = Cfru_GetLeadFollowerMon(SaveArray_Party_Get(field->saveData));
+    *species = SPECIES_NONE;
+    *message = 0;
+    if (!mon) return FALSE;
+
+    MessageFormat **format = FieldSysGetAttrAddr(field, SCRIPTENV_MESSAGE_FORMAT);
+    BufferBoxMonNickname(*format, 0, &mon->box);
+    *species = (u16)GetMonData(mon, MON_DATA_SPECIES, NULL);
+    if (GetMonData(mon, MON_DATA_STATUS, NULL))
+        *message = 333;  /* unwell */
+    else if (GetMonData(mon, MON_DATA_HP, NULL) * 4 <= GetMonData(mon, MON_DATA_MAX_HP, NULL))
+        *message = 334;  /* tired */
+    else if (GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) >= 200)
+        *message = 335;  /* affectionate */
+    else
+        *message = (u16)(336 + LCRandom() % 3);
     return FALSE;
 }
 

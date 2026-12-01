@@ -38,6 +38,7 @@ Fling uses the donor’s item powers. To enable the optional Unbound rule that f
 | Move Held Item | Open the regular party menu, select a Pokémon holding an item, choose **MOVE ITEM**, then select the recipient. PokéTools also offers this action. If both hold items, the game swaps them. Mail stays in the mailbox system. |
 | Level Scaling | In PokéTools, set trainer levels to the highest eligible party level and wild levels to the lowest. Both switches are independent. |
 | Wild Double Battles | Enable the option under Field Options. With two healthy Pokémon, ordinary walking encounters on land have a 30% chance to add a second wild opponent from that map. |
+| Following Pokémon | The first Pokémon in your party that can battle walks behind you, including inside buildings. Change the party order to switch companions. Face your Pokémon and press **A** to hear its cry and see how it feels. To recall it, hold **L** and press **X**, then choose **Field Options → Following Pokémon → Stay in Poké Ball**. Choose **Walk together** to bring it back. Both new and existing saves start with following enabled. |
 | Travel Partner | Recruit Cheryl, Riley, Marley, Buck or Mira in PokéTools. The partner follows you on compatible maps and joins eligible battles. Story partners take priority. |
 | Regional Forms | Choose Regional Forms in PokéTools and select a compatible party member. Item-dependent and battle-triggered forms use their own conditions. |
 | Trainer appearance | In Field Options, choose Trainer Back Sprite. Select the default, a Sinnoh trainer or partner, or Brendan or May from CFRU. |
@@ -108,6 +109,8 @@ The first operand of the mugshot command selects automatic (0), single portrait 
 
 ## Maps and field scripts
 
+The walking Pokémon uses Diamond’s field object and animation system. It returns to its ball while cycling or surfing, during a human partnership, and in areas with their own companion rules, including Amity Square, the Great Marsh and Pal Park. Ordinary single and double wild battles retain their usual party and healing rules.
+
 Diamond renders map geometry in 3D. Map authors can place three independently editable models at one set of ground coordinates using a layer file in `backport/field`. The build compiles each numbered layout into the matching Sinnoh land archive member. Cell 305 includes a worked placement that reproduces its original geometry. Positions, rotations and scales use the native 20.12 format, with 4096 representing one unit. For a new placement, omit `slot` and use a model registered for that map area. Tile behavior, terrain geometry and collision remain separately editable in the land member. [Three-layer map example](field/0305_layers.json)
 
 Script command `0x2E1` customizes one opponent in the next local wild battle. The operands are the enemy party slot (0 or 1), held item, flags and four moves. Use 0xFFFF to preserve an item or move and zero to clear it. Flag 1 requests the hidden ability and flag 2 requests the Gigantamax factor on eligible species. For example, this gives the lead wild Pokémon its hidden ability and Moonblast in its first move slot.
@@ -132,6 +135,7 @@ To run the same checks against the optional profile, set `CFRU_VARIANT=unbound` 
 
 ### melonDS playthroughs
 
+* Turtwig followed the player across Twinleaf Town and into a house. After Enamorus moved to the first party slot, it took Turtwig’s place indoors. A shiny Pikachu followed in the Unbound build. The Following Pokémon setting survived a save and cold restart across the two builds.
 * A fresh game reached Twinleaf Town and saved. A cold start loaded that version 4 save, the normal Save menu rewrote it as version 5, and a second cold start resumed at the same spot. A separate save retained its Box 25 wallpaper across a restart.
 * Roark sent out all three party members, delivered his first-knockout and last-Pokémon lines, and awarded the Coal Badge and TM76. Youngster and Ace Trainer encounters exercised both mugshot styles. Brendan appeared in the battle intro and Ball throw.
 * Lucario Mega Evolved, attacked and returned to the field. Battles also exercised All-Out Pummeling, Max Knuckle, Pikachu’s G-Max Volt Crash, Mew’s Genesis Supernova, Alolan Raichu’s Stoked Sparksurfer and Calyrex. Max Powder gave Pikachu its Gigantamax factor.
@@ -149,6 +153,8 @@ Full-story runs, physical DS hardware and multiplayer compatibility remain unver
 * Finish field and scripting parity, including map-specific movement, follower behavior during scripted events and item presentation outside common obtain scripts. The map authoring format uses Diamond models. Existing FireRed tilesets require conversion. Qualify story, link and original-hardware behavior across saves and modes.
 
 ## Source data and credits
+
+The walking sprites use the same pokeemerald-expansion artwork as EmeraldCraft, converted to Diamond’s four-direction field textures. The roster covers all 905 base species through Enamorus. Normal and shiny palettes, alternate forms and female variants have separate resource entries where applicable. The source manifest lists the original sheet or adaptation for every entry. [Sprite manifest](followers/sources.tsv) · [Expansion art and credits](https://github.com/rh-hideout/pokeemerald-expansion/blob/bb1093a7c72d3961d9a37d8e02ad2abc2c866682/CREDITS.md) · [EmeraldCraft follower configuration](https://github.com/bryantleee/emeraldcraft/blob/a76d577a9c45e6efe81f4f433f57760fcc3d7089/include/config/overworld.h)
 
 The rules and move data follow Skeli789's Complete Fire Red Upgrade. Its README describes permitted use, including the requirement for express permission for monetization or optional donations. Species, cries, sprites, forms and evolution data use the companion Dynamic Pokémon Expansion. [CFRU revision and terms](https://github.com/Skeli789/Complete-Fire-Red-Upgrade/tree/b637a27898b14e25dd24d0f69a3e302f0069deb8) · [Dynamic Pokémon Expansion revision and credits](https://github.com/Skeli789/Dynamic-Pokemon-Expansion/tree/cdfc053a56326a13dc5311b24488445e17536b7e)
 

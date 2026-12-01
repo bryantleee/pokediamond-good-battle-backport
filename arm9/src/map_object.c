@@ -3,6 +3,10 @@
 #include "global.h"
 
 #include "constants/sprites.h"
+#ifdef CFRU
+#include "cfru_follower_graphics.h"
+#include "cfru_partner.h"
+#endif
 
 #include "field_system.h"
 #include "heap.h"
@@ -217,6 +221,16 @@ static LocalMapObject *MapObject_CreateFromObjectEvent(MapObjectManager *manager
     }
 
     ret = MapObjectManager_GetFirstInactiveObject(manager);
+#ifdef CFRU
+    // Authored events can reclaim the last slot during a cutscene.
+    if (!ret && objectId != CFRU_LEAD_FOLLOWER_OBJECT) {
+        LocalMapObject *lead = MapObjectManager_GetFirstActiveObjectByID(manager,CFRU_LEAD_FOLLOWER_OBJECT);
+        if (Cfru_IsLeadFollower(lead)) {
+            MapObject_Remove(lead);
+            ret = lead;
+        }
+    }
+#endif
     if (ret == NULL) {
         return ret;
     }
@@ -375,6 +389,10 @@ void FieldSystem_SyncMapObjectsToSaveEx(FieldSystem *fieldSystem, MapObjectManag
     LocalMapObject *object;
 
     while (MapObjectManager_GetNextObjectWithFlagFromIndex(manager, &object, &index, MAPOBJECTFLAG_ACTIVE)) { // MapObjectManager_GetNextActiveObject? this is an iterator however
+#ifdef CFRU
+        // The current party and map recreate this temporary actor after a load.
+        if (Cfru_IsLeadFollower(object)) continue;
+#endif
         SavedMapObject_InitFromLocalMapObject(fieldSystem, object, savedObjects);
 
         count--;
@@ -723,6 +741,10 @@ LocalMapObject *MapObjectManager_GetFirstActiveObjectWithMovement(MapObjectManag
 
     do {
         if (MapObject_TestFlagsBits(objects, MAPOBJECTFLAG_ACTIVE) == TRUE && MapObject_GetMovement(objects) == movement) {
+#ifdef CFRU
+            // Script operand obj_partner must resolve to the story character.
+            if (!Cfru_IsLeadFollower(objects))
+#endif
             return objects;
         }
 
@@ -1915,6 +1937,9 @@ static LocalMapObject_UnkCallback sub_02058D48(UnkLMOCallbackStruct2 *callbackSt
 
 static UnkLMOCallbackStruct2 *sub_02058D4C(u32 spriteId) {
     UnkLMOCallbackStruct3 *array = ov05_021F9494;
+#ifdef CFRU
+    spriteId = (u32)Cfru_FieldSpriteTemplate((int)spriteId);
+#endif
     do {
         if (array[0].spriteId == spriteId) {
             return array[0].callbackStruct;
@@ -1930,9 +1955,17 @@ LocalMapObject *MapObjectManager_GetFirstObjectWithXAndZ(MapObjectManager *manag
     u32 count = MapObjectManager_GetObjectCount(manager);
     LocalMapObject *objects = MapObjectManager_GetObjects(manager);
 
+#ifdef CFRU
+    LocalMapObject *lead = NULL;
+#endif
     do {
         if (MapObject_GetFlagsBitsMask(objects, MAPOBJECTFLAG_ACTIVE) != 0) {
             if (x == MapObject_GetXCoord(objects) && z == MapObject_GetZCoord(objects)) {
+#ifdef CFRU
+                // Give an NPC on the same tile first chance to receive the interaction.
+                if (Cfru_IsLeadFollower(objects)) lead = objects;
+                else
+#endif
                 return objects;
             }
         }
@@ -1941,7 +1974,11 @@ LocalMapObject *MapObjectManager_GetFirstObjectWithXAndZ(MapObjectManager *manag
         count--;
     } while (count > 0);
 
+#ifdef CFRU
+    return lead;
+#else
     return NULL;
+#endif
 }
 
 void MapObject_SetPositionFromVectorAndDirection(LocalMapObject *object, VecFx32 *positionVector, u32 direction) {

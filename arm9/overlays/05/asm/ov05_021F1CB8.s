@@ -138,6 +138,9 @@ ov05_021F1DC8: ; 0x021F1DC8
 	thumb_func_start ov05_021F1DD4
 ov05_021F1DD4: ; 0x021F1DD4
 	push {r3, lr}
+    .ifdef CFRU
+    bl Cfru_FieldSpriteTemplate
+    .endif
 	ldr r3, _021F1DF4 ; =ov05_021F9A9C
 	ldr r1, _021F1DF8 ; =0x0000FFFF
 _021F1DDA:

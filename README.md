@@ -4,7 +4,7 @@
 
 This is a WIP decompilation of Pokémon Diamond.
 
-This fork builds a playable US Diamond with a native port of features from Complete Fire Red Upgrade, including 905 base species, an expanded battle engine and 25 PC boxes. Build it with `make -j8 cfru`, then open `build/diamond.us.cfru/pokediamond.us.nds` in a DS emulator. A second target, `make -j8 cfru-unbound`, enables the donor’s optional ability and Snowball rules in Sinnoh. The [backport guide](backport/README.md) covers player controls, verification and remaining gaps.
+This fork builds a playable US Diamond with a native port of features from Complete Fire Red Upgrade, including 905 base species, an expanded battle engine and 25 PC boxes. Your lead Pokémon can follow you through Sinnoh using overworld artwork from pokeemerald-expansion. Build it with `make -j8 cfru`, then open `build/diamond.us.cfru/pokediamond.us.nds` in a DS emulator. A second target, `make -j8 cfru-unbound`, enables the donor’s optional ability and Snowball rules in Sinnoh. The player guide covers controls, verification and remaining gaps. [Backport guide](backport/README.md)
 
 It builds the following ROMs:
 

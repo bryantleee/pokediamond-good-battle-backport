@@ -13,8 +13,11 @@ $(BUILD_DIR)/field/0063.bin: $(BUILD_DIR)/field/0063.code
 $(BUILD_DIR)/field/0205_repel.bank: files/fielddata/script/scr_seq_release/narc_0205.bin $(BUILD_DIR)/field/0205_repel.code backport/field_script.py
 	python3 backport/field_script.py $< $(word 2,$^) 32 $@
 
-$(BUILD_DIR)/field/0205.bin: $(BUILD_DIR)/field/0205_repel.bank $(BUILD_DIR)/field/0205_tools.code backport/field_script.py
+$(BUILD_DIR)/field/0205_tools.bank: $(BUILD_DIR)/field/0205_repel.bank $(BUILD_DIR)/field/0205_tools.code backport/field_script.py
 	python3 backport/field_script.py $< $(word 2,$^) 50 $@ --append
+
+$(BUILD_DIR)/field/0205.bin: $(BUILD_DIR)/field/0205_tools.bank $(BUILD_DIR)/field/0205_follower.code backport/field_script.py
+	python3 backport/field_script.py $< $(word 2,$^) 51 $@ --append
 
 $(BUILD_DIR)/field/0980.bin: files/fielddata/script/scr_seq_release/narc_0980.bin $(BUILD_DIR)/field/0980_pc.code backport/field_script.py
 	python3 backport/field_script.py $< $(word 2,$^) 2 $@
@@ -49,3 +52,6 @@ $(BUILD_DIR)/field/%_layers.bin: files/fielddata/land_data/land_data_release/nar
 $(NITROFS_ROOT)fielddata/land_data/land_data_release.narc: files/fielddata/land_data/land_data_release.narc $(CFRU_LAYER_MAPS) backport/archive.py
 	@mkdir -p $(dir $@)
 	python3 backport/archive.py $(KNARC) $< $@ $(CFRU_LAYER_MAPS)
+
+$(NITROFS_ROOT)data/mmodel/mmodel.narc: files/data/mmodel/mmodel.narc backport/followers/resources.py backport/followers/walk_cycles.zip
+	python3 backport/followers/resources.py $< $@

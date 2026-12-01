@@ -175,5 +175,16 @@
   "324": "Normal matchups. Dynamax is off.\\nEnter the Mine?",
   "325": "Normal matchups. Dynamax is on.\\nEnter the Mine?",
   "326": "Inverse matchups. Dynamax is off.\\nEnter the Mine?",
-  "327": "Inverse matchups. Dynamax is on.\\nEnter the Mine?"
+  "327": "Inverse matchups. Dynamax is on.\\nEnter the Mine?",
+  "328": "Following Pokémon",
+  "329": "Following is on. Walk with your\\nlead Pokémon?",
+  "330": "Following is off. Walk with your\\nlead Pokémon?",
+  "331": "Walk together",
+  "332": "Stay in Poké Ball",
+  "333": "{STRVAR_1 1, 0} is feeling unwell.",
+  "334": "{STRVAR_1 1, 0} pauses to\\ncatch its breath.",
+  "335": "{STRVAR_1 1, 0} presses close to you.",
+  "336": "{STRVAR_1 1, 0} looks around\\nwith curiosity.",
+  "337": "{STRVAR_1 1, 0} is keeping pace\\nwith your footsteps.",
+  "338": "{STRVAR_1 1, 0} looks up at you,\\nready to keep going."
 }

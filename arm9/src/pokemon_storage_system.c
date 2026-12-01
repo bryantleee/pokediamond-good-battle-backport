@@ -52,7 +52,7 @@ static struct StorageExtension {
     u8 wildDoubles : 1;
     u8 partner : 3;
     u8 hideMoveHpBars : 1;
-    u8 menuPadding : 1;
+    u8 hideLeadFollower : 1; /* Previously zero. Existing saves start with followers enabled. */
     u16 checksumV1;
     u16 extraStreaks[3];
     u16 blackoutSpawn;
@@ -129,6 +129,15 @@ unsigned int Cfru_TravelPartner(void) {
 void Cfru_SetTravelPartner(unsigned int partner) {
     if (partner > 5) return;
     sExtra.partner = partner;
+    Save_SetDirtyBit();
+}
+
+BOOL Cfru_LeadFollowerEnabled(void) {
+    return !sExtra.hideLeadFollower;
+}
+
+void Cfru_SetLeadFollowerEnabled(BOOL enabled) {
+    sExtra.hideLeadFollower = !enabled;
     Save_SetDirtyBit();
 }
 

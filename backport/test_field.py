@@ -549,11 +549,13 @@ class FieldTests(unittest.TestCase):
                 self.set32(footer, n)
                 self.set32(footer + 4, n * 2)
             epoch(6)
+            self.assertTrue(self.call("Cfru_LeadFollowerEnabled"))
             self.assertTrue(self.call("Cfru_DexFlag", 913, 1, 1))
             self.assertTrue(self.call("Cfru_DexFlag", 907, 0, 1))
             self.assertEqual(self.call("Cfru_RadarSearchLevel", 913, 1), 1)
             self.assertTrue(self.call("PCStorage_WriteExtension", self.save, 0, instruction_limit=1500000))
             epoch(7)
+            self.call("Cfru_SetLeadFollowerEnabled", 0)
             self.call("PCStorage_SetBoxWallpaper", self.pc, 24, 4)
             self.assertTrue(self.call("PCStorage_WriteExtension", self.save, 1, instruction_limit=1500000))
             self.assertEqual(set(chunks), {0x30000, 0x70000})
@@ -561,6 +563,7 @@ class FieldTests(unittest.TestCase):
             self.assertFalse(self.call("PCStorage_ReadExtension", self.save, self.region, 0, 1))
             self.assertTrue(self.call("PCStorage_ReadExtension", self.save, self.region, 1, 1, instruction_limit=1500000))
             self.assertEqual(self.call("PCStorage_GetBoxWallpaper", self.pc, 24), 4)
+            self.assertFalse(self.call("Cfru_LeadFollowerEnabled"))
             broken = bytearray(chunks[0x70000])
             broken[1234] ^= 1
             chunks[0x70000] = bytes(broken)
@@ -568,6 +571,7 @@ class FieldTests(unittest.TestCase):
             epoch(6)
             self.assertTrue(self.call("PCStorage_ReadExtension", self.save, self.region, 0, 1, instruction_limit=1500000))
             self.assertEqual(self.call("PCStorage_GetBoxWallpaper", self.pc, 24), 15)
+            self.assertTrue(self.call("Cfru_LeadFollowerEnabled"))
             self.assertEqual(self.call("GetBoxMonData", slot, 5, 0), 25)
             self.assertTrue(self.call("Cfru_DexFlag", 913, 1, 0))
             self.assertTrue(self.call("Cfru_DexFlag", 907, 0, 0))
@@ -665,6 +669,146 @@ class FieldTests(unittest.TestCase):
                 self.assertGreaterEqual(address, 0x02000000, name)
                 self.assertLess(address, 0x02400000, name)
 
+    def test_lead_follower_actor_and_party_changes(self):
+        field,location,manager,avatar,objects,saved=(self.save+n for n in
+            (0x30000,0x30100,0x30200,0x30400,0x30600,0x31000))
+        self.cpu.mem_write(field,bytes(0x1300))
+        party=self.call("SaveArray_Party_Get",self.save)
+        self.call("Party_InitWithMaxSize",party,6)
+        self.set32(field+0x0C,self.save)
+        self.set32(field+0x1C,location)
+        self.set32(location,1)
+        self.set32(field+0x34,manager)
+        self.set32(field+0x38,avatar)
+        self.set32(manager+4,3)
+        self.set32(manager+0x124,objects)
+        self.set32(manager+0x128,field)
+        player=objects
+        self.set32(player,1)
+        self.set32(player+8,255)
+        self.set32(player+0x14,1)
+        self.call("MapObject_SetPreviousX",player,7)
+        self.call("MapObject_SetPreviousZ",player,8)
+        self.call("MapObject_SetCurrentX",player,8)
+        self.call("MapObject_SetCurrentZ",player,8)
+        self.set32(player+0xB4,manager)
+        self.set32(avatar+0x2C,player)
+        self.set32(avatar+0x34,avatar+0x60)
+        self.call("Cfru_SetLeadFollowerEnabled",1)
+        self.call("Cfru_SetTravelPartner",0)
+        self.assertEqual(self.call("Cfru_GetLeadFollowerMon",party),0)
+        for slot,(species,hp,egg) in enumerate(((4,10,1),(7,0,0),(25,11,0))):
+            mon=party+8+slot*236
+            self.mon(mon,species)
+            self.set_mon_value(mon,162,hp)
+            self.set_mon_value(mon,76,egg)
+            self.call("ReleaseMonLock",mon,1)
+        self.set32(party+4,3)
+        second,third=party+244,party+480
+        self.assertEqual(self.call("Cfru_GetLeadFollowerMon",party),third)
+        flags=self.call("Save_VarsFlags_Get",self.save)
+        def lead():
+            return self.call("MapObjectManager_GetFirstActiveObjectByID",manager,0xEC)
+        def update():
+            self.call("Cfru_UpdateTravelPartner",field)
+        # Run the native map object allocator and movement initializers without scheduling a VBlank task.
+        stubs={"SysTask_CreateOnMainQueue":lambda:self.cpu.reg_write(UC_ARM_REG_R0,avatar+0x80),
+               "SysTask_Destroy":lambda:None,
+               "sub_02059EC8":lambda:self.cpu.reg_write(UC_ARM_REG_R0,0),
+               "GetGenderBySpeciesAndPersonality":lambda:self.cpu.reg_write(UC_ARM_REG_R0,0)}
+        with self.intercept(stubs):
+            update()
+            actor=lead()
+            self.assertTrue(actor)
+            self.assertEqual(self.u32(actor+0x10),self.call("Cfru_FollowerSpriteId",third))
+            self.assertEqual((self.u32(actor+0x14),self.u32(actor+0x20)),(48,2051))
+            self.assertEqual((self.call("MapObject_GetXCoord",actor),self.call("MapObject_GetZCoord",actor)),(7,8))
+            self.assertTrue(self.u32(actor)&(1<<18))
+            self.assertEqual(self.call("Cfru_BattlePartnerTrainer",field),0)
+            self.assertEqual(self.call("MapObjectManager_GetFirstActiveObjectWithMovement",manager,48),0)
+            self.assertEqual(self.call("MapObjectManager_GetFirstObjectWithXAndZ",manager,7,8),actor)
+            # A script-spawned NPC on the same tile takes priority for interaction.
+            npc=objects+2*0x128
+            self.set32(npc,1); self.set32(npc+8,3)
+            self.call("MapObject_SetCurrentX",npc,7); self.call("MapObject_SetCurrentZ",npc,8)
+            self.assertEqual(self.call("MapObjectManager_GetFirstObjectWithXAndZ",manager,7,8),npc)
+            self.set32(npc,0)
+            self.call("FieldSystem_SyncMapObjectsToSaveEx",field,manager,saved,3)
+            self.assertEqual(self.cpu.mem_read(saved+8,1),bytes((255,)))
+            self.assertEqual(self.u32(saved+0x50),0)
+            # Returning from a battle/party menu changes the follower as soon as an earlier slot recovers.
+            self.set_mon_value(second,162,12)
+            update()
+            self.assertEqual(self.u32(lead()+0x10),self.call("Cfru_FollowerSpriteId",second))
+            self.set32(location,3)
+            update()
+            self.assertEqual(self.u32(lead()+0x0C),3)
+            self.call("Cfru_SetTravelPartner",1)
+            update()
+            self.assertFalse(lead())
+            self.assertEqual(self.call("Cfru_BattlePartnerTrainer",field),608)
+            self.call("Cfru_SetTravelPartner",0)
+            update()
+            self.assertTrue(lead())
+            self.call("sub_0205ED1C",flags)
+            update()
+            self.assertFalse(lead())
+            self.call("sub_0205ED2C",flags)
+            for map_id in (2,118,253,330,332,466):
+                self.set32(location,map_id)
+                update()
+                self.assertFalse(lead(),map_id)
+            self.set32(location,1)
+            update()
+            for transport in (1,2):
+                self.call("PlayerAvatar_SetState",avatar,transport)
+                self.assertFalse(lead())
+                update()
+                self.assertFalse(lead())
+                self.call("PlayerAvatar_SetState",avatar,0)
+                update()
+                self.assertTrue(lead())
+            self.call("Cfru_SetLeadFollowerEnabled",0)
+            update()
+            self.assertFalse(lead())
+            self.call("Cfru_SetLeadFollowerEnabled",1)
+            self.set_mon_value(second,162,0)
+            self.set_mon_value(third,162,0)
+            update()
+            self.assertFalse(lead())
+
+    def test_wild_result_with_lead_and_human_partner(self):
+        field,task,encounter,setup=(self.save+n for n in (0x34000,0x34200,0x34400,0x34600))
+        self.cpu.mem_write(field,bytes(0x900))
+        self.set32(field+0x0C,self.save)
+        self.set32(task+0x0C,encounter)
+        self.set32(task+0x18,field)
+        self.set32(encounter+0x10,setup)
+        self.set32(setup+0x14,1)
+        self.call("Cfru_SetLeadFollowerEnabled",1)
+        flags=self.call("Save_VarsFlags_Get",self.save)
+        healed=[]
+        restored=[]
+        stubs={name:lambda:None for name in ("sub_020465E4","sub_02061080","sub_020472F4","sub_020473CC")}
+        stubs.update({"HealParty":lambda:healed.append(True),
+                      "CallTask_RestoreOverworld":lambda:restored.append(True),
+                      "sub_0205E128":lambda:self.cpu.reg_write(UC_ARM_REG_R0,0)})
+        with self.intercept(stubs):
+            for battle,partner,trainer,story,expect_heal in (
+                    (0,0,0,False,False),(2,0,0,False,False),(8,1,608,False,True),(0,0,0,True,True)):
+                self.set32(encounter,3)
+                self.set32(setup,battle)
+                self.set32(setup+0x20,trainer)
+                self.call("Cfru_SetTravelPartner",partner)
+                self.call("sub_0205ED1C" if story else "sub_0205ED2C",flags)
+                healed.clear(); restored.clear()
+                self.call("Task_WildEncounter",task)
+                self.assertEqual(bool(healed),expect_heal)
+                self.assertEqual(restored,[True])
+                self.assertEqual(self.u32(encounter),4)
+        self.call("sub_0205ED2C",flags)
+        self.call("Cfru_SetTravelPartner",0)
+
     def test_travel_partner_and_battle_appearance(self):
         from ndspy import lz10
         self.call("PCStorage_ReadExtension", self.save, self.region, 0, 1)
@@ -715,6 +859,45 @@ class FieldTests(unittest.TestCase):
             entry = self.u32(self.symbol["gScriptCmdTable"]+4*idx)
             self.assertEqual(entry & ~1,self.symbol[name] & ~1)
 
+    def test_following_pokemon_greeting_uses_party_condition(self):
+        self.assertEqual(self.u32(self.symbol["gScriptCmdTable"] + 4 * 0x2e2) & ~1,
+                         self.symbol["ScrCmd_CfruFollowerGreeting"])
+        script, args, field, output = [self.save + n for n in (0x31000, 0x32000, 0x33000, 0x34000)]
+        self.set32(script + 0x80, field)
+        self.set32(field + 12, self.save)
+        self.cpu.mem_write(args, struct.pack("<HH", 0x8000, 0x8001))
+        party = self.call("SaveArray_Party_Get", self.save)
+        self.call("Party_InitWithMaxSize", party, 6)
+        nickname = []
+
+        def result(addr):
+            self.cpu.reg_write(UC_ARM_REG_R0, addr)
+
+        def greeting():
+            self.set32(script + 8, args)
+            with self.intercept({
+                "GetVarPointer": lambda: result(output + 2 * (self.cpu.reg_read(UC_ARM_REG_R1) - 0x8000)),
+                "FieldSysGetAttrAddr": lambda: result(output + 8),
+                "BufferBoxMonNickname": lambda: nickname.append(self.cpu.reg_read(UC_ARM_REG_R2)),
+            }):
+                self.call("ScrCmd_CfruFollowerGreeting", script)
+            return struct.unpack("<HH", self.cpu.mem_read(output, 4))
+
+        self.assertEqual(greeting(), (0, 0))
+        mon = self.save + 0x35000
+        self.mon(mon, 25)
+        self.set_mon_value(mon, 162, 60)
+        self.set_mon_value(mon, 163, 100)
+        self.call("Party_AddMon", party, mon)
+        lead = self.call("Party_GetMonByIndex", party, 0)
+        for attr, value, messages in ((9, 70, range(336, 339)), (9, 255, [335]),
+                                      (162, 25, [334]), (159, 8, [333])):
+            self.set_mon_value(lead, attr, value)
+            species, message = greeting()
+            self.assertEqual(species, 25)
+            self.assertIn(message, messages)
+            self.assertEqual(nickname[-1], lead)
+
     def test_seasonal_lighting_keeps_directions_and_indoor_maps(self):
         field, location, light, frames = [self.save+x for x in (0x31000,0x32000,0x33000,0x34000)]
         self.set32(field+0x1c,location)
@@ -741,7 +924,7 @@ class FieldTests(unittest.TestCase):
         for bank, index in [(980, 2), (205, 32)]:
             stock = Path(f"files/fielddata/script/scr_seq_release/narc_{bank:04}.bin").read_bytes()
             ptr = index * 4
-            extra = 4 if bank == 205 else 0
+            extra = 8 if bank == 205 else 0
             end = next(i for i in range(0, len(stock), 4) if stock[i:i+2] == b"\x13\xfd")
             for pos in range(0, end, 4):
                 offset = struct.unpack_from("<I", packed[bank], pos)[0]
